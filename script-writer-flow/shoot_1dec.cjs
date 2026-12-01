@@ -89,7 +89,11 @@ require('fs').mkdirSync(OUT, { recursive: true });
   chk('CTA sheet opens', await p.evaluate(() => /Edit the call to action/.test(document.querySelector('.lvs h2').textContent)));
   await p.click('.lvs .scrim', { position: { x: 20, y: 20 } }); await p.waitForTimeout(200);
   // whole rewrite uses the last one
-  await p.click('#lvrew'); await p.waitForTimeout(4800);
+  await p.click('#lvrew'); await p.waitForTimeout(400); await shot('09b-rewrite-popup');
+  chk('Rewrite the whole script opens pop-up with 6 picks', await p.evaluate(() => /Rewrite the whole script/.test(document.querySelector('.lvs h2').textContent) && document.querySelectorAll('.lvs .sc-pick .chip').length === 6 && !!document.querySelector('.lvs textarea[placeholder="Or say it in your words"]')));
+  chk('Rewrite pop-up button disabled until a pick', await p.evaluate(() => document.querySelector('.lvs .b1').disabled));
+  await p.click('.lvs .sc-pick .chip:nth-child(2)'); await p.waitForTimeout(150);
+  await p.click('.lvs .b1'); await p.waitForTimeout(4800);
   chk('Rewrite the whole script -> 0 left', await p.evaluate(() => /0 of 3 rewrites left/.test(document.querySelector('#obody .sc-rw').textContent)));
   // Script tab
   await p.click('#lvback'); await p.waitForTimeout(300);

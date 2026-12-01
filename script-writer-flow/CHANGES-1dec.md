@@ -13,7 +13,7 @@ From the 30 Nov call with Ivan. Prototype: `script-writer-flow/index.html` (the 
 5. **Any change rewrites the whole script:**
    - Hook pencil opens Change the hook: the current hook plus one Question, one Show it, one Bold claim and one Storytime, with Show new hooks for 4 more, up to twice: **12 hooks in all** (4 + 4 + 4).
    - Body and CTA pencils open an Edit sheet: the section's lines, "What should change?" box, or tap Shorter / Punchier line / Different shot / Name the product.
-   - Every option ends in **Rewrite my script**: back to the writing screen ("Rewriting your script"), the whole script is rewritten, and it uses **1 of 3 rewrites**. Same for Rewrite the whole script.
+   - Every option ends in **Rewrite my script**: back to the writing screen ("Rewriting your script"), the whole script is rewritten, and it uses **1 of 3 rewrites**. **Rewrite the whole script** opens a pop-up like live: Make it shorter, Make it longer, Different hook, More about the product, Sound more like me, Change the ending, or "Or say it in your words", then Rewrite my script (same writing screen, 1 of 3 rewrites).
    - The separate 3 refines are gone; there is one counter (rewrites).
 6. **Undo:** after a rewrite, a "Script rewritten · Undo" line sits above the script. Undo brings the last version back. In the mock it does not give the rewrite back (see open question 2).
 

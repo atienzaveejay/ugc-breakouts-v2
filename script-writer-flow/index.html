@@ -1101,7 +1101,7 @@ function lvPaint(){const D=LVD,ing=$('#oing').innerHTML;
  $('#lvsave').onclick=()=>{saveScript(D.n);toast('Saved to your Library')};$('#lvshare').onclick=()=>toast("Opens the phone's share sheet (mock)");$('#lvcopy').onclick=()=>toast('Script copied');
  $('#lvprac').onclick=lvTP;
  $$('#obody .lv-add').forEach(b=>b.onclick=()=>{D.must[+b.dataset.i].ok=true;const sc=$('#oscr'),y=sc.scrollTop;lvPaint();sc.scrollTop=y;toast('Added to the script (sample: the line is not rewritten in this mock)')});
- $('#lvrew').onclick=()=>doRewrite(null);
+ $('#lvrew').onclick=()=>lvRewriteAll();
  $('#lvundo')&&($('#lvundo').onclick=()=>{LVD=UNDO.d;HOOKSEL=UNDO.h;UNDO=null;REWROTE=false;const sc=$('#oscr'),y=sc.scrollTop;lvPaint();sc.scrollTop=y;toast('Back to your last version')});
  $$('#obody .sc-ed').forEach(b=>b.onclick=()=>b.dataset.ed==='hook'?lvHookMore():lvRefine(b.dataset.ed))}
 // any change = full rewrite: back to the writing screen, 1 rewrite used, Undo keeps the last version
@@ -1111,6 +1111,12 @@ function lvSheet(inner){$$('#v-out > .bk.lvs').forEach(x=>x.remove());const w=do
 function lvRefine(k){const D=LVD,left=REW[D.key];const isB=k==='body';const title=isB?'Edit the body':'Edit the call to action';
  const lines=isB?D.beats.map((b,i)=>'<p><b>'+(i+1)+'</b> '+q(b.line)+'</p>').join(''):'<p>'+q(D.cta.line)+'</p>'+(D.cta.shot?'<small>'+esc(D.cta.shot)+'</small>':'');
  const w=lvSheet('<h2>'+title+'</h2><div class="sc-sfq"><span class="tm">'+(isB?(D.beats.length?D.beats[0].t.split('–')[0]+' - '+D.beats[D.beats.length-1].t.split('–')[1]:''):D.cta.t.replace('–',' - '))+'</span>'+lines+'</div><form class="sc-sform"><label class="sc-sft"><span>What should change?</span><textarea class="sc-ta" rows="2"></textarea></label><small class="sc-lbl">Or tap one</small><div class="sc-pick"><button type="button" class="chip">Shorter</button><button type="button" class="chip">Punchier line</button><button type="button" class="chip">Different shot</button><button type="button" class="chip">Name the product</button></div><button type="button" class="b b1 full-w" disabled>Rewrite my script</button><small class="sc-fn">Rewrites the whole script. Uses 1 of your 3 rewrites ('+left+' left).</small></form>');
+ const go=w.querySelector('.b1'),ta=w.querySelector('.sc-ta');let chip=null;
+ const upd=()=>{go.disabled=!left||!(ta.value.trim()||chip)};ta.oninput=upd;
+ w.querySelectorAll('.sc-pick .chip').forEach(c=>c.onclick=()=>{chip=chip===c?null:c;w.querySelectorAll('.sc-pick .chip').forEach(x=>x.classList.toggle('on',x===chip));upd()});
+ go.onclick=()=>{if(go.disabled)return;doRewrite(null)}}
+function lvRewriteAll(){const D=LVD,left=REW[D.key];
+ const w=lvSheet('<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><h2>Rewrite the whole script</h2><small style="font-weight:600;white-space:nowrap">'+left+' of 3 left</small></div><form class="sc-sform"><div class="sc-pick"><button type="button" class="chip">Make it shorter</button><button type="button" class="chip">Make it longer</button><button type="button" class="chip">Different hook</button><button type="button" class="chip">More about the product</button><button type="button" class="chip">Sound more like me</button><button type="button" class="chip">Change the ending</button></div><textarea class="sc-ta" rows="2" placeholder="Or say it in your words"></textarea><button type="button" class="b b1 full-w" disabled>Rewrite my script</button><small class="sc-fn">3 rewrites per script, on every plan. They don&rsquo;t use a script.</small></form>');
  const go=w.querySelector('.b1'),ta=w.querySelector('.sc-ta');let chip=null;
  const upd=()=>{go.disabled=!left||!(ta.value.trim()||chip)};ta.oninput=upd;
  w.querySelectorAll('.sc-pick .chip').forEach(c=>c.onclick=()=>{chip=chip===c?null:c;w.querySelectorAll('.sc-pick .chip').forEach(x=>x.classList.toggle('on',x===chip));upd()});
