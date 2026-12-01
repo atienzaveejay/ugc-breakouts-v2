@@ -15,7 +15,7 @@ From the 30 Nov call with Ivan. Prototype: `script-writer-flow/index.html` (the 
    - Body and CTA pencils open an Edit sheet: the section's lines and a "What should change?" box. No chips (Ivan, 1 Dec).
    - Every option ends in **Rewrite my script**: back to the writing screen ("Rewriting your script"), the whole script is rewritten, and it uses **1 of 3 rewrites**. **Rewrite the whole script** opens a pop-up like live: Make it shorter, Make it longer, Different hook, More about the product, Sound more like me, Change the ending, or "Or say it in your words", then Rewrite my script (same writing screen, 1 of 3 rewrites).
    - The separate 3 refines are gone; there is one counter (rewrites).
-6. **Undo:** after a rewrite, a "Script rewritten · Undo" line sits above the script. Undo brings the last version back. In the mock it does not give the rewrite back (see open question 2).
+6. **Undo:** after a rewrite, a "Script rewritten · Undo" line sits above the script. Undo brings the last version back. The rewrite stays used: Undo does not give it back.
 
 7. **Writing screen = the live mixer again.** The 3 ingredients (Breaking out, Your hook, Your style) drop into the teal bowl, it stirs, sparkles, and the 5 playful steps tick ("Peeking at what's breaking out right now" ... "Making it look nice"). Markup and CSS are copied from the live app. Every rewrite goes back to the same bowl, titled "Rewriting your script".
 
@@ -35,6 +35,3 @@ From the 30 Nov call with Ivan. Prototype: `script-writer-flow/index.html` (the 
 
 ## Not in this mock (yours from the call)
 - Rewrite the whole script must follow the instruction (e.g. "make it 60+ seconds").
-
-## Open questions (with Veejay before this goes to you)
-1. Does Undo give the rewrite back?
