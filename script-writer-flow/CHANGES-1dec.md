@@ -24,7 +24,7 @@ From the 30 Nov call with Ivan. Prototype: `script-writer-flow/index.html` (the 
 
 ## Home (small update)
 9. **Write a script expands and highlights like Breakout Finder:** tapping the box lifts the card, dims the rest and shows Close.
-10. **Starting chips (Ivan, 1 Dec), same for Breakout Finder and Write a script:** Lip oil, Moisturizer, Pilates, Crocs, Owala, Rhode beauty, Nike. No format or hashtag chips: formats may not search well and hashtags return only 10-20 results. Each chip must give great results.
+10. **Starting chips (Ivan, 1 Dec), same for Breakout Finder and Write a script:** Lip oil, Moisturizer, Pilates, Crocs, Owala, Rhode beauty, Nike. Both cards label them **Suggested products** (Breakout Finder too, closed and open; Ivan, 1 Dec 12:25 PM). No format or hashtag chips: formats may not search well and hashtags return only 10-20 results. Each chip must give great results.
 11. **Most saved videos this week is removed.** Below "Searched by creators like you", the rest of Home stays exactly as live: last search / Try next strip, New Breakouts this week, Your TikTok, Recent searches, Recent analyses, Recent scripts.
 
 ## Script page (1 Dec, Ivan)
@@ -32,6 +32,11 @@ From the 30 Nov call with Ivan. Prototype: `script-writer-flow/index.html` (the 
 
 ## Desktop
 12. **Every screen has a desktop version** (tap Desktop at the top of the notes, or open the page with `?view=desktop`). It follows the live desktop: white left nav (Home, Breakouts, Script, Library, Pro, Account) instead of the bottom bar, the page centered, Breakout Finder and Write a script side by side on Home, Save / Share / Copy under IDEA on the script page, and the questions, Change the hook and Edit sheets open as centered pop-ups.
+
+## From Allison's test of the live Script Writer (via Ivan, 1 Dec)
+- Rewrite "make it longer" gave the same length.
+- After picking the 2nd of 3 hooks, the scripts were unrelated to it.
+- The "Start with your idea" box doesn't hold a full script's worth of characters.
 
 ## Not in this mock (yours from the call)
 - Rewrite the whole script must follow the instruction (e.g. "make it 60+ seconds").

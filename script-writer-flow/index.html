@@ -810,7 +810,7 @@ body.desk #v-out .bk.lvs .sc-sheet .sc-hk{max-height:none}
  <div class="hi">Hi Veejay</div><h1>What are you filming next?</h1>
  <div class="card p" id="fcard"><div class="fhead"><div class="ct">Breakout Finder</div><div class="x" id="fclose" style="display:none">Close</div></div><div class="cs" id="fcs">High views from small accounts, in your niche</div>
   <div class="box" id="fbox"><input id="fq" placeholder="Search a product or #hashtag" autocomplete="off"><div class="go r" id="fgo">→</div></div>
-  <div id="fdef"><div class="chips srch" style="margin-top:14px"><div class="chip">Lip oil</div><div class="chip">Moisturizer</div><div class="chip">Pilates</div><div class="chip">Crocs</div><div class="chip">Owala</div><div class="chip">Rhode beauty</div><div class="chip">Nike</div></div></div>
+  <div id="fdef"><div class="sml s" style="margin-top:14px">Suggested products</div><div class="chips srch" style="margin-top:8px"><div class="chip">Lip oil</div><div class="chip">Moisturizer</div><div class="chip">Pilates</div><div class="chip">Crocs</div><div class="chip">Owala</div><div class="chip">Rhode beauty</div><div class="chip">Nike</div></div></div>
   <div id="fopen" style="display:none"><div class="sug" id="fsug" style="display:none"></div>
    <div id="fpop"></div></div></div>
  <div class="card t" id="wcard"><div class="fhead"><div class="ct">Write a script</div><div class="x" id="wclose" style="display:none">Close</div></div><div class="cs" id="wcs">Built from your profile</div>
@@ -1186,7 +1186,7 @@ $('#oback').onclick=()=>{show('v-home','back')};
 const lays=$('#lays');Object.keys(L).forEach(k=>{const b=document.createElement('button');b.dataset.n=k;b.textContent=k+'. '+L[k].label;b.onclick=()=>{render(+k);show('v-out')};lays.appendChild(b)});
 $('#restart').onclick=()=>{closeWriter();$('#sidea').value='';clearTimeout(write._t);clearInterval(SRCH.i);clearInterval(SRCH.c);clearTimeout(SRCH.t);closeSheet(true);closeFinder();$('#prod').value='';show('v-home','back')};
 // finder (in place)
-const FCH={"":["Lip oil", "Moisturizer", "Pilates", "Crocs", "Owala", "Rhode beauty", "Nike"]};
+const FCH={"Suggested products":["Lip oil", "Moisturizer", "Pilates", "Crocs", "Owala", "Rhode beauty", "Nike"]};
 function drawPop(){const f=$('#fpop');f.innerHTML=Object.keys(FCH).map(k=>(k?'<div class="sml">'+k+'</div>':'')+'<div class="chips srch" style="margin-top:0">'+FCH[k].map(t=>'<div class="chip">'+t+'</div>').join('')+'</div>').join('');
  f.querySelectorAll('.chip').forEach(c=>c.onclick=()=>openRes(c.textContent));stagger(f.querySelectorAll('.chip'))}
 function openFinder(){if($('#fopen').style.display==='block')return;$('#fcard').classList.add('lift');$('#fclose').style.display='';$('#fcs').style.display='none';$('#fdef').style.display='none';$('#fopen').style.display='block';$('#fbox').classList.add('on');$('#fdim').style.display='block';$('#v-home .scr').scrollTop=0;$('#v-home .scr').classList.add('flock');const fo=$('#fopen');fo.classList.remove('ris');void fo.offsetWidth;fo.classList.add('ris');drawPop();drawSug()}
