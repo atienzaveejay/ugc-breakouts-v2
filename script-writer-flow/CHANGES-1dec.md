@@ -12,7 +12,7 @@ From the 30 Nov call with Ivan. Prototype: `script-writer-flow/index.html` (the 
 4. **Each section has its own color**, like the hook: Hook teal, Body blue (#3B6FB6), CTA orange (#B4531F). Colored bar on the left, light tint, colored label.
 5. **Any change rewrites the whole script:**
    - Hook pencil opens Change the hook: the current hook plus one Question, one Show it, one Bold claim and one Storytime, with Show new hooks for 4 more, up to twice: **12 hooks in all** (4 + 4 + 4).
-   - Body and CTA pencils open an Edit sheet: the section's lines, "What should change?" box, or tap Shorter / Punchier line / Different shot / Name the product.
+   - Body and CTA pencils open an Edit sheet: the section's lines and a "What should change?" box. No chips (Ivan, 1 Dec).
    - Every option ends in **Rewrite my script**: back to the writing screen ("Rewriting your script"), the whole script is rewritten, and it uses **1 of 3 rewrites**. **Rewrite the whole script** opens a pop-up like live: Make it shorter, Make it longer, Different hook, More about the product, Sound more like me, Change the ending, or "Or say it in your words", then Rewrite my script (same writing screen, 1 of 3 rewrites).
    - The separate 3 refines are gone; there is one counter (rewrites).
 6. **Undo:** after a rewrite, a "Script rewritten · Undo" line sits above the script. Undo brings the last version back. In the mock it does not give the rewrite back (see open question 2).
@@ -24,16 +24,17 @@ From the 30 Nov call with Ivan. Prototype: `script-writer-flow/index.html` (the 
 
 ## Home (small update)
 9. **Write a script expands and highlights like Breakout Finder:** tapping the box lifts the card, dims the rest and shows Close.
-10. **New starting chips (Veejay to confirm before you build):**
-   - Breakout Finder: Formats (Product review, Unboxing, GRWM, Before and after, Day in my life, Storytime) and Products (Lip liner, Self-tanner, Resistance bands, Closet organizer). Same set as the onboarding rethink; each chip should get a hand-picked top 5.
-   - Write a script: the same 4 products.
+10. **Starting chips (Ivan, 1 Dec), same for Breakout Finder and Write a script:** Lip oil, Moisturizer, Pilates, Crocs, Owala, Rhode beauty, Nike. No format or hashtag chips: formats may not search well and hashtags return only 10-20 results. Each chip must give great results.
+11. **Most saved videos this week is removed.** Below "Searched by creators like you", the rest of Home stays exactly as live: last search / Try next strip, New Breakouts this week, Your TikTok, Recent searches, Recent analyses, Recent scripts.
+
+## Script page (1 Dec, Ivan)
+- Wider script on phone: 12px page sides, tighter card padding, smaller step numbers, so lines don't wrap as much.
 
 ## Desktop
-11. **Every screen has a desktop version** (tap Desktop at the top of the notes, or open the page with `?view=desktop`). It follows the live desktop: white left nav (Home, Breakouts, Script, Library, Pro, Account) instead of the bottom bar, the page centered, Breakout Finder and Write a script side by side on Home, Save / Share / Copy under IDEA on the script page, and the questions, Change the hook and Edit sheets open as centered pop-ups.
+12. **Every screen has a desktop version** (tap Desktop at the top of the notes, or open the page with `?view=desktop`). It follows the live desktop: white left nav (Home, Breakouts, Script, Library, Pro, Account) instead of the bottom bar, the page centered, Breakout Finder and Write a script side by side on Home, Save / Share / Copy under IDEA on the script page, and the questions, Change the hook and Edit sheets open as centered pop-ups.
 
 ## Not in this mock (yours from the call)
 - Rewrite the whole script must follow the instruction (e.g. "make it 60+ seconds").
 
 ## Open questions (with Veejay before this goes to you)
-1. Chips: final list for both cards.
-2. Does Undo give the rewrite back?
+1. Does Undo give the rewrite back?

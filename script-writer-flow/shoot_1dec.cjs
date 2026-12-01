@@ -17,12 +17,14 @@ require('fs').mkdirSync(OUT, { recursive: true });
   chk('no A/B hook switch', !(await p.$('.hkm')));
   chk('no Choose a Hook view', !(await p.$('#v-hook')));
   chk('side notes: What changed for Lester', await p.evaluate(() => /What changed for Lester \(1 Dec\)/.test(document.querySelector('.side').textContent)));
-  chk('finder chips = 6 formats + 4 products', await p.evaluate(() => document.querySelectorAll('#fdef .chip').length === 10));
-  chk('write chips = 4 products', await p.evaluate(() => [...document.querySelectorAll('#pchips .chip')].map(c => c.textContent).join('|') === 'Lip liner|Self-tanner|Resistance bands|Closet organizer'));
+  chk('finder chips = 7 products', await p.evaluate(() => document.querySelectorAll('#fdef .chip').length === 7));
+  chk('write chips = 7 products', await p.evaluate(() => [...document.querySelectorAll('#pchips .chip')].map(c => c.textContent).join('|') === 'Lip oil|Moisturizer|Pilates|Crocs|Owala|Rhode beauty|Nike'));
+  chk('no Most saved section', await p.evaluate(() => !/Most saved/.test(document.querySelector('#v-home').textContent)));
+  chk('live sections after Searched by creators like you', await p.evaluate(() => { const t = document.querySelector('#v-home').textContent; const a = t.indexOf('Searched by creators like you'); return a > 0 && ['New Breakouts this week','Your TikTok','Recent searches','Recent analyses','Recent scripts'].every(h => t.indexOf(h) > a) }));
   // finder expands
   await p.click('#fq'); await p.waitForTimeout(400); await shot('02-finder-open');
   chk('finder lifts', await p.evaluate(() => document.querySelector('#fcard').classList.contains('lift')));
-  chk('finder open shows Formats + Products rows', await p.evaluate(() => document.querySelectorAll('#fpop .chip').length === 10));
+  chk('finder open shows 7 chips', await p.evaluate(() => document.querySelectorAll('#fpop .chip').length === 7));
   await p.click('#fclose'); await p.waitForTimeout(200);
   // write card expands the same way
   await p.click('#prod'); await p.waitForTimeout(400); await shot('03-write-open');
@@ -80,7 +82,8 @@ require('fs').mkdirSync(OUT, { recursive: true });
   await p.click('#obody .sc-ed[data-ed=body]'); await p.waitForTimeout(400); await shot('09-edit-body');
   chk('body sheet shows every body line', await p.evaluate(() => document.querySelectorAll('.lvs .sc-sfq p').length === document.querySelectorAll('#obody .sc-step').length));
   chk('body sheet button = Rewrite my script', await p.evaluate(() => document.querySelector('.lvs .b1').textContent === 'Rewrite my script'));
-  await p.click('.lvs .sc-pick .chip'); await p.click('.lvs .b1'); await p.waitForTimeout(500);
+  chk('body sheet has no chips', await p.evaluate(() => !document.querySelector('.lvs .sc-sform .sc-pick')));
+  await p.fill('.lvs .sc-ta', 'more about the texture'); await p.click('.lvs .b1'); await p.waitForTimeout(500);
   chk('body edit goes to writing screen', (await onView()) === 'v-writing');
   await p.waitForTimeout(4300);
   chk('1 rewrite left after body edit', await p.evaluate(() => /1 of 3 rewrites left/.test(document.querySelector('#obody .sc-rw').textContent)));
