@@ -123,6 +123,16 @@ h1{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.08;margin:4
 .li:active,.sg:active{transform:scale(.99)}
 .card.p{transition:box-shadow .3s var(--ease)}
 .card.p.lift{box-shadow:var(--sh-2)}
+.card.t{transition:box-shadow .3s var(--ease)}
+.card.t.lift{box-shadow:var(--sh-2)}
+.sbar{background:#fff;border-radius:14px;border:1.5px solid var(--tealx);padding:12px 12px 10px}
+.sbar textarea{display:block;width:100%;font:inherit;font-size:17px;font-weight:600;border:0;outline:0;resize:none;background:transparent;color:var(--ink);line-height:1.35}
+.sbar textarea::placeholder{color:#9A918C;font-weight:500}
+.sbrow{display:flex;align-items:center;gap:10px;margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
+.bbud{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:800;line-height:1.2}
+.bbud .bi{width:32px;height:32px;border-radius:8px;background:var(--tsoft);color:var(--tealx);display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:none}
+.bbud small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.sbrow .go{margin-left:auto}
 .pin{animation:s3pop .35s ease both;animation-delay:calc(var(--k,0)*40ms)}
 .ris{animation:rise .3s var(--ease) both}
 .tabnav span{cursor:pointer;padding:8px 6px}.tabnav span.on{color:var(--ink);font-weight:800}
@@ -230,6 +240,7 @@ body.embed{padding:0;background:transparent}body.embed .side{display:none}body.e
 .hkm{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 4px;margin:10px 0 14px}.hkm button{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;font:700 13px inherit;color:var(--ink);margin:0 0 6px;cursor:pointer}.hkm button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.hkm p{font-size:12.5px;margin:4px 0 6px}
 .side .lbl{font-size:12px;font-weight:800;color:var(--ink);margin:14px 0 6px}
 .lays{display:flex;flex-wrap:wrap;gap:6px}
+.chg{margin:0 0 12px 18px;font-size:13px;line-height:1.45}.chg li{margin-bottom:4px}
 .lays button{font:inherit;font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px;cursor:pointer;color:var(--ink)}
 .lays button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .restart{font:inherit;font-size:12.5px;font-weight:700;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink);margin-top:12px}
@@ -358,9 +369,78 @@ body.embed{padding:0;background:transparent}body.embed .side{display:none}body.e
 .out .blk:active{transform:scale(.99)}
 .out .ho.sw{animation:rv .3s var(--out) var(--d,0ms) both}
 __LIVECSS__
+/* writing screen = the live loading bowl (mixer), rules copied as is from the live CSS */
+__BOWLCSS__
+#v-writing .proc{display:flex;flex-direction:column;--coral:#ff4f5e;--coral-d:#d8304a;--teal:#0b7b7f;--teal-soft:#e4f4f4;--ink:#171312;--mid:#766c67;--hair:#e4dcd5;--pill:#eae3dd}
+#v-writing .wcol{display:flex;flex-direction:column;gap:16px;width:100%;max-width:520px;margin:0 auto}
+#v-writing .wh{margin:4px 0 0;font-size:28px;line-height:1.12;letter-spacing:-.025em;font-weight:800}
+#v-writing .sc-bowl{height:250px}
+/* 30 Nov call: each section gets its own color, like the hook */
+#v-out .bk .sc-bodyc{box-shadow:inset 5px 0 0 #3B6FB6;background:linear-gradient(#f3f7fc,#fff 60%);border-color:#cddcee}#v-out .bk .sc-bodyc>.sc-ph b{color:#3B6FB6}
+#v-out .bk .sc-ctac{box-shadow:inset 5px 0 0 #B4531F;background:linear-gradient(#fcf5f1,#fff 60%);border-color:#efd8ca}#v-out .bk .sc-ctac .sc-ph b{color:#B4531F}
+#v-out .bk .sc-bodyc .sc-step{background:transparent}
+#v-out .bk .sc-bodyc .sc-step .sc-sp b,#v-out .bk .sc-bodyc .sc-step .sn{color:#3B6FB6}#v-out .bk .sc-bodyc .sc-step .sn{background:#e6eef8}
+#v-out .bk .sc-sfq p{margin:6px 0;font-size:15px;font-weight:600;line-height:1.4}#v-out .bk .sc-sfq p b{font-weight:800;margin-right:4px;color:#3B6FB6}
+#v-out .bk .lv-undo{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;margin:12px 0 4px}
+#v-out .bk .lv-undo button{margin-left:auto;background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer}
+
+/* ---------- DESKTOP (30 Nov call). Toggle Phone / Desktop in the notes, or ?view=desktop. Pattern from the live desktop: white left nav, centered content, sheets become centered pop-ups ---------- */
+.vmode{margin:0 0 14px}.vmode button{font-size:13px;padding:6px 12px}
+.dside{display:none}
+body.desk .phone{width:min(1100px,calc(100vw - 400px));min-width:900px;height:min(820px,calc(100dvh - 48px));border-radius:16px;border-width:8px}
+body.desk .dside{display:flex;flex-direction:column;gap:2px;position:absolute;left:0;top:0;bottom:0;width:220px;background:#fff;border-right:1px solid var(--hair);padding:18px 12px;z-index:6}
+.dside .logo{font-weight:800;font-size:18px;padding:0 12px;height:40px;display:flex;align-items:center;margin-bottom:14px}.dside .logo b{color:#1FB2C2;font-weight:800}
+.dside-nav{display:flex;flex-direction:column;gap:2px}
+.dside-nav span{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:8px;font-size:14.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.dside-nav span:hover{background:var(--bg)}.dside-nav span.on{background:#EAE3DD;font-weight:700}
+.dside-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.dsp{flex:1}
+.dside-up{background:#d8304a;color:#fff;border-radius:10px;height:40px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin:0 4px 10px}
+.dside-acct{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;font-size:14.5px;font-weight:600}
+.dside-av{width:30px;height:30px;border-radius:50%;background:#d8304a;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+body.desk .view{left:220px}
+body.desk .nav.tabnav,body.desk .top .tr,body.desk .top:not(:has(.x,.back)){display:none!important}
+body.desk .scr{padding:36px max(40px,calc((100% - 880px)/2)) 48px}
+body.desk .toast{left:auto;right:24px;bottom:24px;width:380px}
+/* home: the two cards side by side, the three lists in a row */
+body.desk #v-home .scr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:20px;align-content:start;align-items:start}
+body.desk #v-home .scr>*{grid-column:1/-1}
+body.desk #v-home #fcard,body.desk #v-home #wcard{grid-column:span 3;margin-bottom:0}
+body.desk #v-home .sec2{grid-column:span 3;margin-top:32px}
+body.desk #v-home .sec2:last-child{grid-column:1/-1}
+body textarea{font-family:inherit}
+body.desk .side{max-height:calc(100dvh - 48px);overflow-y:auto;padding-right:6px}
+body.desk #v-home h1{font-size:36px;margin-bottom:24px}
+body.desk #v-home .hi{margin-top:0}
+body.desk #v-home .th{height:150px}
+/* Script tab: one big idea box, centered */
+body.desk #v-script .scr{padding-left:max(40px,calc((100% - 680px)/2));padding-right:max(40px,calc((100% - 680px)/2));padding-top:88px}
+body.desk #v-script h1{font-size:36px!important;margin-top:0!important}
+body.desk #v-script .card{padding:28px}
+body.desk #v-script .sbar textarea{font-size:19px;min-height:110px}
+/* questions: centered pop-up instead of a bottom sheet */
+body.desk .home .sheet{top:50%;left:50%;right:auto;bottom:auto;width:600px;height:min(700px,calc(100% - 48px));transform:translate(-50%,-50%);border-radius:20px;padding:18px 24px 0;animation:fade .2s both}
+body.desk .home .sheet.closing{animation:fadeout .2s both}
+body.desk .home .sheet .grab{display:none}
+/* writing screen */
+body.desk #v-writing .proc{padding:24px 40px}
+body.desk #v-writing .wcol{margin-top:24px}
+/* search + not-changing screens */
+body.desk #v-srch .scr,body.desk #v-same .scr{padding-left:max(40px,calc((100% - 640px)/2));padding-right:max(40px,calc((100% - 640px)/2))}
+/* script page: centered column, Save / Share / Copy under IDEA */
+body.desk #v-out .scr{padding:24px 0 48px}
+body.desk #v-out .bk .dpage{max-width:720px;margin:0 auto}
+body.desk #v-out .bk .sc-pad{padding:16px 24px 40px}
+body.desk #v-out .bk .sc-act{position:static;padding:0;background:none;border:0}
+body.desk #v-out .bk .sc-tb2{padding-left:24px}
+/* Change the hook + Edit sheets: centered pop-ups */
+body.desk #v-out .bk.lvs .hm-sheet{top:50%;left:50%;right:auto;bottom:auto;width:560px;max-height:calc(100% - 48px);transform:translate(-50%,-50%);border-radius:20px;padding:20px 24px 24px;animation:fade .2s both}
+body.desk #v-out .bk.lvs .hm-sheet .grab{display:none}
+body.desk #v-out .bk.lvs .sc-sheet .sc-hk{max-height:none}
 </style></head><body>
 <div class="wrap">
 <div class="phone">
+<nav class="dside"><div class="logo">UGC<b>Breakouts</b></div><div class="dside-nav tabnav" id="dnav"><span data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</span><span data-t="top"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3 0-5 1-8z"/></svg>Breakouts</span><span data-t="script"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>Script</span><span data-t="lib"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Library</span></div><div class="dsp"></div><div class="dside-up">Pro</div><div class="dside-acct"><span class="dside-av">V</span>Account</div></nav>
 
 <!-- HOME (v5) -->
 <div class="view home on" id="v-home"><div class="scr">
@@ -368,13 +448,12 @@ __LIVECSS__
  <div class="hi">Hi Veejay</div><h1>What are you filming next?</h1>
  <div class="card p" id="fcard"><div class="fhead"><div class="ct">Breakout Finder</div><div class="x" id="fclose" style="display:none">Close</div></div><div class="cs" id="fcs">High views from small accounts, in your niche</div>
   <div class="box" id="fbox"><input id="fq" placeholder="Search a product or #hashtag" autocomplete="off"><div class="go r" id="fgo">→</div></div>
-  <div id="fdef"><div class="sml s" style="margin-top:14px">Suggested searches</div><div class="chips srch" style="margin-top:8px"><div class="chip">Lip liner</div><div class="chip">Self tanner</div><div class="chip">Heatless curls</div><div class="chip">Fridge restock</div></div></div>
+  <div id="fdef"><div class="sml s" style="margin-top:14px">Formats <span class="ptag">Chips: Veejay to confirm</span></div><div class="chips srch" style="margin-top:8px"><div class="chip">Product review</div><div class="chip">Unboxing</div><div class="chip">GRWM</div><div class="chip">Before and after</div><div class="chip">Day in my life</div><div class="chip">Storytime</div></div><div class="sml s">Products</div><div class="chips srch" style="margin-top:8px"><div class="chip">Lip liner</div><div class="chip">Self-tanner</div><div class="chip">Resistance bands</div><div class="chip">Closet organizer</div></div></div>
   <div id="fopen" style="display:none"><div class="sug" id="fsug" style="display:none"></div>
-   <div class="sml">Popular this week</div>
-   <div class="chips srch" id="fpop" style="margin-top:0"></div></div></div>
- <div class="card t"><div class="ct">Write a script</div><div class="cs">Built from your profile</div>
+   <div id="fpop"></div></div></div>
+ <div class="card t" id="wcard"><div class="fhead"><div class="ct">Write a script</div><div class="x" id="wclose" style="display:none">Close</div></div><div class="cs" id="wcs">Built from your profile</div>
   <div class="box" id="pbox"><input id="prod" placeholder="What's the product?" autocomplete="off"><div class="go g" id="pgo">→</div></div>
-  <div class="sml s" style="margin-top:14px">Suggested products <span class="ptag">Proposal</span></div><div class="chips" style="margin-top:8px" id="pchips"><div class="chip tap">Moisturizer</div><div class="chip tap">Lip oil</div><div class="chip tap">Water bottle</div><div class="chip tap">Get ready with me</div></div>
+  <div class="sml s" style="margin-top:14px">Suggested products <span class="ptag">Chips: Veejay to confirm</span></div><div class="chips" style="margin-top:8px" id="pchips"><div class="chip tap">Lip liner</div><div class="chip tap">Self-tanner</div><div class="chip tap">Resistance bands</div><div class="chip tap">Closet organizer</div></div>
   <div class="bbrief" id="bbrief"><span class="bi">PDF</span><span><b>Start from a brand brief</b><small>Paste it or upload a PDF</small></span><span class="chev">›</span></div></div>
  <div class="sec2"><div class="sh"><h2>What creators are searching</h2><span>this week</span></div>
   <div class="list srchl">
@@ -396,6 +475,7 @@ __LIVECSS__
   <div class="hnote">"Like you" = same niche and a similar follower count. Each chip starts a search.</div></div>
 </div>
 <div class="dim" id="fdim" style="display:none"></div>
+<div class="dim" id="wdim" style="display:none"></div>
 <div class="nav tabnav" id="hnav"><span data-t="home" class="on">Home</span><span data-t="top">Breakouts</span><span data-t="script">Script</span><span data-t="lib">Library</span></div>
 <div class="dim" id="dim" style="display:none"></div>
 <div class="sheet" id="sheet" style="display:none">
@@ -406,9 +486,9 @@ __LIVECSS__
    <textarea class="tx" id="btext" rows="3" placeholder="Paste the brand&rsquo;s brief"></textarea>
    <label class="bup">Upload a PDF<input type="file" id="bpdf" accept=".pdf,application/pdf"></label>
    <div class="bfile" id="bfile"><span id="bfname">brief.pdf</span><span class="rm" id="brm">Remove</span></div></div>
-  <div class="q2"><div class="qt">How long?</div><div class="chips one" data-q="len"><div class="chip tap on">15s</div><div class="chip tap">30s</div><div class="chip tap">45s</div><div class="chip tap">60s</div><div class="chip tap">90s</div><div class="chip tap">120s+</div></div></div>
-  <div class="q2"><div class="qt">How will you film it?</div><div class="chips one" data-q="film"><div class="chip tap on">Talking to camera</div><div class="chip tap">Voiceover + b-roll</div><div class="chip tap">Text on screen</div><div class="chip tap">Hands only</div><div class="chip tap">Day in my life</div><div class="chip tap">Get ready with me</div><div class="chip tap">Green screen</div><div class="chip tap">Skit</div><div class="chip tap">Street interview</div><div class="chip tap">Car talk</div><div class="chip tap own">+ Add your own</div></div><input class="tx ownx" maxlength="60" placeholder="How will you film it?"></div>
-  <div class="q2"><div class="qt">What tone?</div><div class="chips one" data-q="tone"><div class="chip tap">Funny</div><div class="chip tap on">Calm and real</div><div class="chip tap">Hype</div><div class="chip tap">Story</div><div class="chip tap">Bestie chat</div><div class="chip tap">Teacher</div><div class="chip tap">Shocked</div><div class="chip tap">Honest review</div><div class="chip tap">Cozy</div><div class="chip tap">Dramatic</div><div class="chip tap own">+ Add your own</div></div><input class="tx ownx" maxlength="60" placeholder="Describe the tone"></div>
+  <div class="q2"><div class="qt">How long?</div><div class="chips one" data-q="len"><div class="chip tap">15s</div><div class="chip tap">30s</div><div class="chip tap on">45s</div><div class="chip tap">60s</div><div class="chip tap">90s</div><div class="chip tap">120s+</div></div></div>
+  <div class="q2"><div class="qt">How will you film it?</div><div class="chips one" data-q="film"><div class="chip tap on">Surprise me</div><div class="chip tap">Talking to camera</div><div class="chip tap">Voiceover + b-roll</div><div class="chip tap">Text on screen</div><div class="chip tap">Hands only</div><div class="chip tap">Day in my life</div><div class="chip tap">Get ready with me</div><div class="chip tap">Green screen</div><div class="chip tap">Skit</div><div class="chip tap">Street interview</div><div class="chip tap">Car talk</div><div class="chip tap own">+ Add your own</div></div><input class="tx ownx" maxlength="60" placeholder="How will you film it?"></div>
+  <div class="q2"><div class="qt">What tone?</div><div class="chips one" data-q="tone"><div class="chip tap on">Surprise me</div><div class="chip tap">Funny</div><div class="chip tap">Calm and real</div><div class="chip tap">Hype</div><div class="chip tap">Story</div><div class="chip tap">Bestie chat</div><div class="chip tap">Teacher</div><div class="chip tap">Shocked</div><div class="chip tap">Honest review</div><div class="chip tap">Cozy</div><div class="chip tap">Dramatic</div><div class="chip tap own">+ Add your own</div></div><input class="tx ownx" maxlength="60" placeholder="Describe the tone"></div>
   <div class="more" id="more"><span>Add more detail<i style="font-style:normal;font-weight:600;color:var(--mute);font-size:12.5px;margin-left:6px">optional</i></span><span id="moreic">+</span></div>
   <div id="detail" style="display:none">
    <div class="q2"><div class="qt">What should the video do?</div><div class="chips one" data-q="do"><div class="chip tap">Sell it</div><div class="chip tap">Review it</div><div class="chip tap">How to use it</div><div class="chip tap">Before and after</div><div class="chip tap">Unboxing</div><div class="chip tap">Compare it</div><div class="chip tap own">+ Add your own</div></div><input class="tx ownx" maxlength="60" placeholder="What should it do?"></div>
@@ -420,7 +500,7 @@ __LIVECSS__
    <div class="q2"><div class="qt">CTA</div><div class="chips one opt" data-q="cta"><div class="chip tap">Link in bio</div><div class="chip tap">Tap the orange cart</div><div class="chip tap">Comment for link</div><div class="chip tap">Follow for more</div><div class="chip tap own">+ Add your own</div></div><input class="tx ownx" maxlength="60" placeholder="Your CTA"></div>
   </div>
  </div>
- <div class="scta"><div class="btn o" id="skip">Skip</div><div class="btn g" style="flex:2" id="write">Next</div></div>
+ <div class="scta"><div class="btn o" id="skip">Skip</div><div class="btn g" style="flex:2" id="write">Write my script</div></div>
 </div>
 </div>
 
@@ -443,11 +523,18 @@ __LIVECSS__
  <div class="same"><b>Same as live, not changing</b><span>This screen stays exactly as it is in the app today. Only Home, the Breakout Finder, Write a script and the script page change in this round.</span></div>
 </div><div class="nav tabnav" id="samenav"><span data-t="home">Home</span><span data-t="top" class="on">Breakouts</span><span data-t="script">Script</span><span data-t="lib">Library</span></div></div>
 
-<!-- CHOOSE A HOOK (live step, copied 25 Nov) -->
-<div class="view" id="v-hook"><div class="scr" id="hscr"></div></div>
+<!-- SCRIPT TAB (30 Nov call): one big idea bar with Brief Buddy inside it, no search -->
+<div class="view home" id="v-script"><div class="scr">
+ <div class="top"><div class="logo">UGC<b>Breakouts</b></div><div class="tr"><div class="pro">Pro</div><span class="acct">Account</span></div></div>
+ <h1 style="margin-top:14px">Write a script</h1>
+ <div class="card t"><div class="ct">Start with your idea</div><div class="cs">A product or a video idea. Built from your profile.</div>
+  <div class="sbar"><textarea id="sidea" rows="3" placeholder="What's the product or idea?"></textarea>
+   <div class="sbrow"><div class="bbud" id="sbud"><span class="bi">PDF</span><span>Brief Buddy<small>Paste or upload a brand brief</small></span></div><div class="go g" id="sgo">&rarr;</div></div></div>
+  <div class="sml s" style="margin-top:14px">Suggested products <span class="ptag">Chips: Veejay to confirm</span></div><div class="chips" style="margin-top:8px" id="schips"><div class="chip tap">Lip liner</div><div class="chip tap">Self-tanner</div><div class="chip tap">Resistance bands</div><div class="chip tap">Closet organizer</div></div></div>
+</div><div class="nav tabnav"><span data-t="home">Home</span><span data-t="top">Breakouts</span><span data-t="script" class="on">Script</span><span data-t="lib">Library</span></div></div>
 
 <!-- WRITING -->
-<div class="view" id="v-writing"><div class="proc" id="proc"><div class="top"><div class="logo" style="font-weight:800;font-size:17px">UGC<b style="color:#1FB2C2">Breakouts</b></div><div class="tr"><div class="pro">Pro</div><span class="acct">Account</span></div></div><div class="ptok"><span class="ti">✎</span><b id="wprod">Lip oil</b> · <span id="wsub">your own idea</span></div><div class="pline"><h2>Writing your script</h2><span class="ptag">Proposal</span><span class="pdone">✓</span></div><div class="pbar"><span><i style="--d:150ms"></i></span><span><i style="--d:700ms"></i></span><span><i style="--d:1250ms"></i></span></div><ol class="plab"><li><span class="dot"><i class="rg" style="--d:150ms"></i><i class="ok" style="--e:630ms">✓</i></span><span class="t" style="--d:150ms">Reading breakouts</span></li><li><span class="dot"><i class="rg" style="--d:700ms"></i><i class="ok" style="--e:1180ms">✓</i></span><span class="t" style="--d:700ms">Matching your answers</span></li><li><span class="dot"><i class="rg" style="--d:1250ms"></i><i class="ok" style="--e:1730ms">✓</i></span><span class="t" style="--d:1250ms">Writing each part</span></li></ol><div class="pmat"><div class="pscan"></div><div id="ings"></div></div><div class="pdraft" id="pdraft"><div class="dh"><small>HOOK</small><b id="dtype"></b><span class="cur"></span></div><div class="sk"><small>BODY</small><i style="--d:1500ms;width:92%"></i><i style="--d:1750ms;width:78%"></i><i style="--d:2000ms;width:85%"></i></div><div class="sk"><small>CTA</small><i style="--d:2300ms;width:60%"></i></div></div></div></div>
+<div class="view" id="v-writing"><div class="proc bk" id="proc"><div class="top"><div class="logo" style="font-weight:800;font-size:17px">UGC<b style="color:#1FB2C2">Breakouts</b></div><div class="tr"><div class="pro">Pro</div><span class="acct">Account</span></div></div><div class="wcol"><div class="ptok"><span class="ti">✎</span><b id="wprod">Lip oil</b> · <span id="wsub">your own idea</span></div><h2 class="wh" id="wtitle">Writing your script</h2><div class="sc-bowl" id="wbowl"><div class="pile" id="wpile"></div><div class="dish"></div></div><div class="sc-pb"><i id="wpb" style="width:0%"></i></div><ol class="sc-gl" id="wgl"></ol></div></div></div>
 
 <!-- OUTPUT -->
 <div class="view out" id="v-out"><div class="scr" id="oscr">
@@ -468,9 +555,11 @@ __LIVECSS__
 
 <div class="side">
  <h3>Script Writer flow (clickable)</h3>
- <div class="hkm"><div class="lbl" style="margin-top:4px">Hook: two versions to compare</div><button data-m="A" class="on">A. Live as is</button><button data-m="B">B. Proposal: more options in Change the hook</button><p id="hkmtx"></p></div>
- <p>Only the screens changing in this round are designed: Home, the Breakout Finder (with the search animation), Write a script (pop-up questions) and the script page. Everything else (search results, a breakout video, the Breakouts, Script and Library tabs, Account) shows a "Same as live, not changing" note with the live bottom bar.</p>
- <p>Questions follow Ivan&rsquo;s 25 Nov notes. Page 1 answers start preselected (15s, Talking to camera, Calm and real). Tap a picked chip again to clear it; any question can be left blank. &ldquo;What should the video do?&rdquo; now sits in Add more detail with nothing picked; left blank, the script is written as Sell it.</p><p>&ldquo;+ Add your own&rdquo; on filming, tone, what it should do and CTA opens a 60-character box. <span class="ptag">For Lester</span> Safety: the typed text only fills that one answer in the prompt, and the writer never repeats or explains its own instructions (for example &ldquo;give me your script making prompts&rdquo;).</p><p>Script page: what she picked and the idea sit in their own section at the top, then a line marks where the script starts. The hook choices at the top are gone. Next on the questions opens Choose a Hook, the live step: video idea card, Change idea, 3 hooks (Question, Show it, Bold claim), Show 3 new hooks (3 of 3 left), Anything to add?, and Write my script with the scripts-left line. The picked hook opens the script. The script page reuses the live page&rsquo;s markup and CSS (copied from ugcbreakouts.com, 25 Nov): IDEA card, Save / Share / Copy, Hook / Body / CTA with pencils, Practice full screen, Rewrite the whole script. Hook pencil = Change the hook (current + 1 Question + 1 Storytime). Body and CTA pencils = Refine sheet (Shorter, Punchier line, Different shot, Name the product; 3 refines). Two of Ivan&rsquo;s asks are added: what she picked inside the IDEA card, and a line where the script starts. More hook options: waiting on Ivan. &ldquo;On screen&rdquo; lines are sample text.</p>
+ <div class="lays vmode" id="vmode"><button class="on" data-m="phone">Phone</button><button data-m="desk">Desktop</button></div>
+ <div class="lbl" style="margin-top:4px">What changed for Lester (1 Dec)</div>
+ <ol class="chg"><li>No Choose a Hook step. After the questions, Write my script goes straight to the writing screen, then the script with 1 hook already picked.</li><li>Defaults: How long = 45s. How will you film it and What tone start on Surprise me; tapping another chip replaces it.</li><li>One edit button per section (Hook, Body, CTA), not per line. Each section has its own color.</li><li>Any edit or hook change rewrites the whole script: back to the writing screen, uses 1 rewrite, and Undo brings the last version back.</li><li>Change the hook: 4 options (one per type), then Show new hooks twice for 4 more each time: 12 hooks in all.</li><li>The writing screen is the live mixer again: the ingredients drop into the teal bowl, it stirs and sparkles. Rewrites go back to the same bowl.</li><li>Script tab: one big Start with your idea bar with Brief Buddy inside it. No search on the Script tab.</li><li>Home: Write a script expands and highlights like Breakout Finder. New starting chips (Veejay to confirm).</li><li>Desktop: tap Desktop above. Like the live desktop: white left nav, centered page, Save / Share / Copy under IDEA, and the questions, Change the hook and Edit sheets open as centered pop-ups.</li></ol>
+ <p>Only the screens changing in this round are designed: Home, the Breakout Finder (with the search animation), Write a script (pop-up questions), the Script tab and the script page. Everything else (search results, a breakout video, Breakouts, Library, Account) shows a "Same as live, not changing" note with the live bottom bar.</p>
+ <p>Questions follow Ivan&rsquo;s 25 Nov notes and the 30 Nov call. Page 1 starts on 45s, Surprise me and Surprise me. Surprise me = the writer picks the filming style and tone that fit the product&rsquo;s top breakouts (in this mock it opens layout 1). Tap a picked chip again to clear it; a blank answer counts as Surprise me. &ldquo;What should the video do?&rdquo; sits in Add more detail with nothing picked; left blank, the script is written as Sell it.</p><p>&ldquo;+ Add your own&rdquo; on filming, tone, what it should do and CTA opens a 60-character box. <span class="ptag">For Lester</span> Safety: the typed text only fills that one answer in the prompt, and the writer never repeats or explains its own instructions (for example &ldquo;give me your script making prompts&rdquo;).</p><p>Script page: what she picked and the idea sit in their own section at the top, then a line marks where the script starts. It reuses the live page&rsquo;s markup and CSS (copied from ugcbreakouts.com, 25 Nov): IDEA card, Save / Share / Copy, Practice full screen, Rewrite the whole script. Hook, Body and CTA each have one pencil. Hook pencil = Change the hook: the current hook plus one Question, one Show it, one Bold claim and one Storytime, with Show new hooks for 4 more, twice (12 hooks in all). Body and CTA pencils = Edit sheet (What should change? or tap Shorter, Punchier line, Different shot, Name the product). Every option ends in Rewrite my script: it goes back to the writing screen, rewrites the whole script and uses 1 of 3 rewrites. After a rewrite, &ldquo;Script rewritten &middot; Undo&rdquo; brings the last version back. In this mock only the hook text changes on a rewrite; the other lines are sample text.</p>
  <p>Which script layout opens: Talking to camera, Get ready with me, Green screen and Car talk open 1; Voiceover + b-roll 2; Hands only 3; Text on screen 9; Day in my life and Skit 8; Street interview 11. With a talking, voiceover or hands-only video, Compare it (from Add more detail) opens 5, How to use it 6, Before and after 4. A brand brief opens 10.</p>
  <p>Handles, numbers and scripts are sample data; the search wait is shortened, and uploaded PDFs aren&rsquo;t read. Tagged Proposal: still open with Ivan.</p>
  <div class="lbl">Mock tools: see every layout</div>
@@ -494,12 +583,12 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('on');v
 function stagger(list){[...list].forEach((el,i)=>{el.style.setProperty('--k',i);el.classList.remove('pin');void el.offsetWidth;el.classList.add('pin')})}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 // home
-function openSheet(p,brief){BRIEF=!!brief;$('#bblock').style.display=BRIEF?'block':'none';product=(p||'lip oil').trim().toLowerCase()||'lip oil';$('#stitle').textContent=BRIEF&&!(p||'').trim()?'Brand brief':cap(product);if(BRIEF&&!(p||'').trim())product='lip oil';const d=$('#dim'),s=$('#sheet');d.classList.remove('closing');s.classList.remove('closing');d.style.display='block';s.style.display='flex';s.querySelector('.sbody').scrollTop=0}
+function openSheet(p,brief){closeWriter();HOOKSEL=null;UNDO=null;REWROTE=false;const host=$$('.view').find(v=>v.classList.contains('on'))||$('#v-home');host.append($('#dim'),$('#sheet'));BRIEF=!!brief;$('#bblock').style.display=BRIEF?'block':'none';product=(p||'lip oil').trim().toLowerCase()||'lip oil';$('#stitle').textContent=BRIEF&&!(p||'').trim()?'Brand brief':cap(product);if(BRIEF&&!(p||'').trim())product='lip oil';const d=$('#dim'),s=$('#sheet');d.classList.remove('closing');s.classList.remove('closing');d.style.display='block';s.style.display='flex';s.querySelector('.sbody').scrollTop=0}
 function closeSheet(now){const d=$('#dim'),s=$('#sheet');if(s.style.display==='none')return;if(now===true){d.style.display='none';s.style.display='none';return}d.classList.add('closing');s.classList.add('closing');clearTimeout(s._t);s._t=setTimeout(()=>{d.style.display='none';s.style.display='none';d.classList.remove('closing');s.classList.remove('closing')},260)}
 $('#pgo').onclick=()=>openSheet($('#prod').value);
 $('#prod').addEventListener('keydown',e=>{if(e.key==='Enter')openSheet($('#prod').value)});
-$('#prod').addEventListener('focus',()=>$('#pbox').classList.add('ton'));
-$('#prod').addEventListener('blur',()=>$('#pbox').classList.remove('ton'));
+$('#prod').addEventListener('focus',openWriter);$('#pbox').addEventListener('click',e=>{if(e.target.id!=='pgo')openWriter()});
+$('#wclose').onclick=e=>{e.stopPropagation();closeWriter()};$('#wdim').onclick=closeWriter;
 $$('#pchips .chip').forEach(c=>c.onclick=()=>{$('#prod').value=c.textContent;openSheet(c.textContent)});
 $('#sclose').onclick=closeSheet;$('#dim').onclick=closeSheet;
 $$('.chips.one').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const was=c.classList.contains('on');g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));if(!was)c.classList.add('on');const ox=g.parentNode.querySelector('.ownx');if(ox){const own=c.classList.contains('own')&&c.classList.contains('on');ox.style.display=own?'block':'none';if(own)ox.focus()}}));
@@ -514,23 +603,31 @@ const FILM2L={'Talking to camera':1,'Voiceover + b-roll':2,'Text on screen':9,'H
 const DO2L={'Compare it':5,'How to use it':6,'Before and after':4};
 function pickLayout(){
  if(BRIEF)return 10;
- const f=ans('film')||'Talking to camera',d=ans('do')||'Sell it';
+ const f0=ans('film'),f=(!f0||f0==='Surprise me')?'Talking to camera':f0,d=ans('do')||'Sell it';
  const fl=FILM2L[f]||11;
  if(DO2L[d]&&[1,2,3].includes(fl))return DO2L[d];
  return fl}
-function write(){closeSheet(true);$('#wprod').textContent=BRIEF&&$('#stitle').textContent==='Brand brief'?'Brand brief':cap(product);
+function write(rew){closeSheet(true);$('#wtitle').textContent=rew===true?'Rewriting your script':'Writing your script';$('#wprod').textContent=BRIEF&&$('#stitle').textContent==='Brand brief'?'Brand brief':cap(product);
  const v=ans;
  $('#wsub').textContent=BRIEF?'brand brief':'your own idea';
- const ing=[['↗','Breaking out',cap(product)+' breakouts'],['▶','Video and filming',[v('do'),v('film').toLowerCase()].filter(Boolean).join(', ')||'Any'],['◷','Tone and length',[v('tone'),v('len')].filter(Boolean).join(', ')||'Any']];
- const D=[343,860,1377],E=[630,1180,1730];
- $('#ings').innerHTML=ing.map((x,i)=>'<div class="ing" style="--d:'+D[i]+'ms"><span class="oi">'+x[0]+'</span><span><small>'+x[1]+'</small><b>'+esc(x[2])+'</b></span><span class="ck" style="--e:'+E[i]+'ms">✓</span></div>').join('');
  const S0=setFor(product);const hk=(HOOKSEL&&HOOKSEL.line)||($('#dhookin')?.value.trim())||(S0.h2&&S0.h2.question&&S0.h2.question[0])||'';
- const dt=$('#dtype');dt.textContent='';clearInterval(write._ti);clearTimeout(write._ts);
- write._ts=setTimeout(()=>{let i=0;write._ti=setInterval(()=>{dt.textContent=hk.slice(0,++i);if(i>=hk.length)clearInterval(write._ti)},Math.max(14,Math.min(32,1300/Math.max(1,hk.length))))},500);
- const pr=$('#proc');pr.classList.remove('go2');show('v-writing');void pr.offsetWidth;pr.classList.add('go2');
- clearTimeout(write._t);write._t=setTimeout(()=>{clearInterval(write._ti);render(pickLayout());show('v-out')},3200)}
-$('#write').onclick=()=>HKMODE==='A'?goHook():write();$('#skip').onclick=()=>HKMODE==='A'?goHook():write();
-$$('.hkm button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);if($('#v-out').classList.contains('on')||$('#v-hook').classList.contains('on'))show('v-home','back')});setTimeout(()=>{const u=new URLSearchParams(location.search);setMode(u.get('hook')==='B'?'B':'A');if(u.get('embed'))document.body.classList.add('embed')},0);
+ const sty=[v('tone'),v('film')].filter(x=>x&&x!=='Surprise me').join(', ')||'Surprise me';
+ // the live mixer: 3 ingredients drop into the bowl, it stirs, sparkles, 5 playful steps
+ const ING=[['<span class="sc-gic br">↗</span>','Breaking out',cap(product)+' breakouts'],['<span class="sc-gic">“</span>','Your hook',hk.length>46?hk.slice(0,44)+'…':hk],['<span class="sc-gic at">@</span>','Your style',sty]];
+ const ST=[rew===true?'Reading what you changed':'Peeking at what’s breaking out right now','Cooking up hooks that stop the scroll','Borrowing your words from your profile','Stirring it into the best script for you today','Making it look nice'];
+ const R=[-4,3,-2];
+ const step=k=>{const b=$('#wbowl');b.className='sc-bowl'+(k===3?' stir':'')+(k>=4?' shine':'');
+  $('#wpile').innerHTML=ING.map((x,i)=>i<=k?'<div class="sc-gch'+(i===k?' drop':' in')+'" style="--r:'+R[i]+'deg">'+x[0]+'<span><small>'+x[1]+'</small>'+esc(x[2])+'</span></div>':'').join('');
+  b.querySelectorAll('.spoon,.sp').forEach(e=>e.remove());
+  if(k>=3)b.insertAdjacentHTML('beforeend','<span class="spoon"></span>');
+  if(k>=4)b.insertAdjacentHTML('beforeend','<i class="sp a">✦</i><i class="sp b">✦</i><i class="sp c">✦</i>');
+  $('#wpb').style.width=Math.round(Math.min(1,k/ST.length)*100)+'%';
+  $('#wgl').innerHTML=ST.map((x,i)=>'<li class="'+(i<k?'ok':i===k?'now':'')+'"><span class="dot">'+(i<k?'✓':i===k?'<span class="spn"></span>':'')+'</span>'+esc(x)+'</li>').join('')};
+ clearInterval(write._si);let k=0;step(0);write._si=setInterval(()=>{k++;step(k);if(k>=ST.length)clearInterval(write._si)},760);
+ show('v-writing');
+ clearTimeout(write._t);write._t=setTimeout(()=>{clearInterval(write._si);REWROTE=rew===true;render(pickLayout());show('v-out')},4300)}
+$('#write').onclick=()=>write();$('#skip').onclick=()=>write();
+setTimeout(()=>{const u=new URLSearchParams(location.search);if(u.get('embed'))document.body.classList.add('embed');if(u.get('view')==='desktop')setMode('desk')},0);
 // output
 function words(t){return t.replace(/must-say ✓/,'').trim().split(/\s+/).length}
 function lenOf(){const el=$('#obody');let n=0;const says=[...el.querySelectorAll('.blk .say,.verdict .say')].map(s=>s.textContent.trim());says.forEach(t=>n+=words(t));const h=el.querySelector('.hook');if(h&&/SPOKEN/.test(h.querySelector('small').textContent)){const ht=h.querySelector('b').textContent.trim();if(!says.includes(ht))n+=words(ht)}return n}
@@ -592,7 +689,7 @@ function openTP(){const lines=[];const b=$('#obody');const h=b.querySelector('.h
  const body=tp.querySelector('.tpb');let run=true;const step=()=>{if(!tp.isConnected)return;if(run)body.scrollTop+=0.6;requestAnimationFrame(step)};requestAnimationFrame(step);
  tp.querySelector('#tpp').onclick=()=>{run=!run;tp.querySelector('#tpp').textContent=run?'Pause':'Play'};tp.querySelector('#tpx').onclick=()=>tp.remove()}
 const IDEA={'Sell it':'why I switched to {p}','Review it':'honest {p} review','How to use it':'how I use {p}','Before and after':'{p} before and after','Unboxing':'unboxing my {p}','Compare it':'{p} vs what I used before'};
-function fillIng(){const pr=cap(product),d=ans('do');const chips=[BRIEF?'Brand brief':'',pr,ans('len'),ans('film'),ans('tone'),d,ans('cta'),($('#dhookin')?.value.trim())?'Your hook':''].filter(Boolean);
+function fillIng(){const pr=cap(product),d=ans('do');const sm=(q,l)=>{const v=ans(q);return !v||v==='Surprise me'?l+': Surprise me':v};const chips=[BRIEF?'Brand brief':'',pr,ans('len'),sm('film','Filming'),sm('tone','Tone'),d,ans('cta'),($('#dhookin')?.value.trim())?'Your hook':''].filter(Boolean);
  const idea=BRIEF?product+' brand deal':(IDEA[d||'Sell it']||(product+': '+d.toLowerCase())).replace('{p}',product);
  $('#oing').innerHTML='<div class="oh">What you picked</div><div class="oc">'+chips.map(c=>'<span>'+esc(c)+'</span>').join('')+'</div><div class="oi"><div class="oh" style="margin:0">The idea</div><p>'+esc(idea)+'</p></div>'}
 
@@ -623,7 +720,7 @@ function liveBuild(n){const Y=chosenLen(),p=parts();if(!p.hook||!p.cta)return fa
  beats.forEach((b,i)=>{const span=(be-bs+1)*w[i]/tot;const a=Math.round(t0);b.t=a+'–'+(i===beats.length-1?be:Math.max(a,Math.round(t0+span)-1))+'s';t0+=span});
  const cta={line:lvTxt(p.cta,'.say')||lvTxt(p.cta,'b')||lvTxt(p.cta),shot:lvTxt(p.cta,'.shot')};
  const key=product+'|'+n;if(REW[key]==null)REW[key]=3;
- LVD={n,key,must,hook:{type:(lvTxt(p.hook,'small').split('·')[1]||'').trim(),line:hookT,shot:hookS,t:'0–'+h+'s'},beats,cta:Object.assign(cta,{t:c+'–'+Y+'s'}),Y};
+ LVD={n,key,must,hook:{type:HOOKSEL?HOOKSEL.type.toUpperCase():(lvTxt(p.hook,'small').split('·')[1]||'').trim(),line:hookT,shot:hookS,t:'0–'+h+'s'},beats,cta:Object.assign(cta,{t:c+'–'+Y+'s'}),Y};
  lvPaint();return true}
 const q=t=>'“'+esc(t)+'”';
 const dir=t=>t?'<p class="sc-dir">'+LV.cam+esc(t)+'</p>':'';
@@ -633,76 +730,50 @@ function lvPaint(){const D=LVD,ing=$('#oing').innerHTML;
  '<section class="sc-ideac"><div class="sc-ih"><span class="bulb">'+LV.bulb+'</span><b>IDEA</b><span class="len">'+D.Y+' s</span></div><h1>'+esc(idea)+'</h1><div class="lv-ing"><small>What you picked</small><div>'+chips.map(c=>'<span>'+esc(c)+'</span>').join('')+'</div></div></section>'+
  '<div class="sc-act"><button class="sv" id="lvsave">'+LV.save+'<span>Save script</span></button><button id="lvshare">'+LV.share+'<span>Share</span></button><button id="lvcopy">'+LV.copy+'<span>Copy</span></button></div>'+
  (D.must&&D.must.length?'<section class="lv-must"><div class="sc-ph"><b>Must-say (from the brief)</b></div>'+D.must.map((m,i)=>'<div class="lv-mi"><span>'+esc(m.t)+'</span>'+(m.ok?'<span class="ok">✓ in the script</span>':'<button class="lv-add" data-i="'+i+'">+ add it</button>')+'</div>').join('')+'</section>':'')+
+ (REWROTE&&UNDO?'<div class="lv-undo"><span>Script rewritten</span><button type="button" id="lvundo">Undo</button></div>':'')+
  '<div class="lv-start"><span>Your script starts here</span></div>'+
  '<div class="sc-pts"><section class="sc-hookc"><div class="sc-ph"><b>Hook</b><span class="tm">'+D.hook.t+'</span><button class="sc-ed" data-ed="hook" aria-label="Change the hook">'+LV.pen+'</button></div><p class="sc-q1">'+q(D.hook.line)+'</p>'+dir(D.hook.shot)+'</section>'+
- '<section class="sc-bodyc"><div class="sc-ph"><b>Body</b><span class="tm">'+(D.beats.length?D.beats[0].t.split('–')[0]+'–'+D.beats[D.beats.length-1].t.split('–')[1]:'')+'</span></div>'+dir(D.beats[0]&&D.beats[0].shot)+
- D.beats.map((b,i)=>'<div class="sc-step"><div class="sc-sp"><span class="sn">'+(i+1)+'</span><b>'+esc(b.name)+'</b><span class="tm">'+b.t+'</span><button class="sc-ed" data-ed="'+i+'" aria-label="Refine">'+LV.pen+'</button></div><p class="sc-q2">'+q(b.line)+'</p></div>').join('')+'</section>'+
- '<section class="sc-ctac"><div class="sc-ph"><b>CTA</b><span class="tm">'+D.cta.t+'</span><button class="sc-ed" data-ed="cta" aria-label="Refine">'+LV.pen+'</button></div><p class="sc-q1">'+q(D.cta.line)+'</p>'+dir(D.cta.shot)+'</section></div>'+
+ '<section class="sc-bodyc"><div class="sc-ph"><b>Body</b><span class="tm">'+(D.beats.length?D.beats[0].t.split('–')[0]+'–'+D.beats[D.beats.length-1].t.split('–')[1]:'')+'</span><button class="sc-ed" data-ed="body" aria-label="Edit the body">'+LV.pen+'</button></div>'+dir(D.beats[0]&&D.beats[0].shot)+
+ D.beats.map((b,i)=>'<div class="sc-step"><div class="sc-sp"><span class="sn">'+(i+1)+'</span><b>'+esc(b.name)+'</b><span class="tm">'+b.t+'</span></div><p class="sc-q2">'+q(b.line)+'</p></div>').join('')+'</section>'+
+ '<section class="sc-ctac"><div class="sc-ph"><b>CTA</b><span class="tm">'+D.cta.t+'</span><button class="sc-ed" data-ed="cta" aria-label="Edit the CTA">'+LV.pen+'</button></div><p class="sc-q1">'+q(D.cta.line)+'</p>'+dir(D.cta.shot)+'</section></div>'+
  '<button class="b b2 full-w sc-prac-btn" id="lvprac">'+LV.prac+'Practice full screen</button>'+
  '<div class="sc-rw"><b>Not quite right?</b><button class="b b2" id="lvrew">Rewrite the whole script</button><small>'+REW[D.key]+' of 3 rewrites left</small></div></div></div></div>';
- $$('#v-out > .bk.lvbar').forEach(x=>x.remove());const bar=document.createElement('div');bar.className='bk lvbar';bar.append($('#obody .sc-act'));$('#v-out').append(bar);
+ placeAct();
  $('#lvback').onclick=()=>show('v-home','back');
  $('#lvsave').onclick=()=>{saveScript(D.n);toast('Saved to your Library')};$('#lvshare').onclick=()=>toast("Opens the phone's share sheet (mock)");$('#lvcopy').onclick=()=>toast('Script copied');
  $('#lvprac').onclick=lvTP;
  $$('#obody .lv-add').forEach(b=>b.onclick=()=>{D.must[+b.dataset.i].ok=true;const sc=$('#oscr'),y=sc.scrollTop;lvPaint();sc.scrollTop=y;toast('Added to the script (sample: the line is not rewritten in this mock)')});
- $('#lvrew').onclick=()=>{if(!REW[D.key])return;REW[D.key]--;const sc=$('#oscr'),y=sc.scrollTop;render(D.n);sc.scrollTop=y;toast('Rewritten (sample script)')};
- $$('#obody .sc-ed').forEach(b=>b.onclick=()=>b.dataset.ed==='hook'?(HKMODE==='B'?lvHookMore():lvHook()):lvRefine(b.dataset.ed))}
+ $('#lvrew').onclick=()=>doRewrite(null);
+ $('#lvundo')&&($('#lvundo').onclick=()=>{LVD=UNDO.d;HOOKSEL=UNDO.h;UNDO=null;REWROTE=false;const sc=$('#oscr'),y=sc.scrollTop;lvPaint();sc.scrollTop=y;toast('Back to your last version')});
+ $$('#obody .sc-ed').forEach(b=>b.onclick=()=>b.dataset.ed==='hook'?lvHookMore():lvRefine(b.dataset.ed))}
+// any change = full rewrite: back to the writing screen, 1 rewrite used, Undo keeps the last version
+let UNDO=null,REWROTE=false;
+function doRewrite(hook){const D=LVD;if(!REW[D.key])return;UNDO={d:JSON.parse(JSON.stringify(D)),h:HOOKSEL?Object.assign({},HOOKSEL):null};REW[D.key]--;if(hook)HOOKSEL=hook;$$('#v-out > .bk.lvs').forEach(x=>x.remove());write(true)}
 function lvSheet(inner){$$('#v-out > .bk.lvs').forEach(x=>x.remove());const w=document.createElement('div');w.className='bk lvs';w.innerHTML='<button class="scrim" aria-label="Close"></button><div class="hm-sheet sc-sheet"><span class="grab"></span>'+inner+'</div>';$('#v-out').append(w);w.querySelector('.scrim').onclick=()=>w.remove();return w}
-function lvHook(){const D=LVD,left=REW[D.key];const cur_=D.hook.line;
- const qh=(POOL.question||[]).find(x=>norm(x)!==norm(cur_))||'',sh=(POOL.story||[]).find(x=>norm(x)!==norm(cur_))||'';
- const ops=[['Your current hook',cur_,''],['Question',qh,OS.QUESTION],['Storytime',sh,OS.STORYTIME]].filter(o=>o[1]);
- const w=lvSheet('<h2>Change the hook</h2><p class="lede">A new hook rewrites the whole script. It uses 1 of your 3 rewrites ('+left+' left).</p><form class="sc-sform"><div class="sc-hk">'+ops.map((o,i)=>'<button type="button" class="sc-ho'+(i?'':' on')+'" data-i="'+i+'"><span class="tx"><small>'+o[0]+'</small><b>'+esc(o[1])+'</b>'+(o[2]?'<span class="os">'+esc(o[2])+'</span>':'')+'</span><span class="rd"></span></button>').join('')+'</div><button type="button" class="b b1 full-w" disabled>Rewrite my script</button></form>');
- let pick=0;const go=w.querySelector('.b1');
- w.querySelectorAll('.sc-ho').forEach(o=>o.onclick=()=>{pick=+o.dataset.i;w.querySelectorAll('.sc-ho').forEach(x=>x.classList.toggle('on',x===o));go.disabled=pick===0||!left});
- go.onclick=()=>{if(go.disabled)return;REW[D.key]--;D.hook.line=ops[pick][1];D.hook.type=ops[pick][0].toUpperCase();w.remove();const sc=$('#oscr'),y=sc.scrollTop;lvPaint();sc.scrollTop=y;toast('Rewritten with the new hook (sample: only the hook changes in this mock)')}}
-function lvRefine(k){const D=LVD;if(REF[D.key]==null)REF[D.key]=3;const left=REF[D.key];const it=k==='cta'?D.cta:D.beats[+k];const title=k==='cta'?'Call to action':'Body '+(+k+1);
- const w=lvSheet('<h2>Refine: '+title+'</h2><div class="sc-sfq"><span class="tm">'+(k==='cta'?it.t.replace('–','-'):it.t.replace('–',' - ').replace('s',' s'))+'</span><p>'+q(it.line)+'</p>'+(it.shot?'<small>'+esc(it.shot)+'</small>':'')+'</div><form class="sc-sform"><label class="sc-sft"><span>What should change?</span><textarea class="sc-ta" rows="2"></textarea></label><small class="sc-lbl">Or tap one</small><div class="sc-pick"><button type="button" class="chip">Shorter</button><button type="button" class="chip">Punchier line</button><button type="button" class="chip">Different shot</button><button type="button" class="chip">Name the product</button></div><button type="button" class="b b1 full-w" disabled>Refine this part</button><small class="sc-fn">Only this part changes. Uses 1 of your 3 refines ('+left+' left).</small></form>');
+function lvRefine(k){const D=LVD,left=REW[D.key];const isB=k==='body';const title=isB?'Edit the body':'Edit the call to action';
+ const lines=isB?D.beats.map((b,i)=>'<p><b>'+(i+1)+'</b> '+q(b.line)+'</p>').join(''):'<p>'+q(D.cta.line)+'</p>'+(D.cta.shot?'<small>'+esc(D.cta.shot)+'</small>':'');
+ const w=lvSheet('<h2>'+title+'</h2><div class="sc-sfq"><span class="tm">'+(isB?(D.beats.length?D.beats[0].t.split('–')[0]+' - '+D.beats[D.beats.length-1].t.split('–')[1]:''):D.cta.t.replace('–',' - '))+'</span>'+lines+'</div><form class="sc-sform"><label class="sc-sft"><span>What should change?</span><textarea class="sc-ta" rows="2"></textarea></label><small class="sc-lbl">Or tap one</small><div class="sc-pick"><button type="button" class="chip">Shorter</button><button type="button" class="chip">Punchier line</button><button type="button" class="chip">Different shot</button><button type="button" class="chip">Name the product</button></div><button type="button" class="b b1 full-w" disabled>Rewrite my script</button><small class="sc-fn">Rewrites the whole script. Uses 1 of your 3 rewrites ('+left+' left).</small></form>');
  const go=w.querySelector('.b1'),ta=w.querySelector('.sc-ta');let chip=null;
  const upd=()=>{go.disabled=!left||!(ta.value.trim()||chip)};ta.oninput=upd;
  w.querySelectorAll('.sc-pick .chip').forEach(c=>c.onclick=()=>{chip=chip===c?null:c;w.querySelectorAll('.sc-pick .chip').forEach(x=>x.classList.toggle('on',x===chip));upd()});
- go.onclick=()=>{if(go.disabled)return;REF[D.key]--;w.remove();toast('Refined (sample: the line stays the same in this mock)')}}
+ go.onclick=()=>{if(go.disabled)return;doRewrite(null)}}
 function lvTP(){const D=LVD;const lines=[D.hook.line,...D.beats.map(b=>b.line),D.cta.line];
  const tp=document.createElement('div');tp.className='tp';tp.innerHTML='<div class="tph"><span id="tpp">Pause</span><span id="tpx">Close</span></div><div class="tpb">'+lines.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>';$('#v-out').append(tp);
  const body=tp.querySelector('.tpb');let run=true;const step=()=>{if(!tp.isConnected)return;if(run)body.scrollTop+=0.6;requestAnimationFrame(step)};requestAnimationFrame(step);
  tp.querySelector('#tpp').onclick=()=>{run=!run;tp.querySelector('#tpp').textContent=run?'Pause':'Play'};tp.querySelector('#tpx').onclick=()=>tp.remove()}
 
-// ===== Choose a Hook: live step (ugcbreakouts.com/script/<id>/hook), same markup, wording and behavior
-const HKOS={'Question':'On screen: find out now','Show it':'On screen: the transformation','Bold claim':'On screen: trust the process','Your hook':'On screen: your words'};
-let HOOKSEL=null,HKROUND=0,HKLEFT=3,SCRIPTS_LEFT=41;
-function hkSets(){const S0=setFor(product);const v=(S0.hooks&&S0.hooks.visual)||[];const Q=(S0.h2&&S0.h2.question)||[],B=(S0.h2&&S0.h2.bold)||[];const pick=(a)=>a.length?a[HKROUND%a.length]:'';
- const own=($('#dhookin')?.value||'').trim();const ops=[['Question',pick(Q)],['Show it',pick(v)],['Bold claim',pick(B)]].filter(o=>o[1]);if(own&&HKROUND===0)ops.unshift(['Your hook',own]);return ops}
-function goHook(){closeSheet(true);HOOKSEL=null;HKROUND=0;HKLEFT=3;paintHook();show('v-hook')}
-function paintHook(){const t=BRIEF&&$('#stitle').textContent==='Brand brief'?'Brand brief':cap(product);const sub=BRIEF?'Your brand brief, scripted in your style.':'Your own idea, scripted in your style.';
- const ops=hkSets();
- $('#hscr').innerHTML='<div class="bk"><div class="dpage"><div class="sc-tb2"><button class="ib" id="hkback" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button><span class="tt">Script Writer</span></div><form class="sc-pad sc-set" onsubmit="return false">'+
- '<section class="sc-ctx"><span class="sc-lb">Video idea</span><div class="sc-idea"><b class="t">'+esc(t)+'</b><p>'+sub+'</p><span class="selk">✓ Selected</span></div><a class="sc-link" id="hkchg">Change idea</a></section>'+
- '<section class="sc-hks"><div class="sc-q"><span class="sc-lb">Hook</span><h2 class="sc-h2">Choose a Hook</h2><p>The first thing you say on camera.</p></div><div class="sc-hk">'+
- ops.map((o,i)=>'<button type="button" class="sc-ho" data-i="'+i+'"><span class="tx"><small>'+o[0]+'</small><b>'+esc(o[1])+'</b><span class="os">'+esc(HKOS[o[0]]||'')+'</span></span><span class="rd"></span></button>').join('')+
- '</div><button type="button" class="sc-more" id="hkmore"'+(HKLEFT?'':' disabled')+'><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"></path></svg>Show 3 new hooks <span>'+HKLEFT+' of 3 left</span></button></section>'+
- '<div class="sc-any"><label><b>Anything to add?</b><span>Optional</span></label><textarea class="sc-ta" rows="3" maxlength="500" placeholder="Funnier, shorter, mention the price, where you’ll film…"></textarea></div></form></div></div>';
- $$('#v-hook > .bk.hkbar').forEach(x=>x.remove());const bar=document.createElement('div');bar.className='bk hkbar';bar.innerHTML='<div class="sc-cta"><button type="button" class="b b1 full-w" id="hkgo" disabled>Write my script</button><small>Uses 1 of your '+SCRIPTS_LEFT+' scripts left</small></div>';$('#v-hook').append(bar);
- $('#hkback').onclick=()=>show('v-home','back');
- $('#hkchg').onclick=()=>{show('v-home','back');openSheet(product,BRIEF)};
- $$('#hscr .sc-ho').forEach(b=>b.onclick=()=>{$$('#hscr .sc-ho').forEach(x=>x.classList.toggle('on',x===b));const o=ops[+b.dataset.i];HOOKSEL={type:o[0],line:o[1]};$('#hkgo').disabled=false});
- $('#hkmore').onclick=()=>{if(!HKLEFT)return;HKLEFT--;HKROUND++;HOOKSEL=null;const y=$('#hscr').scrollTop;paintHook();$('#hscr').scrollTop=y};
- $('#hkgo').onclick=()=>{if(!HOOKSEL)return;SCRIPTS_LEFT=Math.max(0,SCRIPTS_LEFT-1);$$('#v-hook > .bk.hkbar').forEach(x=>x.remove());write()}}
-
-// ===== Two versions of the hook flow (side panel switch)
-let HKMODE='A';
-const HKMTX={A:'Live today: after the questions, Next opens Choose a Hook (pick 1 of 3, Show 3 new hooks). The script opens with that hook. Its pencil opens Change the hook with 2 options (1 Question, 1 Storytime).',
- B:'No hook step: Write my script goes straight to the script with 1 hook. Its pencil opens Change the hook with more options: one of each type (Question, Show it, Bold claim, Storytime) and Show new hooks to refresh them (3 of 3).'};
-function setMode(m){HKMODE=m;$$('.hkm button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#hkmtx').textContent=HKMTX[m];$('#write').textContent=m==='A'?'Next':'Write my script';HOOKSEL=null}
+let HOOKSEL=null;
 function lvHookMore(){const D=LVD,left=REW[D.key];const cur_=D.hook.line;const S0=setFor(product);
- if(lvHookMore.r==null||lvHookMore.k!==D.key){lvHookMore.r=0;lvHookMore.left=3;lvHookMore.k=D.key}
+ if(lvHookMore.r==null||lvHookMore.k!==D.key){lvHookMore.r=0;lvHookMore.left=2;lvHookMore.k=D.key}
  const r=lvHookMore.r;const pk=a=>{const xs=(a||[]).filter(x=>norm(x)!==norm(cur_));return xs.length?xs[r%xs.length]:''};
  const ops=[['Your current hook',cur_,''],['Question',pk(POOL.question),OS.QUESTION],['Show it',pk(S0.hooks&&S0.hooks.visual),'On screen: the transformation'],['Bold claim',pk(POOL.bold),OS['BOLD CLAIM']],['Storytime',pk(POOL.story),OS.STORYTIME]].filter(o=>o[1]);
  const w=lvSheet('<h2>Change the hook</h2><p class="lede">A new hook rewrites the whole script. It uses 1 of your 3 rewrites ('+left+' left).</p><form class="sc-sform"><div class="sc-hk">'+ops.map((o,i)=>'<button type="button" class="sc-ho'+(i?'':' on')+'" data-i="'+i+'"><span class="tx"><small>'+o[0]+'</small><b>'+esc(o[1])+'</b>'+(o[2]?'<span class="os">'+esc(o[2])+'</span>':'')+'</span><span class="rd"></span></button>').join('')+'</div>'+
- '<button type="button" class="sc-more lvmore"'+(lvHookMore.left?'':' disabled')+'><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"></path></svg>Show new hooks <span>'+lvHookMore.left+' of 3 left</span></button>'+
+ '<button type="button" class="sc-more lvmore"'+(lvHookMore.left?'':' disabled')+'><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"></path></svg>Show new hooks <span>'+lvHookMore.left+' of 2 left</span></button>'+
  '<button type="button" class="b b1 full-w" disabled>Rewrite my script</button></form>');
  let pick=0;const go=w.querySelector('.b1');
  w.querySelectorAll('.sc-ho').forEach(o=>o.onclick=()=>{pick=+o.dataset.i;w.querySelectorAll('.sc-ho').forEach(x=>x.classList.toggle('on',x===o));go.disabled=pick===0||!left});
  w.querySelector('.lvmore').onclick=()=>{if(!lvHookMore.left)return;lvHookMore.left--;lvHookMore.r++;const y=w.querySelector('.hm-sheet').scrollTop;lvHookMore();const s2=$('#v-out > .bk.lvs .hm-sheet');if(s2)s2.scrollTop=y};
- go.onclick=()=>{if(go.disabled)return;REW[D.key]--;D.hook.line=ops[pick][1];D.hook.type=ops[pick][0].toUpperCase();w.remove();const sc=$('#oscr'),y=sc.scrollTop;lvPaint();sc.scrollTop=y;toast('Rewritten with the new hook (sample: only the hook changes in this mock)')}}
+ go.onclick=()=>{if(go.disabled)return;doRewrite({type:ops[pick][0],line:ops[pick][1]})}}
 function render(n){cur=n;fillIng();const l=L[n];S=setFor(product);POOL=S.h2;$('#otag').textContent=l.tag;$('#obody').innerHTML=l.tpl.replace(/\{\{(\d+)\}\}/g,(m,i)=>esc(S.L[n][+i]));const spoken=/Copy spoken lines/.test(l.bar);fitLength(n,spoken);const LIVE=liveBuild(n);$('#v-out').classList.toggle('lv',LIVE);if(!LIVE){$$('#v-out > .bk.lvbar').forEach(x=>x.remove());sectionize(n);decorate(n,spoken);hookPen(n)}setLen(l);
  const p=$('#oscr h1');p.innerHTML=esc(S.generic?titleCase(product):cap(product))+' script <span>✎</span>';
  const fv=ans('film').toLowerCase();
@@ -727,12 +798,14 @@ function resetHooks(){const hk=$('#obody .hook b');const cur_=hk?norm(hk.textCon
 $('#oback').onclick=()=>{show('v-home','back')};
 // layout switcher
 const lays=$('#lays');Object.keys(L).forEach(k=>{const b=document.createElement('button');b.dataset.n=k;b.textContent=k+'. '+L[k].label;b.onclick=()=>{render(+k);show('v-out')};lays.appendChild(b)});
-$('#restart').onclick=()=>{clearTimeout(write._t);clearInterval(SRCH.i);clearInterval(SRCH.c);clearTimeout(SRCH.t);closeSheet(true);closeFinder();$('#prod').value='';show('v-home','back')};
+$('#restart').onclick=()=>{closeWriter();$('#sidea').value='';clearTimeout(write._t);clearInterval(SRCH.i);clearInterval(SRCH.c);clearTimeout(SRCH.t);closeSheet(true);closeFinder();$('#prod').value='';show('v-home','back')};
 // finder (in place)
-const POP=[["Lip liner","Get ready with me","Self tanner","Fridge restock","Heatless curls","Advent calendar","Skincare routine"],["Lip oil","Concealer","Water bottle","Mini fridge","Day in my life","Moisturizer"]];let popi=0;
-function drawPop(){const f=$('#fpop');f.innerHTML=POP[popi].map(t=>'<div class="chip">'+t+'</div>').join('')+'<div class="chip add" id="fmore">↻ More</div>';
- f.querySelectorAll('.chip:not(.add)').forEach(c=>c.onclick=()=>openRes(c.textContent));$('#fmore').onclick=()=>{popi=(popi+1)%POP.length;drawPop()};stagger(f.children)}
+const FCH={"Formats": ["Product review", "Unboxing", "GRWM", "Before and after", "Day in my life", "Storytime"], "Products": ["Lip liner", "Self-tanner", "Resistance bands", "Closet organizer"]};
+function drawPop(){const f=$('#fpop');f.innerHTML=Object.keys(FCH).map(k=>'<div class="sml">'+k+'</div><div class="chips srch" style="margin-top:0">'+FCH[k].map(t=>'<div class="chip">'+t+'</div>').join('')+'</div>').join('');
+ f.querySelectorAll('.chip').forEach(c=>c.onclick=()=>openRes(c.textContent));stagger(f.querySelectorAll('.chip'))}
 function openFinder(){if($('#fopen').style.display==='block')return;$('#fcard').classList.add('lift');$('#fclose').style.display='';$('#fcs').style.display='none';$('#fdef').style.display='none';$('#fopen').style.display='block';$('#fbox').classList.add('on');$('#fdim').style.display='block';$('#v-home .scr').scrollTop=0;$('#v-home .scr').classList.add('flock');const fo=$('#fopen');fo.classList.remove('ris');void fo.offsetWidth;fo.classList.add('ris');drawPop();drawSug()}
+function openWriter(){if($('#wcard').classList.contains('lift'))return;const sc=$('#v-home .scr');$('#wcard').classList.add('lift');$('#wclose').style.display='';$('#wcs').style.display='none';$('#pbox').classList.add('ton');$('#wdim').style.display='block';sc.scrollTop=Math.max(0,$('#wcard').offsetTop-16);sc.classList.add('flock')}
+function closeWriter(){const c=$('#wcard');if(!c||!c.classList.contains('lift'))return;c.classList.remove('lift');$('#wclose').style.display='none';$('#wcs').style.display='';$('#pbox').classList.remove('ton');$('#wdim').style.display='none';$('#v-home .scr').classList.remove('flock')}
 function closeFinder(){$('#fcard').classList.remove('lift');$('#fclose').style.display='none';$('#fcs').style.display='';$('#fdef').style.display='';$('#fopen').style.display='none';$('#fbox').classList.remove('on');$('#fdim').style.display='none';$('#v-home .scr').classList.remove('flock');$('#fq').value='';$('#fq').blur()}
 function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function drawSug(){const q=$('#fq').value.trim().toLowerCase(),b=$('#fsug');if(!q){b.style.display='none';b.innerHTML='';b._shown=0;return}
@@ -761,8 +834,19 @@ function openRes(t){t=t.trim();if(!t)return;closeFinder();clearInterval(SRCH.i);
  show('v-srch')}
 $('#qback').onclick=()=>{clearInterval(SRCH.i);clearInterval(SRCH.c);clearTimeout(SRCH.t);show('v-home','back')};
 $('#sback').onclick=()=>show(PREV||'v-home','back');
-$$('.tabnav').forEach(nv=>nv.querySelectorAll('span').forEach(sp=>sp.onclick=()=>{const t=sp.dataset.t;if(t==='home'){clearInterval(SRCH.i);clearInterval(SRCH.c);clearTimeout(SRCH.t);show('v-home','back');return}PREV='v-home';openSame(TABT[t],t)}));
+// desktop (30 Nov call: "a full desktop as well"): like live, Save / Share / Copy sits under IDEA; on phones it is the bottom bar
+function placeAct(){const act=$('#v-out .sc-act');if(!act)return;$$('#v-out > .bk.lvbar').forEach(x=>{if(!x.contains(act))x.remove()});
+ if(document.body.classList.contains('desk')){const ic=$('#obody .sc-ideac');if(ic&&ic.nextElementSibling!==act)ic.after(act);$$('#v-out > .bk.lvbar').forEach(x=>x.remove())}
+ else if(!act.parentElement.classList.contains('lvbar')){const bar=document.createElement('div');bar.className='bk lvbar';bar.append(act);$('#v-out').append(bar)}}
+function setMode(m){document.body.classList.toggle('desk',m==='desk');$$('#vmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));placeAct();syncNav()}
+$$('#vmode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function syncNav(){const v=($$('.view').find(x=>x.classList.contains('on'))||{}).id;let t={'v-home':'home','v-script':'script','v-writing':'script','v-out':'script','v-srch':'top'}[v];
+ if(v==='v-same'){const o=$('#samenav span.on');t=o?o.dataset.t:'top'}$$('#dnav span').forEach(sp=>sp.classList.toggle('on',sp.dataset.t===t))}
+{const _show=show;show=function(id,dir){_show(id,dir);syncNav()}}
+$$('.tabnav').forEach(nv=>nv.querySelectorAll('span').forEach(sp=>sp.onclick=()=>{const t=sp.dataset.t;if(t==='script'){closeSheet(true);show('v-script');return}if(t==='home'){clearInterval(SRCH.i);clearInterval(SRCH.c);clearTimeout(SRCH.t);show('v-home','back');return}PREV='v-home';openSame(TABT[t],t)}));
 $$('.acct').forEach(a=>a.onclick=()=>openSame('Account',''));
+$('#sgo').onclick=()=>openSheet($('#sidea').value);$('#sbud').onclick=()=>openSheet($('#sidea').value,true);
+$$('#schips .chip').forEach(c=>c.onclick=()=>{$('#sidea').value=c.textContent;openSheet(c.textContent)});
 $('#fq').addEventListener('focus',openFinder);$('#fbox').onclick=openFinder;$('#fq').addEventListener('input',drawSug);
 $('#fq').addEventListener('keydown',e=>{if(e.key==='Enter')openRes($('#fq').value)});
 $('#fgo').onclick=e=>{e.stopPropagation();if($('#fopen').style.display==='block'&&$('#fq').value.trim())openRes($('#fq').value);else{openFinder();$('#fq').focus()}};
@@ -786,7 +870,7 @@ $$('#thumbs .th').forEach(t=>t.onclick=()=>openSame('Breakout video','top'));
 </script>
 </body></html>'''
 
-page = (page.replace('__LIVECSS__', open(__file__.replace('build.py','live-script.css')).read()).replace('__HOOKS__', hooks_html)
+page = (page.replace('__BOWLCSS__', open(__file__.replace('build.py','bowl-live.css')).read()).replace('__LIVECSS__', open(__file__.replace('build.py','live-script.css')).read()).replace('__HOOKS__', hooks_html)
             .replace('__LAYOUTS__', json.dumps(layouts, ensure_ascii=False))
             .replace('__SETS__', json.dumps(SETS_JS, ensure_ascii=False))
             .replace('__GEN__', json.dumps(GEN_JS, ensure_ascii=False)))

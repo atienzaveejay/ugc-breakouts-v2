@@ -1,0 +1,65 @@
+// Desktop pass (30 Nov call: "a full desktop as well"). Run: node shoot_desk.cjs [outdir]  (repo served on 127.0.0.1:8765)
+// Called from shoot_1dec.cjs too; exports run(browser, outDir) -> [[name, pass], ...]
+const { chromium } = require('/Users/veejayatienza/.npm/_npx/9833c18b2d85bc59/node_modules/playwright');
+async function run(b, OUT) {
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  const ok = []; const chk = (n, c) => ok.push([n, !!c]);
+  const shot = n => p.screenshot({ path: OUT + '/' + n + '.png' });
+  const onView = () => p.evaluate(() => (document.querySelector('.view.on') || {}).id);
+  const box = s => p.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } }, s);
+  const noOverflow = () => p.evaluate(() => { const ph = document.querySelector('.phone').getBoundingClientRect(); const v = document.querySelector('.view.on'); const sc = v.querySelector('.scr,.proc'); return (!sc || sc.scrollWidth <= sc.clientWidth + 1) && document.documentElement.scrollWidth <= innerWidth });
+  await p.goto('http://127.0.0.1:8765/script-writer-flow/index.html?view=desktop'); await p.waitForTimeout(700);
+  await shot('d-01-home');
+  chk('desktop: left nav shows', await p.evaluate(() => getComputedStyle(document.querySelector('.dside')).display === 'flex'));
+  chk('desktop: bottom tab bar hidden', await p.evaluate(() => getComputedStyle(document.querySelector('#hnav')).display === 'none'));
+  const f = await box('#fcard'), w = await box('#wcard');
+  chk('desktop home: Breakout Finder and Write a script side by side', f && w && Math.abs(f.y - w.y) < 2 && w.x > f.x + f.w - 1);
+  chk('desktop home: no sideways overflow', await noOverflow());
+  await p.click('#prod'); await p.waitForTimeout(400); await shot('d-02-write-open');
+  chk('desktop: Write a script lifts', await p.evaluate(() => document.querySelector('#wcard').classList.contains('lift')));
+  await p.click('#wclose'); await p.waitForTimeout(200);
+  await p.click('#prod'); await p.fill('#prod', 'lip oil'); await p.click('#pgo'); await p.waitForTimeout(500);
+  await shot('d-03-questions');
+  const sh = await box('#sheet'), vw = await box('#v-home');
+  chk('desktop questions = centered pop-up', sh && sh.w <= 620 && Math.abs((sh.x + sh.w / 2) - (vw.x + vw.w / 2)) < 4 && sh.y > vw.y + 4);
+  await p.click('#write'); await p.waitForTimeout(2500);
+  chk('desktop writing screen = bowl', (await onView()) === 'v-writing' && await p.evaluate(() => !!document.querySelector('#v-writing .sc-bowl .sc-gch')));
+  await shot('d-04-writing');
+  await p.waitForTimeout(2200);
+  chk('desktop script page', (await onView()) === 'v-out');
+  await shot('d-05-script');
+  chk('desktop: Save / Share / Copy under IDEA', await p.evaluate(() => { const a = document.querySelector('#obody .sc-act'); return !!a && a.previousElementSibling && a.previousElementSibling.matches('.sc-ideac') && !document.querySelector('#v-out > .bk.lvbar') }));
+  const pad = await box('#obody .sc-pad');
+  chk('desktop script column is not stretched (<= 720px)', pad && pad.w <= 721);
+  chk('desktop script page: no sideways overflow', await noOverflow());
+  await p.click('#obody .sc-ed[data-ed=hook]'); await p.waitForTimeout(500); await shot('d-06-change-hook');
+  const hs = await box('.lvs .hm-sheet'), vo = await box('#v-out');
+  chk('desktop Change the hook = centered pop-up', hs && hs.w <= 580 && Math.abs((hs.x + hs.w / 2) - (vo.x + vo.w / 2)) < 4 && hs.y > vo.y + 4);
+  await p.click('.lvs .scrim', { position: { x: 10, y: 10 } }); await p.waitForTimeout(200);
+  await p.click('#obody .sc-ed[data-ed=body]'); await p.waitForTimeout(400); await shot('d-07-edit-body');
+  const es = await box('.lvs .hm-sheet');
+  chk('desktop Edit sheet = centered pop-up', es && es.w <= 580 && es.y > vo.y + 4);
+  await p.click('.lvs .scrim', { position: { x: 10, y: 10 } }); await p.waitForTimeout(200);
+  await p.click('#dnav span[data-t=script]'); await p.waitForTimeout(400); await shot('d-08-script-tab');
+  chk('desktop left nav opens the Script tab', (await onView()) === 'v-script' && await p.evaluate(() => document.querySelector('#dnav span.on').dataset.t === 'script'));
+  chk('desktop Script tab: no sideways overflow', await noOverflow());
+  await p.click('#sbud'); await p.waitForTimeout(500); await shot('d-09-brief-buddy');
+  await p.click('#sclose'); await p.waitForTimeout(300);
+  await p.click('#dnav span[data-t=home]'); await p.waitForTimeout(300);
+  await p.click('#fq'); await p.waitForTimeout(400); await shot('d-10-finder-open');
+  await p.click('#fclose'); await p.waitForTimeout(200);
+  await p.click('#vmode button[data-m=phone]'); await p.waitForTimeout(300);
+  chk('toggle back to Phone hides the left nav', await p.evaluate(() => getComputedStyle(document.querySelector('.dside')).display === 'none'));
+  chk('desktop: no page errors', errs.length === 0);
+  await ctx.close();
+  return ok;
+}
+module.exports = { run };
+if (require.main === module) (async () => {
+  const OUT = process.argv[2] || __dirname + '/shots-1dec'; require('fs').mkdirSync(OUT, { recursive: true });
+  const b = await chromium.launch({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--headless=new'] });
+  const ok = await run(b, OUT); ok.forEach(([n, c]) => console.log((c ? 'PASS ' : 'FAIL ') + n));
+  console.log(ok.filter(x => x[1]).length + '/' + ok.length); await b.close();
+})();

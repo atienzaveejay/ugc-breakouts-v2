@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGCB results cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="live-cards.css">
+<style>
+:root{--coral:#ff4f5e;--coral-d:#d8304a;--hair:#e4dcd5;--ink:#171312;--mid:#766c67;--paper:#f4f0ec;--teal:#0b7b7f;--teal-soft:#e4f4f4;--teal-line:#b9dfe0;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}
+svg{stroke:currentColor}
+.vimg{object-fit:cover;width:100%;height:100%;display:block}
+.r4c-vid .vimg{position:absolute;inset:0}
+
+/* review page shell */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--hair)}
+.top-in{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap}
+.top b{font-size:15px;margin-right:auto}
+.top a{color:var(--ink);font-weight:650;font-size:14px;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.top a:hover{border-color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;letter-spacing:-.03em;line-height:1.15;margin:0 0 8px}
+.lede{color:var(--mid);max-width:680px;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:24px;align-items:start}
+@media (max-width:1100px){.cols{grid-template-columns:minmax(0,1fr);max-width:430px;margin-left:auto;margin-right:auto}}
+section{scroll-margin-top:64px}
+.colh{margin:0 0 4px;font-size:19px;letter-spacing:-.02em}
+.coltag{display:block;font-size:13px;color:var(--mid);margin-bottom:12px;min-height:40px}
+.phone{background:#fff;border:1px solid var(--hair);border-radius:28px;padding:16px 12px 20px;max-width:400px;width:100%;min-width:0}
+@media (max-width:480px){.phone{background:none;border:0;padding:0}}
+html,body{overflow-x:hidden}
+.phone .rs-head{margin-bottom:12px}
+.notes{margin-top:16px;font-size:14px;max-width:400px}
+.notes h3{font-size:14px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px}
+.notes li{margin-bottom:6px}
+.src{margin-top:40px;border-top:1px solid var(--hair);padding-top:20px;max-width:760px;font-size:14px}
+.src h2{font-size:18px;margin:0 0 8px}
+.src p,.src li{color:var(--ink)}
+.q{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:14px 16px;margin:10px 0}
+.sample{font-size:12px;color:var(--mid);margin-top:10px}
+
+/* proposal B: Ivan's three numbers in one row */
+.b3 .r4c-st small{font-size:10.5px}
+.b3 .r4c-rk{position:absolute;top:12px;left:12px;z-index:2;font:700 13px var(--mono);background:#ffffffeb;color:var(--ink);border-radius:8px;padding:4px 9px}
+.b3 .r4c-more{display:flex;gap:14px;color:var(--mid);font-size:13px;font-variant-numeric:tabular-nums;margin:0}
+.b3 .r4c-more span{display:inline-flex;align-items:center;gap:4px}
+.b3 .r4c-more svg{width:14px;height:14px;fill:none;stroke-width:2}
+.r4c-info svg{fill:none;stroke-width:2.8;stroke-linecap:round;width:18px;height:18px}
+.r4c-bk svg,.rs-sv svg{fill:none;stroke-width:2;stroke-linejoin:round}
+.r4c-cta svg,.rs-go svg{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rs-pl svg{stroke:none;fill:var(--ink)}
+.r4c-play svg{stroke:none;fill:#fff}
+.rs-mini svg{fill:none;stroke-width:2}
+.r4grid{display:grid;gap:20px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="top-in">
+  <b>Search results cards</b>
+  <a href="#live">Live today</a>
+  <a href="#a">A: Breakouts card</a>
+  <a href="#b">B: Breakouts card, Ivan's 3 numbers</a>
+  <a href="#info">Score info text</a>
+  <a href="#questions">Questions</a>
+</div></nav>
+
+<main class="wrap">
+  <h1>Search results: the Breakouts card</h1>
+  <p class="lede">From the 30 Nov call: make the search results video cards look like the Breakouts cards, keep Breakout Score, views and followers close together, and add an info button that explains the Breakout Score. Phone width. Tap the round <b>i</b> next to a score to see the info text.</p>
+
+  <div class="cols">
+    <section id="live">
+      <h2 class="colh">Live today</h2>
+      <span class="coltag">The search results card as it is on ugcbreakouts.com (markup and CSS copied from the live site, 1 Dec).</span>
+      <div class="phone">
+        <div class="rs-head"><h1>Breakouts for <em>lip liner</em></h1></div>
+        <div class="rs-grid" id="liveList"></div>
+      </div>
+      <div class="notes"><h3>What came up on the call</h3><ul>
+        <li>Too dense: score, views and followers sit in three different places (score on the photo, followers under the handle, views below it).</li>
+        <li>The small text is hard to read on a phone.</li>
+        <li>No way to find out what the Breakout Score means.</li>
+      </ul></div>
+    </section>
+
+    <section id="a">
+      <h2 class="colh">A: the Breakouts card, as is</h2>
+      <span class="coltag">Exactly the live Breakouts card (r4c), used on search results. Nothing changed except the data.</span>
+      <div class="phone"><div class="r4grid" id="aList"></div></div>
+      <div class="notes"><h3>What changes from live results</h3><ul>
+        <li>Big video on top, then one stats row: score (with the info button), Views, Likes, Comments, Shares.</li>
+        <li>The info button and its text already exist on the live Breakouts card, so results get the same one.</li>
+        <li>Followers stay in the line under the stats (@handle · followers · age), as on Breakouts today.</li>
+        <li>Lost from live results: the #1, #2 rank, the "60x the usual 26K views" line, and the engagement %. The Breakouts card shows "60x their usual" under the score instead.</li>
+        <li>On a phone the live Breakouts card squeezes the COMMENTS and SHARES labels into each other (same here, it is the live CSS). That is a live bug for Lester whichever option is picked.</li>
+      </ul></div>
+    </section>
+
+    <section id="b">
+      <h2 class="colh">B: the Breakouts card, with Ivan's 3 numbers</h2>
+      <span class="coltag">Proposal. Same card as A, but the stats row is the three numbers Ivan named: score, views, followers.</span>
+      <div class="phone"><div class="r4grid" id="bList"></div></div>
+      <div class="notes"><h3>What changes from A</h3><ul>
+        <li>Stats row: Score, Views, Followers. Bigger numbers because there are 3 columns, not 5.</li>
+        <li>Likes, comments and shares drop to one quiet line under the stats.</li>
+        <li>The rank (#1, #2) comes back on the video, since results are ranked.</li>
+        <li>Everything else is the A card.</li>
+      </ul></div>
+    </section>
+  </div>
+
+  <div class="src" id="info">
+    <h2>Where the info text comes from</h2>
+    <p>The info button uses the text already live on the Breakouts card (ugcbreakouts.com, TopBreakouts page, checked 1 Dec), word for word:</p>
+    <div class="q">Breakout Score shows how far this video beat the creator&rsquo;s usual views. Higher means the format did more of the work.</div>
+    <p>It fits Ivan's own definition (9 Oct, Slack): a breakout gets far more views and engagement than that creator usually gets, and Breakout Score measures that gap. The live home page adds that scores run 0 to 100 ("TikToks ranked by Breakout Score, 0 to 100"). Nothing new is claimed.</p>
+    <p class="sample">All hooks, handles and numbers on the cards are sample data from the onboarding prototype (onboarding-rethink/data.js). Scores, followers, likes, comments and shares were added for this mock and are not real TikTok stats. Photos are the stock images from top-breakouts/assets/.</p>
+  </div>
+
+  <div class="src" id="questions">
+    <h2>Questions before this goes to Ivan</h2>
+    <ol>
+      <li>A or B? A is exactly what Ivan said ("make it like these cards"). B also puts followers next to views, which he named as the 3 numbers that matter.</li>
+      <li>Keep the rank (#1, #2) on results? The Breakouts card has none.</li>
+      <li>The live results card says "60x the usual 26K views". The Breakouts card shortens it to "60x their usual". OK to drop the usual-views number, or keep it in the line under the stats?</li>
+      <li>Engagement % is on live results only. Drop it, or add it to the quiet line in B?</li>
+      <li>One column on phones, 3 across on desktop (the live Breakouts grid). OK for results too?</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+var V = [
+  {rank:1,img:"img/brushes.jpg",hook:"Stop overlining like it’s 2016.",handle:"sample.creator1",followers:"41K",age:"3 days ago",len:"0:23",score:94,mult:60,usual:"26K",views:"1.6M",likes:"182K",comments:"2.1K",shares:"9.4K",eng:"12.1%",analysis:""},
+  {rank:2,img:"img/oil.jpg",hook:"The $6 lip liner that fixed my lip shape.",handle:"sample.creator2",followers:"22K",age:"5 days ago",len:"0:28",score:89,mult:54,usual:"15K",views:"810K",likes:"96K",comments:"1.4K",shares:"5.2K",eng:"12.7%",analysis:"ready"}
+];
+var I = {
+  save:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  info:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6M12 7.5h.01"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  comment:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  share:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
+  user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',
+  search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+};
+var TIP = "Breakout Score shows how far this video beat the creator’s usual views. Higher means the format did more of the work.";
+
+function ring(n){var t=2*Math.PI*15;return '<span class="rs-score" aria-label="Breakout Score '+n+'"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="t" cx="17" cy="17" r="15" stroke-width="3"/><circle class="v" cx="17" cy="17" r="15" stroke-width="3" stroke-dasharray="'+t+'" stroke-dashoffset="'+(t*(1-n/100))+'"/></svg><b>'+n+'</b></span>';}
+
+/* live results card: same structure as function S in Results-B7ATe60I.js */
+function liveCard(v){
+  var go = v.analysis==="ready" ? '<span class="rs-go ok">'+I.check+'<span class="sp">Analysis ready</span>'+I.chev+'</span>' : '<span class="rs-go"><span class="sp">Analyze this video</span>'+I.chev+'</span>';
+  return '<a class="rs-card" href="#live" onclick="return false"><span class="rs-th"><img class="vimg" src="'+v.img+'" alt=""><span class="rs-rk">#'+v.rank+'</span>'+
+    '<span class="rs-pl" aria-hidden="true"><span>'+I.play+'</span></span><span class="rs-badge">'+ring(v.score)+'<small>Breakout<br>Score</small></span></span>'+
+    '<span class="rs-bd"><p class="rs-hk">“'+v.hook+'”</p><span class="rs-hd">@'+v.handle+'</span><small class="rs-hf">'+v.followers+' followers</small><span class="rs-vs"><b>'+v.views+'</b><small>views</small></span></span>'+
+    '<span class="rs-rest"><small class="rs-vu"><b>'+v.mult+'x</b> the usual '+v.usual+' views · '+v.age+'</small><span class="rs-mini"><span>'+I.heart+v.likes+'</span><span>'+I.comment+v.comments+'</span><span>'+I.share+v.shares+'</span><span class="rs-eng">'+v.eng+' eng.</span></span></span>'+go+'</a>';
+}
+
+/* Breakouts card: same structure as function E in TopBreakouts-B7y5ID1C.js */
+function scoreBlock(v,id){
+  return '<div class="r4c-sc"><div class="row"><b>'+v.score+'</b><button type="button" class="r4c-info" aria-expanded="false" aria-controls="'+id+'" aria-label="What is the Breakout Score?">'+I.info+'</button></div><small>SCORE</small><em>'+v.mult+'x their usual</em><p class="r4c-tip" role="tooltip" id="'+id+'" hidden>'+TIP+'</p></div>';
+}
+function stat(icon,val,label){return '<div><b>'+icon+val+'</b><small>'+label+'</small></div>';}
+function cta(v){var r=v.analysis==="ready";return '<button type="button" class="r4c-cta'+(r?' ready':'')+'">'+(r?I.check:I.search)+(r?'View analysis':'Analyze video')+'</button>';}
+function vid(v,rank){
+  return '<div class="r4c-vid" role="button" tabindex="0" aria-label="Play video">'+(rank?'<span class="r4c-rk">#'+v.rank+'</span>':'')+'<img class="vimg" src="'+v.img+'" alt=""><span class="r4c-play" aria-hidden="true">'+I.play+'</span><span class="r4c-dur">'+v.len+'</span><button type="button" class="r4c-bk" aria-label="Save video" aria-pressed="false">'+I.save+'</button></div>';
+}
+function cardA(v,i){
+  return '<article class="r4c">'+vid(v,false)+'<div class="r4c-stats">'+scoreBlock(v,'tipA'+i)+'<div class="r4c-st">'+stat(I.eye,v.views,'Views')+stat(I.heart,v.likes,'Likes')+stat(I.comment,v.comments,'Comments')+stat(I.share,v.shares,'Shares')+'</div></div>'+
+    '<div class="r4c-body"><p class="r4c-meta"><b>@'+v.handle+'</b> · '+v.followers+' followers · '+v.age+'</p><p class="r4c-hook">“'+v.hook+'”</p>'+cta(v)+'</div></article>';
+}
+function cardB(v,i){
+  return '<article class="r4c">'+vid(v,true)+'<div class="r4c-stats">'+scoreBlock(v,'tipB'+i)+'<div class="r4c-st">'+stat(I.eye,v.views,'Views')+stat(I.user,v.followers,'Followers')+'</div></div>'+
+    '<div class="r4c-body"><p class="r4c-more"><span>'+I.heart+v.likes+'</span><span>'+I.comment+v.comments+'</span><span>'+I.share+v.shares+'</span></p><p class="r4c-meta"><b>@'+v.handle+'</b> · '+v.age+'</p><p class="r4c-hook">“'+v.hook+'”</p>'+cta(v)+'</div></article>';
+}
+document.getElementById('liveList').innerHTML = V.map(liveCard).join('');
+document.getElementById('aList').innerHTML = V.map(cardA).join('');
+var bl=document.getElementById('bList'); bl.classList.add('b3'); bl.innerHTML = V.map(cardB).join('');
+
+/* info button: same behavior as live (toggle, close on outside tap or Escape) */
+function closeAll(except){document.querySelectorAll('.r4c-info[aria-expanded="true"]').forEach(function(b){if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true;}});}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.r4c-info');
+  if(b){var open=b.getAttribute('aria-expanded')==='true';closeAll(b);b.setAttribute('aria-expanded',String(!open));document.getElementById(b.getAttribute('aria-controls')).hidden=open;return;}
+  if(!e.target.closest('.r4c-tip')) closeAll(null);
+  var bk=e.target.closest('.r4c-bk'); if(bk){var on=bk.classList.toggle('on');bk.setAttribute('aria-pressed',String(on));}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null);});
+</script>
+</body>
+</html>
