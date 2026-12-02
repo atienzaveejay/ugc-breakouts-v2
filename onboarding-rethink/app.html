@@ -230,8 +230,8 @@ function mmss(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" 
 function el(){ return S.search ? (Date.now() - S.search.t0)/1000 : 0; }
 function done(){ return !!S.search && el() >= SEARCH_SECS; }
 function setFor(q){
-  /* the 7 live chips; only Lip oil has its own sample set, the others reuse the closest older sample set */
-  var k = String(q).toLowerCase(), map = [["lip","Lip oil"],["moistur","#SkinTok"],["skin","#SkinTok"],["pilates","Resistance bands"],["workout","Resistance bands"],["crocs","Unboxing"],["owala","#TikTokMadeMeBuyIt"],["rhode","GRWM"],["nike","Day in my life"],["review","Product review"],["unbox","Unboxing"],["grwm","GRWM"]];
+  /* chips swapped 3 Dec after the live top-5 check (file 85); only Lip liner has its own (real) sample set, the others reuse the closest older sample set */
+  var k = String(q).toLowerCase(), map = [["lip","Lip liner"],["mascara","GRWM"],["sunscreen","#SkinTok"],["moistur","#SkinTok"],["skin","#SkinTok"],["pilates","Resistance bands"],["workout","Resistance bands"],["crocs","Unboxing"],["owala","#TikTokMadeMeBuyIt"],["rhode","GRWM"],["nike","Day in my life"],["review","Product review"],["unbox","Unboxing"],["grwm","GRWM"]];
   for (var i = 0; i < map.length; i++) if (k.indexOf(map[i][0]) >= 0) return map[i][1];
   return CH[q] ? q : "Product review"; /* typed queries with no hand-picked set fall back to a sample set */
 }
@@ -442,13 +442,13 @@ function home(){
   h += '<div class="hm2-core"><button type="button" class="hm2-hero hm2-finder" data-go="browse"><span class="tile">' + IC.search.replace(/class="i"/g,"") + '</span><span class="t">Breakout Finder</span><span class="s">High views from small accounts, in your niche</span>' +
     '<span class="foot"><span class="fake">' + IC.search + '<span class="ft" data-empty></span></span><span class="go">' + IC.arrow + "</span></span></button>";
   h += '<button type="button" class="hm2-hero hm2-script' + (S.tasks.script || S.sc ? "" : " rt-glow t") + '" data-go="script"><span class="tile">' + IC.pen + '</span><span class="t">Write a script</span><span class="s">Built from your profile</span>' +
-    '<span class="foot"><span class="chips"><span>Moisturizer</span><span>Lip oil</span><span>Pilates</span></span></span></button></div>';
+    '<span class="foot"><span class="chips"><span>Lip liner</span><span>Mascara</span><span>Moisturizer</span></span></span></button></div>';
   return topbar() + h + "</div>";
 }
 function browse(){
   /* Mirrors the live Breakouts page (ugcbreakouts.com/top, checked 3 Dec): search bar, "Try" chips, Top Breakouts with category chips.
      Ivan 3 Dec: "check out top beauty breakouts". Category preselected from her step 2 topic, Beauty by default. Sample cards only. */
-  var q = S.search ? S.search.q : "Lip oil";
+  var q = S.search ? S.search.q : "Lip liner";
   var t = (S.vals && S.vals.topics) || [], cats = ["All","Beauty","Food","Home","Fashion","Fitness","Tech"];
   var map = {"Beauty & skincare":"Beauty","Food & cooking":"Food","Home & cleaning":"Home","Fashion":"Fashion","Fitness & health":"Fitness","Tech & gadgets":"Tech"};
   var cat = "Beauty"; for (var i = 0; i < t.length; i++) if (map[t[i]]) { cat = map[t[i]]; break; }
@@ -645,7 +645,7 @@ document.addEventListener("click", function(ev){
 
 /* review jumps: from the shell (postMessage) or a #hash when app.html is opened on its own */
 function jump(id){
-  var q = "Lip oil";
+  var q = "Lip liner";
   S = fresh();
   var past = function(){ startSearch(q); S.search.t0 -= (SEARCH_SECS + 5) * 1000; S.search.fired = true; S.tasks.search = 1; S.tasks.setup = 1; };
   var running = function(sec){ startSearch(q); S.search.t0 -= sec * 1000; S.tasks.setup = 1; };

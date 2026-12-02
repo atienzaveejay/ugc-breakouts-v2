@@ -107,3 +107,8 @@ How the real top 5 could work (for Lester, not built): for each chip, someone ru
 - Breakouts now mirrors the live page (ugcbreakouts.com/top, checked 3 Dec in Chrome H): title, "Product or #hashtag" search, Try chips (Collagen powder, Shoes, GRWM, Storytime), Top Breakouts with category chips (All, Beauty, Food, Home, Fashion, Fitness, Tech), cards with Score / Views / Likes / Comments / Shares, handle · followers · days, caption, Analyze video.
 - Category is preselected from her step 2 topic (Beauty by default), per Ivan 3 Dec "check out top beauty breakouts". Replaces the made-up "Top lip oil breakouts" list.
 - Live layout read from desktop; the phone stacking (one card per row) is assumed. Sample cards only.
+
+### 3 Dec, chips swapped after the live top-5 check (Veejay OK)
+- Checked every live chip's top 5 in the real app (marketing-strategy-2026-11-07/85-chip-top5-check-2026-12-03.md). Dropped Nike (fail: #1 at 1x usual, 2 to 4 yr old), Crocs (reseller ad, 4 yr old), Lip oil (old shop posts) and Owala (mixed, 10 mo to 2 yr old).
+- New chips: Lip liner, Mascara, Moisturizer, Sunscreen, Pilates, Rhode beauty. Demo search is now Lip liner, with its real live top 5 captions, views and ages (images and lengths are sample).
+- The old made-up Lip liner set is kept as "Lip liner (old sample)" so it no longer overrides the real one.
