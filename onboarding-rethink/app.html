@@ -180,6 +180,21 @@ button.rt-task:hover{background:#fcfaf8}
 
 /* fix: live.css ".obf-perks span{display:block}" beats ".obf-perk-ic{display:grid}", so the icon sat top-left in its tile */
 .obf-perks .obf-perk-ic{display:grid;place-items:center}
+
+/* live results page parts (3 Dec) */
+.lv-q{color:#e8485a}.lv-row{display:flex;justify-content:space-between;align-items:center}.lv-sort{font-size:12px;color:#6d6860}
+.lv-mk{display:flex;gap:10px;align-items:center;text-align:left;background:#dff0ef;border:1px solid #c9e4e2;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer;width:100%}
+.lv-mk b{display:block;font-size:13px}.lv-mk small{font-size:11px;color:#4f5b5a}.lv-mk-ic{flex:none;width:30px;height:30px;border-radius:8px;background:#0b7b7f;color:#fff;display:grid;place-items:center}.lv-mk-ic svg{width:16px;height:16px}
+.lv-rc{background:#fff;border:1px solid #ece7de;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.lv-rc-top{display:flex;gap:10px}.lv-rc-th{flex:none;width:96px;height:128px;border-radius:8px;background-size:cover;position:relative}
+.lv-rank{position:absolute;top:5px;left:5px;background:#fff;border-radius:6px;font-size:10px;font-weight:800;padding:1px 5px}
+.lv-ring{position:absolute;left:5px;bottom:5px;display:flex;align-items:center;gap:4px;background:#00000080;color:#fff;border-radius:999px;padding:2px 6px 2px 2px}
+.lv-ring b{width:24px;height:24px;border-radius:50%;border:2.5px solid #b8901a;display:grid;place-items:center;font-size:10px;background:#fff;color:#171312}.lv-ring small{font-size:7px;line-height:1.1}
+.lv-rc-tx p{margin:0}.lv-rc-cap{font-size:13.5px;font-weight:700;line-height:1.3}.lv-rc-h{font-size:12px;margin-top:4px!important}.lv-rc-f{font-size:11.5px;color:#6d6860}.lv-rc-v{font-size:12px;color:#6d6860;margin-top:6px!important}.lv-rc-v b{font-size:18px;color:#171312}
+.lv-rc-th .rt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;margin:0}
+.lv-rc-th .rt-play svg{width:12px;height:12px}
+.lv-rc-x{margin:0;font-size:12px;font-weight:600}.lv-rc-st{margin:0;font-size:11.5px;color:#6d6860}
+.lv-rc-a{border:0;border-top:1px solid #ece7de;background:none;font:inherit;font-size:13px;font-weight:700;text-align:left;padding:8px 2px 0;cursor:pointer}.lv-rc-a.ok{color:#0b7b7f}.lv-rc-a svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
 </style>
 </head>
 <body class="bk-body">
@@ -477,8 +492,21 @@ function results(){
   S.seen = true; S.tasks.search = 1;
   var set = S.search.set, c = CH[set];
   var h = topbar() + '<div class="rt-pg">' + jobStrip({ noSearch:true }) + '<button type="button" class="rt-back" data-go="browse">' + IC.back + "Breakouts</button>";
-  h += '<div><h1 class="rt-h1">' + esc(S.search.q) + '</h1><p class="rt-sub">' + c.n + " breakouts from the last 30 days. The 5 strongest first.</p></div>";
-  h += '<div class="rt-list">' + c.r.map(function(r, i){ return card(r, i+1); }).join("") + "</div>";
+  /* Mirrors the live results page (ugcbreakouts.com/results/..., checked 3 Dec): "Breakouts for X", Showing N, Sort, Make a script banner, list cards.
+     Live card: thumb with rank + Breakout Score ring, caption, handle, followers, views, "Nx their F followers · age", likes / comments / shares / eng., Analyze this video.
+     Lip liner captions, views, followers and ages are the real live top 5; scores, likes, comments, shares and images are sample. */
+  h += '<div><h1 class="rt-h1">Breakouts for <span class="lv-q">' + esc(lc(S.search.q)) + '</span></h1><div class="lv-row"><p class="rt-sub">Showing 5 breakouts</p><span class="lv-sort">Sort Score</span></div></div>';
+  h += '<button type="button" class="lv-mk" data-go="script"><span class="lv-mk-ic">' + IC.pen + '</span><span><b>Make a script from this search</b><small>We find what the top breakouts share and write it in your style</small></span></button>';
+  h += c.r.map(function(r, i){
+    var views = r[4] * r[5], f = r[5], sc = [92,90,88,87,85][i] || 84, pos = ["center","30% 40%","70% 30%","50% 70%","20% 60%"][i % 5];
+    var ready = S.tasks.analyze && (S.ai || 0) === i;
+    return '<article class="lv-rc"><div class="lv-rc-top"><div class="lv-rc-th" style="background-image:url(' + IMG + r[3] + '.jpg);background-position:' + pos + '"><span class="lv-rank">#' + (i+1) + '</span><span class="rt-play" aria-hidden="true">' + IC.play + '</span><span class="lv-ring"><b>' + sc + '</b><small>Breakout<br>Score</small></span></div>' +
+      '<div class="lv-rc-tx"><p class="lv-rc-cap">“' + esc(r[0]) + '”</p><p class="lv-rc-h"><span class="rt-blur">' + handle(i+1, r[0].length) + '</span></p><p class="lv-rc-f">' + fmtViews(f) + ' followers</p><p class="lv-rc-v"><b>' + fmtViews(views) + '</b> views</p></div></div>' +
+      '<p class="lv-rc-x">' + r[4] + 'x their ' + fmtViews(f) + ' followers · ' + r[6] + 'd ago</p>' +
+      '<p class="lv-rc-st">♡ ' + fmtViews(Math.round(views*0.1)) + ' · ' + fmtViews(Math.max(0.1, views*0.004)) + ' comments · ' + fmtViews(Math.round(views*0.02)) + ' shares · ' + (8 + (i*3)%9) + '% eng.</p>' +
+      (ready ? '<button type="button" class="lv-rc-a ok" data-a="analyze" data-i="' + i + '">' + IC.check + 'Analysis ready</button>'
+             : '<button type="button" class="lv-rc-a' + (!S.tasks.analyze && i === 0 ? " rt-glow t" : "") + '" data-a="analyze" data-i="' + i + '">Analyze this video</button>') + '</article>';
+  }).join("");
   h += '<button type="button" class="b b2" data-toast="Opens the full results list, same as live">See all ' + c.n + " breakouts</button>";
   h += "</div>";
   if (!S.tasks.analyze) h += '<div class="rt-dock" role="note"><span class="tx"><b>First search done</b>Next, see why #1 beat its usual views.</span><button type="button" class="b b1" data-a="analyze" data-i="0">Analyze #1</button></div>';

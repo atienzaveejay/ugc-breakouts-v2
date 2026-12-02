@@ -112,3 +112,8 @@ How the real top 5 could work (for Lester, not built): for each chip, someone ru
 - Checked every live chip's top 5 in the real app (marketing-strategy-2026-11-07/85-chip-top5-check-2026-12-03.md). Dropped Nike (fail: #1 at 1x usual, 2 to 4 yr old), Crocs (reseller ad, 4 yr old), Lip oil (old shop posts) and Owala (mixed, 10 mo to 2 yr old).
 - New chips: Lip liner, Mascara, Moisturizer, Sunscreen, Pilates, Rhode beauty. Demo search is now Lip liner, with its real live top 5 captions, views and ages (images and lengths are sample).
 - The old made-up Lip liner set is kept as "Lip liner (old sample)" so it no longer overrides the real one.
+
+### 3 Dec, results cards matched to live
+- Results now mirror the live results page: "Breakouts for lip liner", Showing 5, Sort, the "Make a script from this search" banner, and list cards with thumb + #rank + Breakout Score ring, caption, handle, followers, views, "Nx their F followers · age", likes / comments / shares / eng., "Analyze this video" (turns to "Analysis ready").
+- Replaces the big-image card from the 2 Dec board ("card B"); Ivan's pick of card B was not found in his messages, so live wins.
+- Scores, likes, comments, shares and images are sample; captions, views, followers and ages are the real lip liner top 5.
