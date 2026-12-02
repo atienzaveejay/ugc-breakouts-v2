@@ -1,3 +1,44 @@
+# Onboarding funnel: 3 Dec update (Ivan call, 3 Dec ~1 AM PH)
+
+Same prototype, brought up to Ivan's 3 Dec call. Review page title is now "Onboarding funnel". Not pushed (GitHub Pages auto-deploys; Veejay reviews before Ivan). Spec: the static board in the handover folder `onboarding-rethink-2026-12-02/` (index.html, notes.md 3 Dec section).
+
+## What changed
+
+| Ivan said (3 Dec) | Prototype now |
+|---|---|
+| Questionnaire first, then the funnel | Steps 2 to 7 unchanged. Finishing them lands on the new search loading screen. |
+| First search: "this will take two to three minutes. This is what we're doing ... why don't you try to make your own script?" | New screen "Finding your lip oil breakouts": timer, what the search does, button Make your own script. |
+| Make your own script: "start with idea, what's the product" | Live Script page layout (Start with your idea, Brief Buddy, Suggested products) with her search term in the box. |
+| Script loading: "this will take one minute. Check out our breakouts and we'll let you know when it's done." | New screen "Writing your script" with that line and button Check out breakouts. |
+| While both load, browse breakouts; notify them | Breakouts shows a strip for the search and the script. Each turns dark with See results / See script when done. The strip also shows on Script, Results, Analyze, Library and Home, so the notification appears wherever she is. |
+| Script done should notify (today only search does) | See script opens the finished script (sample lines; the live Script page is unchanged). Ticks Write your first script. |
+| Chips: "these are all good" | Page 1 chips are now the 7 live products (Lip oil, Moisturizer, Pilates, Crocs, Owala, Rhode beauty, Nike). Formats and Hashtags rows removed to match. Top 5 rule kept. |
+| "I'm gonna make library available for the not pro user" | Library stays fully unlocked on Free. |
+| Glowing button: "maybe, maybe not" | The 27 Nov red dot stays, marked OPTIONAL on the review page. |
+| Ask Lester: partial search results while loading | Noted on the review page footer, not built. |
+| Use one test account that never finishes onboarding | Noted here for testing the live app. |
+| (board fix) new user is on Free | Top bar shows a "Free" label next to the avatar. |
+
+Old flow removed: "Watch top breakouts while you wait".
+
+## Prototype timing (sped up)
+Search runs 45 s, script 20 s (copy says 2 to 3 minutes and about 1 minute). Opening Breakouts makes the script finish 5 s and the search 10 s later, so both notifications can be seen.
+
+## Sample data
+Only Lip oil has its own sample set (copied from the 3 Dec board). Other chips reuse the closest older sample set: Moisturizer > #SkinTok, Pilates > Resistance bands, Crocs > Unboxing, Owala > #TikTokMadeMeBuyIt, Rhode beauty > GRWM, Nike > Day in my life. Their hooks may mention other products.
+
+## Wording added that Ivan did not say (needs Veejay's OK)
+- Same as the board: "Finding your lip oil breakouts", the line on what the search does, "We'll let you know when your results are ready", "Writing your script", button labels Make your own script and Check out breakouts, both notification texts, "Top lip oil breakouts".
+- New in the prototype: strip lines "We'll let you know when it's ready" / "We'll let you know when it's done", "Your script" page title and its 3 sample lines (hook, body, CTA), "Script page, same as live" note.
+- Page 1 still says "A product, a format or a #hashtag" and "It takes 1 to 2 minutes" (live copy, not changed) while chips are products only and the new screen says 2 to 3 minutes.
+
+## Open questions (same as the board)
+1. While she waits, Breakouts for her search topic, or a category like top beauty breakouts?
+2. Notifications as a strip (built) or a pop-up?
+3. If she skips Make your own script, she stays on the loading screen and can use the nav. OK?
+
+---
+
 # Onboarding rethink: notes for Ivan's 27 Nov DM
 
 Prototype: `index.html` (review page with a jump bar and notes) wraps `app.html` (the clickable app at phone width). `data.js` holds the live onboarding props plus the sample breakouts. `live.css` is the live stylesheet as captured on 25 Nov, untouched.

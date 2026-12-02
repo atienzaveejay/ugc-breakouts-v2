@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UGCB onboarding rethink (app)</title>
+<title>UGCB onboarding funnel (app)</title>
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|jetbrains-mono:500,600&display=swap" rel="stylesheet">
 <!-- live.css = the live ugcbreakouts.com stylesheet as captured in ugcb-onboarding-live.html (25 Nov 2026). Untouched. -->
@@ -135,6 +135,33 @@ button.rt-task:hover{background:#fcfaf8}
 .rt-dock .tx b{display:block;color:var(--ink);font-size:14.5px}
 .rt-dock .b{min-height:42px;padding:0 14px;font-size:14.5px;border-radius:11px;flex:none}
 .has-dock .rt-pg{padding-bottom:96px}
+
+/* 3 Dec additions: plan badge, notification strip on ink, script start card, sample script */
+.rt-acct{display:flex;align-items:center;gap:8px}
+.rt-plan{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--pill);color:var(--ink)}
+.rt-gap{height:4px}
+.rt-strip.ready .rt-onink{background:#fff;color:var(--ink);border-color:#fff}
+.rt-strip.ready .rt-prog{background:#ffffff33}
+.rt-ink{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+.rt-hi{margin:0 0 2px;color:var(--mid);font-size:14px}
+.rt-start-card{background:#e3f0ef;border:1px solid #c9e2e1;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.rt-start-card .t{font-weight:750;font-size:16px;letter-spacing:-.01em}
+.rt-start-card .s{color:var(--mid);font-size:13px;margin-top:-6px}
+.rt-box{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:10px 10px 10px 12px;min-height:76px}
+.rt-box input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:15px;background:transparent;color:var(--ink)}
+.rt-box .go{flex:none;width:36px;height:36px;border-radius:10px;border:0;background:var(--teal);color:#fff;display:grid;place-items:center;cursor:pointer;margin-top:auto}
+.rt-box .go:disabled{opacity:.4;cursor:default}
+.rt-box .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rt-bb{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.rt-bb .pdf{font-size:11px;font-weight:800;color:var(--teal);background:#e3f0ef;border-radius:6px;padding:4px 6px}
+.rt-bb .tx b{display:block;font-size:14px}.rt-bb .tx small{color:var(--mid);font-size:12.5px}
+.rt-start-card .sml{font-size:12.5px;color:var(--mid);font-weight:600}
+.rt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rt-chips button{font:inherit;font-size:13px;border:1px solid var(--hair);background:#fff;border-radius:999px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+.rt-chips button.on{border-color:var(--teal);color:var(--teal);font-weight:700}
+.rt-sc{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:12px 14px}
+.rt-sc-l{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--teal);margin-bottom:4px}
+.rt-sc p{margin:0 0 4px;font-weight:650;font-size:15px;line-height:1.35}.rt-sc small{color:var(--mid);font-size:12.5px}
 </style>
 </head>
 <body class="bk-body">
@@ -142,13 +169,15 @@ button.rt-task:hover{background:#fcfaf8}
 <script src="data.js"></script>
 <script>
 (function(){
-/* Prototype of Ivan's 27 Nov onboarding notes. Live onboarding steps 2 to 7 are the live flow.js (25 Nov capture) as is. */
+/* Prototype of the onboarding funnel: Ivan's 27 Nov notes, updated to his 3 Dec call. Live onboarding steps 2 to 7 are the live flow.js (25 Nov capture) as is. */
 var IMG = "../top-breakouts/assets/";
-var SEARCH_SECS = 90;           /* live note: "It takes 1 to 2 minutes" */
-var WAIT_AFTER_BROWSE = 15;     /* prototype only: the search finishes 15 s after she opens Breakouts */
+var SEARCH_SECS = 45;           /* prototype only: the copy says 2 to 3 minutes (Ivan, 3 Dec), the clock runs short */
+var SCRIPT_SECS = 20;           /* prototype only: the copy says about 1 minute */
+var WAIT_AFTER_BROWSE = 10;     /* prototype only: the search finishes 10 s after she opens Breakouts */
+var SCRIPT_AFTER_BROWSE = 5;    /* prototype only: the script finishes 5 s after she opens Breakouts */
 
 function fresh(){ return { scr:"q1", step:1, q:"", search:null, vals:{}, others:{}, tt:"intro", handle:"", left:3, err:null, nf:false,
-  tasks:{ account:1, setup:0, search:0, script:0, analyze:0, connect:0 }, seen:false, lib:"searches", back:null }; }
+  tasks:{ account:1, setup:0, search:0, script:0, analyze:0, connect:0 }, seen:false, lib:"searches", back:null, sc:null, sq:"" }; }
 var S = fresh();
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -183,11 +212,16 @@ function mmss(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" 
 function el(){ return S.search ? (Date.now() - S.search.t0)/1000 : 0; }
 function done(){ return !!S.search && el() >= SEARCH_SECS; }
 function setFor(q){
-  var k = String(q).toLowerCase(), map = [["review","Product review"],["unbox","Unboxing"],["grwm","GRWM"],["get ready","GRWM"],["before","Before and after"],["after","Before and after"],["day in","Day in my life"],["story","Storytime"],["lip","Lip liner"],["tan","Self-tanner"],["band","Resistance bands"],["workout","Resistance bands"],["closet","Closet organizer"],["organiz","Closet organizer"]];
+  /* the 7 live chips; only Lip oil has its own sample set, the others reuse the closest older sample set */
+  var k = String(q).toLowerCase(), map = [["lip","Lip oil"],["moistur","#SkinTok"],["skin","#SkinTok"],["pilates","Resistance bands"],["workout","Resistance bands"],["crocs","Unboxing"],["owala","#TikTokMadeMeBuyIt"],["rhode","GRWM"],["nike","Day in my life"],["review","Product review"],["unbox","Unboxing"],["grwm","GRWM"]];
   for (var i = 0; i < map.length; i++) if (k.indexOf(map[i][0]) >= 0) return map[i][1];
   return CH[q] ? q : "Product review"; /* typed queries with no hand-picked set fall back to a sample set */
 }
 function startSearch(q){ if (!S.search) S.search = { q:q, set:setFor(q), t0:Date.now() }; }
+function scEl(){ return S.sc ? (Date.now() - S.sc.t0)/1000 : 0; }
+function scDone(){ return !!S.sc && scEl() >= SCRIPT_SECS; }
+function startScript(q){ S.sc = { q:q, t0:Date.now(), seen:false }; }
+function lc(q){ return String(q).toLowerCase(); }
 
 /* ---------- live onboarding (flow.js, 25 Nov), unchanged except the chips ---------- */
 function pill(){
@@ -290,13 +324,13 @@ function step7(){
 /* ---------- app chrome ---------- */
 function topbar(){
   return '<header class="rt-top"><span class="ugc-brand" aria-label="UGC Breakouts" role="img"><span aria-hidden="true">UGC<b>Breakouts</b></span></span>' +
-    '<button type="button" class="av' + (S.tasks.connect ? "" : " rt-glow") + '" data-go="connect" aria-label="Account">M</button></header>';
+    '<span class="rt-acct"><span class="rt-plan">Free</span><button type="button" class="av' + (S.tasks.connect ? "" : " rt-glow") + '" data-go="connect" aria-label="Account">M</button></span></header>';
 }
 function nav(cur){
   var items = [["home","Home",IC.home],["browse","Breakouts",IC.flame],["script","Script",IC.pen2],["library","Library",IC.mark]];
   return '<nav class="pnav" aria-label="Main">' + items.map(function(it){
     var glow = it[0] === "script" && !S.tasks.script;
-    var run = it[0] === "browse" && S.search && !done();
+    var run = (it[0] === "browse" && S.search && !done()) || (it[0] === "script" && S.sc && !scDone());
     return '<button type="button" class="pnav-i" data-go="' + it[0] + '"' + (cur === it[0] ? ' aria-current="page"' : "") + '><span class="rt-ic' + (glow ? " rt-glow" : "") + '">' + it[2] + "</span>" + it[1] + (run ? '<span class="pnav-run" aria-label="Search running"></span>' : "") + "</button>";
   }).join("") + "</nav>";
 }
@@ -346,42 +380,67 @@ function checklist(){
 }
 
 /* ---------- screens ---------- */
+/* Ivan, 3 Dec call: first search loading -> make your own script; script loading -> breakouts; notify when each is done */
+function searchStrip(){
+  if (!S.search || (done() && S.seen)) return "";
+  if (!done()) return '<div class="row"><span class="hm-spn" aria-hidden="true"></span><span class="tx"><b>Searching for ' + esc(lc(S.search.q)) + '</b><small>We’ll let you know when it’s ready · <span data-tick>' + mmss(el()) + '</span></small></span></div><div class="rt-prog"><i data-prog style="width:' + Math.min(100, el()/SEARCH_SECS*100) + '%"></i></div>';
+  return '<div class="row"><span class="rt-ok">' + IC.check + '</span><span class="tx"><b>Your ' + esc(lc(S.search.q)) + ' results are ready</b><small>' + CH[S.search.set].n + ' breakouts, top 5 first</small></span><button type="button" class="b b1 rt-onink" data-go="results">See results</button></div>';
+}
+function scriptStrip(){
+  if (!S.sc || (scDone() && S.sc.seen)) return "";
+  if (!scDone()) return '<div class="row"><span class="hm-spn" aria-hidden="true"></span><span class="tx"><b>Writing your ' + esc(lc(S.sc.q)) + ' script</b><small>We’ll let you know when it’s done · <span data-sctick>' + mmss(scEl()) + '</span></small></span></div><div class="rt-prog"><i data-scprog style="width:' + Math.min(100, scEl()/SCRIPT_SECS*100) + '%"></i></div>';
+  return '<div class="row"><span class="rt-ok">' + IC.check + '</span><span class="tx"><b>Your ' + esc(lc(S.sc.q)) + ' script is ready</b><small>Hook, body and call to action</small></span><button type="button" class="b b1 rt-onink" data-a="seescript">See script</button></div>';
+}
+function jobStrip(opt){
+  opt = opt || {};
+  var a = opt.noSearch ? "" : searchStrip(), b = opt.noScript ? "" : scriptStrip();
+  if (!a && !b) return "";
+  var ready = (a && done()) || (b && scDone());
+  return '<div class="rt-strip' + (ready ? " ready" : "") + '" role="status">' + a + (a && b ? '<div class="rt-gap"></div>' : "") + b + "</div>";
+}
+function waitCard(){
+  return '<section class="rt-wait"><div class="rt-wait-h"><span class="hm-spn" aria-hidden="true"></span><b>Searching for ' + esc(lc(S.search.q)) + '</b><span class="rt-t" data-tick>' + mmss(el()) + '</span></div>' +
+    '<div class="rt-prog"><i data-prog style="width:' + Math.min(100, el()/SEARCH_SECS*100) + '%"></i></div>' +
+    '<p>This takes about <b>2 to 3 minutes</b>. We’re scanning TikTok for ' + esc(lc(S.search.q)) + ' videos that got far more views than their creator usually gets, then ranking them.</p>' +
+    (S.sc ? '<button type="button" class="b b1" data-go="browse">Check out breakouts</button>'
+          : '<p>Why don’t you try making your own script while you wait?</p><button type="button" class="b b1" data-a="makescript">Make your own script</button>') + "</section>";
+}
 function waitBlock(){
   if (!S.search) return "";
-  var set = S.search.set;
-  if (!done()) return '<section class="rt-wait"><div class="rt-wait-h"><span class="hm-spn" aria-hidden="true"></span><b>Searching for ‘' + esc(S.search.q) + '’</b><span class="rt-t" data-tick>' + mmss(el()) + '</span></div>' +
-    '<div class="rt-prog"><i data-prog style="width:' + Math.min(100, el()/SEARCH_SECS*100) + '%"></i></div>' +
-    "<p>Takes 1 to 2 minutes. While you wait, the top <b>" + esc(set) + "</b> breakouts this week are ready to watch. We’ll bring you back to your results.</p>" +
-    '<button type="button" class="b b1" data-go="browse">Watch top breakouts while you wait</button></section>';
-  if (!S.seen) return '<section class="rt-wait ready"><div class="rt-wait-h"><span class="rt-ok">' + IC.check + '</span><b>Your results for ‘' + esc(S.search.q) + '’ are ready</b></div>' +
-    "<p>" + CH[set].n + " breakouts. The 5 strongest are at the top.</p>" + '<button type="button" class="b b1" data-go="results">See my results</button></section>';
+  if (!done()) return waitCard();
+  if (!S.seen) return '<section class="rt-wait ready"><div class="rt-wait-h"><span class="rt-ok">' + IC.check + '</span><b>Your ' + esc(lc(S.search.q)) + ' results are ready</b></div>' +
+    "<p>" + CH[S.search.set].n + " breakouts. The 5 strongest are at the top.</p>" + '<button type="button" class="b b1" data-go="results">See results</button></section>';
   return "";
 }
+function wait(){
+  if (!S.search || done()) return home();
+  var h = topbar() + '<div class="rt-pg">' + jobStrip({ noSearch:true }) + '<div><p class="rt-hi">Hi Maya</p><h1 class="rt-h1">Finding your ' + esc(lc(S.search.q)) + ' breakouts</h1></div>' + waitCard() +
+    '<p class="rt-meterline">We’ll let you know when your results are ready.</p>';
+  return h + "</div>";
+}
 function home(){
-  var h = '<div class="hm hm2"><header><div class="hm2-hello"><p>Hi Maya</p></div><h1>What are you filming next?</h1></header>';
+  var h = '<div class="hm hm2">' + (S.sc && (!scDone() || !S.sc.seen) ? '<div style="padding:0 16px">' + jobStrip({ noSearch:true }) + "</div>" : "") + '<header><div class="hm2-hello"><p>Hi Maya</p></div><h1>What are you filming next?</h1></header>';
   h += waitBlock() + checklist();
   h += '<div class="hm2-core"><button type="button" class="hm2-hero hm2-finder" data-go="browse"><span class="tile">' + IC.search.replace(/class="i"/g,"") + '</span><span class="t">Breakout Finder</span><span class="s">High views from small accounts, in your niche</span>' +
     '<span class="foot"><span class="fake">' + IC.search + '<span class="ft" data-empty></span></span><span class="go">' + IC.arrow + "</span></span></button>";
-  h += '<button type="button" class="hm2-hero hm2-script' + (S.tasks.script ? "" : " rt-glow t") + '" data-go="script"><span class="tile">' + IC.pen + '</span><span class="t">Write a script</span><span class="s">Built from your profile</span>' +
-    '<span class="foot"><span class="chips"><span>Moisturizer</span><span>Lip oil</span><span>Water bottle</span></span></span></button></div>';
+  h += '<button type="button" class="hm2-hero hm2-script' + (S.tasks.script || S.sc ? "" : " rt-glow t") + '" data-go="script"><span class="tile">' + IC.pen + '</span><span class="t">Write a script</span><span class="s">Built from your profile</span>' +
+    '<span class="foot"><span class="chips"><span>Moisturizer</span><span>Lip oil</span><span>Pilates</span></span></span></button></div>';
   return topbar() + h + "</div>";
 }
 function browse(){
-  var set = S.search ? S.search.set : "Product review", rows = CH[set].b;
-  var h = topbar() + '<div class="rt-pg">';
-  if (S.search && !done()) h += '<div class="rt-strip" role="status"><div class="row"><span class="hm-spn" aria-hidden="true"></span><span class="tx"><b>Searching for ‘' + esc(S.search.q) + '’</b><small>Your results open from here when it’s done · <span data-tick>' + mmss(el()) + '</span></small></span></div><div class="rt-prog"><i data-prog style="width:' + Math.min(100, el()/SEARCH_SECS*100) + '%"></i></div></div>';
-  else if (S.search && !S.seen) h += '<div class="rt-strip ready" role="status"><div class="row"><span class="rt-ok">' + IC.check + '</span><span class="tx"><b>Your results are ready</b><small>' + CH[set].n + " breakouts for ‘" + esc(S.search.q) + '’</small></span><button type="button" class="b b1" data-go="results">See results</button></div></div>';
+  var set = S.search ? S.search.set : "Lip oil", q = S.search ? S.search.q : "Lip oil", rows = CH[set].b;
+  var h = topbar() + '<div class="rt-pg">' + jobStrip();
   h += '<div><h1 class="rt-h1">Breakouts</h1></div>';
-  h += '<div><h2 class="rt-h2">Top ' + esc(set) + ' breakouts this week</h2><p class="rt-sub">Ranked by views over each creator’s usual. Tap one to watch.</p></div>';
+  h += '<div><h2 class="rt-h2">Top ' + esc(lc(q)) + ' breakouts</h2><p class="rt-sub">Ranked by views over each creator’s usual.</p></div>';
   h += '<div class="rt-grid">' + rows.map(function(r, i){ return card(r, i+1, { compact:true }); }).join("") + "</div>";
-  if (S.search && S.seen) h += '<button type="button" class="b b2" data-go="results">Back to your ‘' + esc(S.search.q) + "’ results</button>";
+  if (S.search && S.seen) h += '<button type="button" class="b b2" data-go="results">Back to your ' + esc(lc(q)) + " results</button>";
   return h + "</div>";
 }
 function results(){
   if (!S.search) startSearch("Product review"), S.search.t0 -= SEARCH_SECS*1000;
   S.seen = true; S.tasks.search = 1;
   var set = S.search.set, c = CH[set];
-  var h = topbar() + '<div class="rt-pg"><button type="button" class="rt-back" data-go="browse">' + IC.back + "Breakouts</button>";
+  var h = topbar() + '<div class="rt-pg">' + jobStrip({ noSearch:true }) + '<button type="button" class="rt-back" data-go="browse">' + IC.back + "Breakouts</button>";
   h += '<div><h1 class="rt-h1">' + esc(S.search.q) + '</h1><p class="rt-sub">' + c.n + " breakouts from the last 30 days. The 5 strongest first.</p></div>";
   h += '<div class="rt-list">' + c.r.map(function(r, i){ return card(r, i+1); }).join("") + "</div>";
   h += '<button type="button" class="b b2" data-toast="Opens the full results list, same as live">See all ' + c.n + " breakouts</button>";
@@ -393,7 +452,7 @@ function results(){
 function analyze(){
   S.tasks.analyze = 1;
   var r = S.search ? CH[S.search.set].r[S.ai || 0] : CH["Product review"].r[0];
-  var h = topbar() + '<div class="rt-pg"><button type="button" class="rt-back" data-go="results">' + IC.back + "Results</button>";
+  var h = topbar() + '<div class="rt-pg">' + jobStrip() + '<button type="button" class="rt-back" data-go="results">' + IC.back + "Results</button>";
   h += '<div><h1 class="rt-h1">“' + esc(r[0]) + '”</h1><p class="rt-sub">' + esc(r[1]) + " · " + r[4] + "x usual</p></div>";
   h += '<div class="rt-same"><b>Video analysis, same as live</b>This screen does not change in this round. The task “Analyze a video” is now ticked on Home.</div>';
   h += '<div class="rt-next"><span class="rt-ok">' + IC.check + '</span><div><b>Analyzed.</b>Next, write your own version of it.</div></div>';
@@ -401,15 +460,36 @@ function analyze(){
   return h + "</div>";
 }
 function script(){
-  S.tasks.script = 1;
-  var h = topbar() + '<div class="rt-pg"><div><h1 class="rt-h1">Script</h1></div>';
-  h += '<div class="rt-same"><b>Script Writer, same as the approved flow</b>Nothing changes here in this round. See the <a href="../script-writer-flow/" target="_blank" rel="noopener">Script Writer prototype</a>. For this prototype, “Write your first script” counts as done once she opens it.</div>';
-  h += '<button type="button" class="b b1" data-go="home">Back to Home</button>';
+  var q = S.sq || (S.search ? S.search.q : "");
+  var h = topbar() + '<div class="rt-pg">';
+  if (S.sc && !scDone()) {
+    h += jobStrip({ noScript:true }) + '<div><h1 class="rt-h1">Writing your script</h1></div>';
+    h += '<section class="rt-wait"><div class="rt-wait-h"><span class="hm-spn" aria-hidden="true"></span><b>' + esc(S.sc.q) + ' script</b><span class="rt-t" data-sctick>' + mmss(scEl()) + '</span></div>' +
+      '<div class="rt-prog"><i data-scprog style="width:' + Math.min(100, scEl()/SCRIPT_SECS*100) + '%"></i></div>' +
+      '<p>This will take about <b>1 minute</b>. Check out our breakouts and we’ll let you know when it’s done.</p>' +
+      '<button type="button" class="b b1 rt-ink" data-go="browse">Check out breakouts</button></section>';
+    return h + "</div>";
+  }
+  if (S.sc && scDone()) {
+    S.sc.seen = true; S.tasks.script = 1;
+    h += jobStrip({ noScript:true }) + '<div><h1 class="rt-h1">Your script</h1><p class="rt-sub">' + esc(S.sc.q) + ' · 30 s</p></div>';
+    h += '<div class="rt-same"><b>Script page, same as live</b>The finished script looks like the live Script Writer page. The lines below are sample text.</div>';
+    h += '<div class="rt-sc"><div class="rt-sc-l">HOOK · 0–3s</div><p>“Here’s the ' + esc(lc(S.sc.q)) + ' I keep reaching for, and why.”</p><small>Close up, product in hand.</small></div>';
+    h += '<div class="rt-sc"><div class="rt-sc-l">BODY · 3–27s</div><p>“I use it every morning. Watch what happens after one swipe.”</p><small>Apply it on camera, then show the result.</small></div>';
+    h += '<div class="rt-sc"><div class="rt-sc-l">CTA · 27–30s</div><p>“Would you try it?”</p><small>Hold it up to the lens.</small></div>';
+    h += '<button type="button" class="b b2" data-go="home">Back to Home</button>';
+    return h + "</div>";
+  }
+  h += jobStrip() + '<div><h1 class="rt-h1">Write a script</h1></div>';
+  h += '<section class="rt-start-card"><div class="t">Start with your idea</div><div class="s">A product or a video idea. Built from your profile.</div>' +
+    '<form class="rt-box" data-f="script"><input id="sq" value="' + esc(q) + '" placeholder="What’s the product?" aria-label="What’s the product?" autocomplete="off"><button type="submit" class="go" aria-label="Write my script"' + (q.trim().length < 2 ? " disabled" : "") + '>' + IC.arrow + '</button></form>' +
+    '<button type="button" class="rt-bb" data-toast="Brief Buddy, same as live"><span class="pdf">PDF</span><span class="tx"><b>Brief Buddy</b><small>Paste or upload a brand brief</small></span></button>' +
+    '<div class="sml">Suggested products</div><div class="rt-chips">' + D.ideas.Products.map(function(c){ return '<button type="button" data-sqchip="' + esc(c) + '"' + (lc(c) === lc(q) ? ' class="on"' : "") + ">" + esc(c) + "</button>"; }).join("") + "</div></section>";
   return h + "</div>";
 }
 function library(){
   var tabs = [["searches","Searches",false],["analyzed","Analyzed",false],["saved","Saved",false],["scripts","Scripts",false]]; /* Ivan, 27 Nov call: unlock the whole Library, limit the actions instead */
-  var h = topbar() + '<div class="rt-pg"><div class="lb-head"><span class="lb-lbl">Saved by you</span><h1 class="lb-h">Library</h1></div>';
+  var h = topbar() + '<div class="rt-pg">' + jobStrip() + '<div class="lb-head"><span class="lb-lbl">Saved by you</span><h1 class="lb-h">Library</h1></div>';
   h += '<label class="sf lb-sf">' + IC.search.replace(/class="i"/g,"") + '<input placeholder="Search your Library" aria-label="Search your Library"></label>';
   h += '<div class="tabs lb-tabs" role="tablist">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (S.lib === t[0]) + '" data-lib="' + t[0] + '">' + (t[2] ? IC.lock : "") + t[1] + "</button>"; }).join("") + "</div>";
   if (S.lib === "searches") {
@@ -430,7 +510,8 @@ function library(){
     h += '<p class="rt-empty">Nothing saved yet.</p><p class="rt-meterline">Saving breakouts is on Creator and Pro. Your searches, analyses and scripts are kept here for free.</p>';
     h += '<button type="button" class="b b2" data-toast="Opens plans, same as live">See plans · from $40/mo</button>';
   } else {
-    if (S.tasks.script) h += '<div class="hm-list"><button type="button" class="hm-li" style="border:0;background:#fff;font:inherit;cursor:pointer;text-align:left" data-go="script"><span class="tx"><b>Your first script</b><small>today</small></span>' + IC.chev.replace('class="chev"', "") + "</button></div>";
+    if (S.sc && !scDone()) h += '<div class="hm-list"><button type="button" class="hm-li" style="border:0;background:#fff;font:inherit;cursor:pointer;text-align:left" data-go="script"><span class="tx"><b>' + esc(S.sc.q) + ' script</b><small>Writing now</small></span><span class="hm-spn"></span></button></div>';
+    else if (S.tasks.script) h += '<div class="hm-list"><button type="button" class="hm-li" style="border:0;background:#fff;font:inherit;cursor:pointer;text-align:left" data-go="script"><span class="tx"><b>' + esc(S.sc ? S.sc.q + " script" : "Your first script") + '</b><small>today</small></span>' + IC.chev.replace('class="chev"', "") + "</button></div>";
     else h += '<p class="rt-empty">No scripts yet.</p>';
     h += '<p class="rt-meterline">Every script you write is kept here. More scripts are on Creator and Pro.</p>';
     h += '<button type="button" class="b b2" data-go="script">Write a script</button>';
@@ -439,8 +520,8 @@ function library(){
 }
 
 /* ---------- render ---------- */
-var APP = { home:home, browse:browse, results:results, analyze:analyze, script:script, library:library };
-var TAB = { home:"home", browse:"browse", results:"browse", analyze:"browse", script:"script", library:"library" };
+var APP = { wait:wait, home:home, browse:browse, results:results, analyze:analyze, script:script, library:library };
+var TAB = { wait:"home", home:"home", browse:"browse", results:"browse", analyze:"browse", script:"script", library:"library" };
 function render(focusId){
   var s = S.scr, h, onb = s === "q1" || s === "ob" || s === "connect";
   if (s === "q1") { S.step = 1; h = '<div class="lp obf"><div class="obf-col">' + obTop() + step1() + "</div></div>"; }
@@ -456,13 +537,20 @@ function render(focusId){
 }
 function go(scr, keepScroll){
   if (scr === "browse" && S.search && !done()) { var left = SEARCH_SECS - el(); if (left > WAIT_AFTER_BROWSE) S.search.t0 -= (left - WAIT_AFTER_BROWSE) * 1000; }
+  if (scr === "browse" && S.sc && !scDone()) { var sl = SCRIPT_SECS - scEl(); if (sl > SCRIPT_AFTER_BROWSE) S.sc.t0 -= (sl - SCRIPT_AFTER_BROWSE) * 1000; }
   S.scr = scr; S.err = null; render(); if (!keepScroll) window.scrollTo(0, 0);
 }
 function goStep(n){ S.scr = "ob"; S.step = n; S.err = null; render(); window.scrollTo(0, 0); }
-function finishOnboarding(connected){ S.tasks.setup = 1; if (connected) S.tasks.connect = 1; go("home"); }
+function finishOnboarding(connected){ S.tasks.setup = 1; if (connected) S.tasks.connect = 1; go(S.search && !done() ? "wait" : "home"); } /* Ivan 3 Dec: after the questions, the first search loading screen */
 function toast(t){ var s = document.getElementById("toastslot"); s.innerHTML = '<div class="toast" role="status">' + esc(t) + "</div>"; clearTimeout(toast.k); toast.k = setTimeout(function(){ s.innerHTML = ""; }, 2400); }
 
 setInterval(function(){
+  if (S.sc) {
+    var st = scEl();
+    document.querySelectorAll("[data-sctick]").forEach(function(e){ e.textContent = mmss(st); });
+    document.querySelectorAll("[data-scprog]").forEach(function(e){ e.style.width = Math.min(100, st/SCRIPT_SECS*100) + "%"; });
+    if (st >= SCRIPT_SECS && !S.sc.fired) { S.sc.fired = true; S.tasks.script = 1; if (S.scr !== "q1" && S.scr !== "ob" && S.scr !== "connect") { var y0 = window.scrollY; render(); window.scrollTo(0, y0); } }
+  }
   if (!S.search) return;
   var t = el();
   document.querySelectorAll("[data-tick]").forEach(function(e){ e.textContent = mmss(t); });
@@ -482,12 +570,14 @@ function lookUp(){
 document.addEventListener("input", function(ev){
   var t = ev.target;
   if (t.id === "q") { S.q = t.value; render("q"); }
+  else if (t.id === "sq") { S.sq = t.value; render("sq"); }
   else if (t.id === "tth") { S.handle = t.value.replace(/^@+/, ""); S.err = null; render("tth"); }
   else if (t.dataset.other) S.others[t.dataset.other] = t.value;
 });
 document.addEventListener("submit", function(ev){
   ev.preventDefault();
   var f = ev.target.dataset.f;
+  if (f === "script") { var sq = (S.sq || (S.search ? S.search.q : "")).trim(); if (sq.length >= 2) { startScript(sq); go("script"); } return; }
   if (f === "search") { if (S.q.trim().length >= 2) { startSearch(S.q.trim()); goStep(2); } }
   else if (f === "tt") { if (S.tt === "input") lookUp(); else if (S.tt === "preview" || S.tt === "failed") finishOnboarding(true); }
 });
@@ -496,6 +586,7 @@ document.addEventListener("click", function(ev){
   if (b.dataset.toast) { toast(b.dataset.toast); return; }
   if (b.dataset.go) { if (b.dataset.go === "connect") { S.tt = "intro"; } if (b.dataset.go === "q1") { toast("Setup questions run right after the first search"); return; } go(b.dataset.go); return; }
   if (b.dataset.lib) { S.lib = b.dataset.lib; render(); return; }
+  if (b.dataset.sqchip) { S.sq = b.dataset.sqchip; render(); return; }
   if (b.dataset.idea) { S.q = b.dataset.idea; render(); return; }
   if (b.dataset.col) {
     var q = (D.questions[S.step] || []).filter(function(x){ return x.column === b.dataset.col; })[0], o = b.dataset.opt, qs = D.questions[S.step];
@@ -512,28 +603,34 @@ document.addEventListener("click", function(ev){
   else if (a === "change") { S.tt = "input"; S.err = null; render("tth"); }
   else if (a === "finish") { if (S.scr === "connect") go("home"); else finishOnboarding(false); }
   else if (a === "analyze") { S.ai = +b.dataset.i || 0; go("analyze"); }
+  else if (a === "makescript") { S.sq = S.search ? S.search.q : ""; go("script"); }
+  else if (a === "seescript") { go("script"); }
 });
 
 /* review jumps: from the shell (postMessage) or a #hash when app.html is opened on its own */
 function jump(id){
-  var q = "Product review";
+  var q = "Lip oil";
   S = fresh();
   var past = function(){ startSearch(q); S.search.t0 -= (SEARCH_SECS + 5) * 1000; S.search.fired = true; S.tasks.search = 1; S.tasks.setup = 1; };
   var running = function(sec){ startSearch(q); S.search.t0 -= sec * 1000; S.tasks.setup = 1; };
+  var scRun = function(sec){ startScript(q); S.sc.t0 -= sec * 1000; };
+  var scPast = function(){ startScript(q); S.sc.t0 -= (SCRIPT_SECS + 5) * 1000; S.sc.fired = true; S.tasks.script = 1; };
   if (id === "q1") { S.scr = "q1"; }
   else if (id === "q1-picked") { S.scr = "q1"; S.q = q; }
   else if (/^ob[2-7]$/.test(id)) { startSearch(q); S.scr = "ob"; S.step = +id.slice(2); }
-  else if (id === "home-run") { running(52); S.scr = "home"; }
-  else if (id === "browse-run") { running(60); S.scr = "browse"; }
-  else if (id === "browse-ready") { past(); S.scr = "browse"; }
-  else if (id === "home-ready") { past(); S.scr = "home"; }
-  else if (id === "results") { past(); S.scr = "results"; }
-  else if (id === "results-analyzed") { past(); S.seen = true; S.tasks.analyze = 1; S.ai = 0; S.scr = "results"; }
-  else if (id === "home-after") { past(); S.seen = true; S.tasks.analyze = 1; S.scr = "home"; }
-  else if (id === "analyze") { past(); S.seen = true; S.scr = "analyze"; }
-  else if (id === "library") { past(); S.seen = true; S.scr = "library"; S.lib = "searches"; }
-  else if (id === "library-locked") { past(); S.seen = true; S.scr = "library"; S.lib = "saved"; }
-  else if (id === "home-done") { past(); S.seen = true; S.tasks.analyze = 1; S.tasks.script = 1; S.tasks.connect = 1; S.scr = "home"; }
+  else if (id === "wait") { running(8); S.scr = "wait"; }
+  else if (id === "script-start") { running(14); S.sq = q; S.scr = "script"; }
+  else if (id === "script-wait") { running(20); scRun(3); S.scr = "script"; }
+  else if (id === "browse-run") { running(26); scRun(9); S.scr = "browse"; }
+  else if (id === "browse-ready") { past(); scPast(); S.scr = "browse"; }
+  else if (id === "script-done") { past(); scPast(); S.scr = "script"; }
+  else if (id === "results") { past(); scPast(); S.sc.seen = true; S.scr = "results"; }
+  else if (id === "results-analyzed") { past(); scPast(); S.sc.seen = true; S.seen = true; S.tasks.analyze = 1; S.ai = 0; S.scr = "results"; }
+  else if (id === "home-after") { past(); scPast(); S.sc.seen = true; S.seen = true; S.scr = "home"; }
+  else if (id === "analyze") { past(); scPast(); S.sc.seen = true; S.seen = true; S.scr = "analyze"; }
+  else if (id === "library") { past(); scPast(); S.sc.seen = true; S.seen = true; S.scr = "library"; S.lib = "searches"; }
+  else if (id === "library-locked") { past(); scPast(); S.sc.seen = true; S.seen = true; S.scr = "library"; S.lib = "saved"; }
+  else if (id === "home-done") { past(); scPast(); S.sc.seen = true; S.seen = true; S.tasks.analyze = 1; S.tasks.connect = 1; S.scr = "home"; }
   else { S.scr = "q1"; }
   render(); window.scrollTo(0, 0);
 }

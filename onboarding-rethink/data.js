@@ -1,16 +1,29 @@
 /* Onboarding rethink: sample data only.
    - D is the live onboarding page props captured 25 Nov 2026 (onboarding-live-2026-11-25/data.json),
-     with only D.ideas (the page 1 chips) replaced by the new chip list.
+     with only D.ideas (the page 1 chips) set to the 7 products Ivan approved for Home on 1 Dec (he called them good on the 3 Dec call).
+   - CH["Lip oil"] copies the sample cards from the 3 Dec board. The other new chips reuse the closest older sample set (see setFor in app.html).
    - CH holds, per chip, 5 search results and 6 "top this week" breakouts. Every hook, product,
      view count, usual-views figure and handle here is SAMPLE DATA written for the prototype.
      None of it is a real TikTok stat. Handles are generic placeholders and are blurred on screen.
    - Row format: [hook, product, niche, image, times-usual, usual views in K, days ago, length]
    - Images reuse the stock photos already in ../top-breakouts/assets/. */
 var D = {"stepCount":7,"pageTitles":{"2":["Tell us about your content","So your searches and scripts fit your niche."],"5":["How you film","So every script is one you can actually shoot."],"6":["Your voice","Last one before your TikTok."]},"other":"Other","otherMax":60,"noteMax":200,
-"ideas":{"Formats":["Product review","Unboxing","GRWM","Before and after","Day in my life","Storytime"],"Products":["Lip liner","Self-tanner","Resistance bands","Closet organizer"],"Hashtags":["#UGCcreator","#TikTokMadeMeBuyIt","#TikTokShop","#SkinTok","#CleanTok","#MomTok","#FoodTok","#GymTok"]},
+"ideas":{"Products":["Lip oil","Moisturizer","Pilates","Crocs","Owala","Rhode beauty","Nike"]},
 "meter":{"next":1,"limit":3},"questions":{"2":[{"column":"topics","title":"What else do you post about?","lede":"Pick up to 3.","max":3,"required":true,"options":["Beauty & skincare","Fashion","Food & cooking","Fitness & health","Home & cleaning","Parenting & family","Tech & gadgets","Pets","Lifestyle","Travel","Other"]},{"column":"audiences","title":"Who do you make content for?","lede":"Pick up to 2.","max":2,"required":false,"options":["Moms","Dads","Women 18-24","Women 25-34","Women 35+","Men","Gen Z","Millennials","Busy professionals","Students","Fitness lovers","Beauty lovers","Foodies","Pet owners","Homeowners","Deal shoppers","Other"]}],"3":[{"column":"styles","title":"How would you describe your style of videos?","lede":"Pick up to 3.","max":3,"required":false,"options":["Talking head","Voiceover","Text on screen","Product demo","Before & after","GRWM","Storytime","Skits","POV","Unboxing","Tutorial / how-to","Faceless","Other"]}],"4":[{"column":"ugc_paid","title":"Do you get paid for UGC?","lede":null,"max":1,"required":true,"options":["Not yet, but I want to","Sometimes, a few gigs","Yes, a few brands a month","Yes, it’s my side income","It’s my full-time job"]}],"5":[{"column":"film_setup","required":false,"title":"How do you film?","lede":"Pick all that fit.","max":5,"options":["I show my face","Voiceover, no face","Hands and product only","Phone on a tripod","Handheld phone","Ring light","External mic","I film outside","Other"]},{"column":"film_time","required":true,"title":"How long can you spend on one video?","lede":"Filming and editing.","max":1,"options":["Under 15 minutes","About 30 minutes","About an hour","As long as it takes","Other"]}],"6":[{"column":"voice","required":false,"title":"How do you sound on camera?","lede":"Pick up to 3.","max":3,"options":["Funny","Calm","Blunt","Bubbly","Expert","Relatable","Sarcastic","Warm","Other"]},{"column":"wont_do","required":false,"title":"Anything you won’t do?","lede":"We’ll never put it in a script.","max":8,"options":["Show my face","Show my kids or family","Before and after","Dance","Talk about money","Swear","Health or medical claims","Name other brands","Other"]},{"column":"posts_per_week","title":"How many times do you post a week?","lede":null,"max":1,"required":true,"options":["I haven’t posted yet","1-4","5-7","Every day","Multiple times a day"]}]}};
 
 var CH = {
+"Lip oil": {n: 48,
+ r: [["Stop buying lip gloss. Do this instead.", "Lip oil", "Beauty", "oil", 61, 22, 3, "0:21"],
+     ["I tried the $9 lip oil everyone keeps posting", "Lip oil", "Beauty", "face", 48, 20, 5, "0:34"],
+     ["Lip oil vs gloss after 6 hours", "Lip oil", "Beauty", "palette", 44, 17, 2, "0:27"],
+     ["My husband guessed which lip oil costs $40", "Lip oil", "Beauty", "brushes", 39, 18, 6, "0:42"],
+     ["The lip oil that survived my iced coffee", "Lip oil", "Beauty", "flatlay", 35, 15, 4, "0:19"]],
+ b: [["Stop buying lip gloss. Do this instead.", "Lip oil", "Beauty", "oil", 61, 22, 3, "0:21"],
+     ["I tried the $9 lip oil everyone keeps posting", "Lip oil", "Beauty", "face", 48, 20, 5, "0:34"],
+     ["Lip oil vs gloss after 6 hours", "Lip oil", "Beauty", "palette", 44, 17, 2, "0:27"],
+     ["My husband guessed which lip oil costs $40", "Lip oil", "Beauty", "brushes", 39, 18, 6, "0:42"],
+     ["3 lip oils I'd buy again, 1 I wouldn't", "Lip oil", "Beauty", "neon", 31, 13, 8, "0:38"],
+     ["Lip oil for dry lips in winter, honest take", "Lip oil", "Beauty", "face", 28, 14, 9, "0:31"]]},
 "#UGCcreator": {n: 52,
  r: [["My first paid UGC video vs my latest one.", "Lip oil", "Beauty", "oil", 57, 9, 4, "0:36"],
      ["How I film a full brand deal on my phone.", "Ring light", "Tech", "tripod", 51, 12, 6, "0:44"],
