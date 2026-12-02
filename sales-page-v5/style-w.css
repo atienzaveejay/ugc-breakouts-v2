@@ -139,6 +139,7 @@ img{display:block;max-width:100%}
 .fq cite{display:block;margin-top:14px;font-style:normal;color:var(--on-deep-mid);font-size:14px}
 .fq:after{content:"\201C";position:absolute;right:18px;top:-24px;font-size:180px;line-height:1;font-weight:800;color:rgba(242,166,186,.14)}
 .quotes{margin-top:16px;display:grid;gap:14px}
+.qc{margin:0}.qc .qt{margin:0}
 .qc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px}
 .qc.slot{border:1.5px dashed #CDBFBD;background:repeating-linear-gradient(135deg,#FFFFFF 0 14px,#FBF7F6 14px 28px)}
 .qc .qt{margin:0;font-size:17px;line-height:1.45;font-weight:600;color:var(--ink)}
@@ -265,7 +266,8 @@ footer a{text-decoration:none}
   .flow{margin-top:0}
   .fq{padding:34px 36px}
   .fq blockquote{font-size:26px}
-  .quotes{grid-template-columns:repeat(3,1fr)}
+  .quotes{display:block;columns:3;column-gap:16px}
+  .quotes .qc{break-inside:avoid;margin:0 0 16px}
   .rbs{grid-template-columns:repeat(4,1fr)}
   .plans{grid-template-columns:repeat(3,1fr);align-items:start}
   .who4{grid-template-columns:1fr 1fr;column-gap:32px}
