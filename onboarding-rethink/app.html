@@ -162,6 +162,21 @@ button.rt-task:hover{background:#fcfaf8}
 .rt-sc{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:12px 14px}
 .rt-sc-l{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--teal);margin-bottom:4px}
 .rt-sc p{margin:0 0 4px;font-weight:650;font-size:15px;line-height:1.35}.rt-sc small{color:var(--mid);font-size:12.5px}
+
+/* live Breakouts page parts (ugcbreakouts.com/top, 3 Dec) */
+.lv-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6e1d8;border-radius:12px;padding:12px 14px;color:#8a857c;font-size:15px}
+.lv-search svg{width:16px;height:16px}
+.lv-try{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12px;color:#8a857c}
+.lv-try button{background:none;border:0;padding:0;font:inherit;color:#2b2925;cursor:pointer}
+.lv-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.lv-cats button{flex:none;border:1px solid #e6e1d8;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.lv-cats button.on{background:#1a1916;color:#fff;border-color:#1a1916}
+.lv-card{background:#fff;border:1px solid #ece7de;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding-bottom:12px}
+.lv-card .rt-th{height:300px;position:relative;background-size:cover}
+.lv-stats{display:grid;grid-template-columns:repeat(5,1fr);padding:0 12px;text-align:left}
+.lv-stats b{display:block;font-size:14px}.lv-stats small{font-size:9px;letter-spacing:.04em;color:#8a857c}
+.lv-who{margin:0 12px;font-size:12px;color:#6d6860}.lv-cap{margin:0 12px;font-size:14px}
+.lv-card .b{margin:0 12px}
 </style>
 </head>
 <body class="bk-body">
@@ -428,11 +443,29 @@ function home(){
   return topbar() + h + "</div>";
 }
 function browse(){
-  var set = S.search ? S.search.set : "Lip oil", q = S.search ? S.search.q : "Lip oil", rows = CH[set].b;
+  /* Mirrors the live Breakouts page (ugcbreakouts.com/top, checked 3 Dec): search bar, "Try" chips, Top Breakouts with category chips.
+     Ivan 3 Dec: "check out top beauty breakouts". Category preselected from her step 2 topic, Beauty by default. Sample cards only. */
+  var q = S.search ? S.search.q : "Lip oil";
+  var t = (S.vals && S.vals.topics) || [], cats = ["All","Beauty","Food","Home","Fashion","Fitness","Tech"];
+  var map = {"Beauty & skincare":"Beauty","Food & cooking":"Food","Home & cleaning":"Home","Fashion":"Fashion","Fitness & health":"Fitness","Tech & gadgets":"Tech"};
+  var cat = "Beauty"; for (var i = 0; i < t.length; i++) if (map[t[i]]) { cat = map[t[i]]; break; }
+  var rows = [], seen = {};
+  Object.keys(CH).forEach(function(k){ (CH[k].b || []).forEach(function(r){ if (r[2] === cat && !seen[r[0]] && rows.length < 6) { seen[r[0]] = 1; rows.push(r); } }); });
+  if (rows.length < 3) Object.keys(CH).forEach(function(k){ (CH[k].b || []).forEach(function(r){ if (!seen[r[0]] && rows.length < 6) { seen[r[0]] = 1; rows.push(r); } }); });
   var h = topbar() + '<div class="rt-pg">' + jobStrip();
   h += '<div><h1 class="rt-h1">Breakouts</h1></div>';
-  h += '<div><h2 class="rt-h2">Top ' + esc(lc(q)) + ' breakouts</h2><p class="rt-sub">Ranked by views over each creator’s usual.</p></div>';
-  h += '<div class="rt-grid">' + rows.map(function(r, i){ return card(r, i+1, { compact:true }); }).join("") + "</div>";
+  h += '<div class="lv-search">' + IC.search + '<span>Product or #hashtag</span></div>';
+  h += '<div class="lv-try"><span>Try</span>' + ["Collagen powder","Shoes","GRWM","Storytime"].map(function(c){ return '<button type="button" data-toast="Starts a search, same as live">' + c + "</button>"; }).join("") + "</div>";
+  h += '<h2 class="rt-h2">Top Breakouts</h2>';
+  h += '<div class="lv-cats">' + cats.map(function(c){ return '<button type="button" class="' + (c === cat ? "on" : "") + '" data-toast="Filters Top Breakouts, same as live">' + c + "</button>"; }).join("") + "</div>";
+  h += rows.map(function(r, i){
+    var views = r[4] * r[5], pos = ["center","30% 40%","70% 30%","50% 70%","20% 60%","80% 50%"][(i+1) % 6];
+    return '<article class="lv-card"><div class="rt-th" style="background-image:url(' + IMG + r[3] + '.jpg);background-position:' + pos + '">' +
+      '<button type="button" class="rt-save" aria-label="Save" data-toast="Saving, same as live">' + IC.mark + '</button><span class="rt-play" aria-hidden="true">' + IC.play + '</span><span class="rt-len">' + r[7] + '</span></div>' +
+      '<div class="lv-stats"><div><b>100</b><small>SCORE</small></div><div><b>' + fmtViews(views) + '</b><small>VIEWS</small></div><div><b>' + fmtViews(Math.round(views*0.12)) + '</b><small>LIKES</small></div><div><b>' + Math.max(1, Math.round(views/900)) + 'K</b><small>COMMENTS</small></div><div><b>' + fmtViews(Math.round(views*0.04)) + '</b><small>SHARES</small></div></div>' +
+      '<p class="lv-who"><span class="rt-blur">' + handle(i+1, r[0].length) + '</span> · ' + (20 + (i*13) % 70) + 'K followers · ' + r[6] + 'd ago</p><p class="lv-cap">“' + esc(r[0]) + '”</p>' +
+      '<button type="button" class="b b2" data-toast="Opens the video analysis, same as live">' + IC.scan + 'Analyze video</button></article>';
+  }).join("");
   if (S.search && S.seen) h += '<button type="button" class="b b2" data-go="results">Back to your ' + esc(lc(q)) + " results</button>";
   return h + "</div>";
 }

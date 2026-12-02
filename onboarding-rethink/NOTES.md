@@ -102,3 +102,8 @@ How the real top 5 could work (for Lester, not built): for each chip, someone ru
 - Lock card copy: the live card says "Save breakouts and searches...". Since Searches is now free, the prototype drops "and searches". I'm not sure the lock card copy I used is current live copy (it comes from a 28 Oct audit screenshot).
 - The Home layout is the live Home (pink Breakout Finder and teal Write a script cards, from the live CSS). The search block and the checklist sit above them.
 - Desktop: the review page shows the phone-width app with notes beside it. The desktop app layout (sidebar) was not designed in this round.
+
+### 3 Dec, Breakouts screen matched to live
+- Breakouts now mirrors the live page (ugcbreakouts.com/top, checked 3 Dec in Chrome H): title, "Product or #hashtag" search, Try chips (Collagen powder, Shoes, GRWM, Storytime), Top Breakouts with category chips (All, Beauty, Food, Home, Fashion, Fitness, Tech), cards with Score / Views / Likes / Comments / Shares, handle · followers · days, caption, Analyze video.
+- Category is preselected from her step 2 topic (Beauty by default), per Ivan 3 Dec "check out top beauty breakouts". Replaces the made-up "Top lip oil breakouts" list.
+- Live layout read from desktop; the phone stacking (one card per row) is assumed. Sample cards only.
