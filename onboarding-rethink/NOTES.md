@@ -1,3 +1,95 @@
+# Onboarding funnel: 4 Dec v2 (Ivan's 3 Dec Slack notes)
+
+Built from Ivan's notes in the Slack DM thread under "Onboarding funnel prototype (clickable, mobile)", 3 Dec (5:28, 8:29 to 8:41, 11:38 AM). Only those notes are built. Base: commit f46ce6e (the version Ivan saw). Not pushed. Screenshots: `shots-4dec/`.
+
+## Each note and what changed
+
+| Ivan (3 Dec, Slack) | Prototype now |
+|---|---|
+| 5:28 "let's find/add more to the list - they're pretty product based, maybe add other categories sahm, professions" + 8:29 to 8:31 "pilates workout/fitness", "#ugccreator is a good one", "home workout is good", "travel tips or hotel review" | Page 1 has two new chip rows. Topics: Home workout, Travel tips, #ugccreator. Jobs: Nurse. Each candidate was searched live on 4 Dec (Pro account) and kept only with a strong top 5, as Veejay promised at 7:51 and 8:40. Results below. The new chips open their real top 5 (captions, x usual, followers, age) in the prototype. |
+| 5:28 "1 - by category 2 - top strip 3 - home" | Read as where the chips show (page 1 by category, then the top strip and Home). Page 1 now groups chips by category. Top strip and Home not changed: see open question 1. |
+| 8:36 "First search loading - make the animation better - entertaining like the bowl mixer - add some pizzazzz" | Search loading uses the live script writer's bowl mixer (same classes as live.css): breakout videos drop into the bowl as they are found, it stirs while the score is worked out, sparkles at the end. |
+| 8:36 "one section with the visual and time line" | Section 1 card: the bowl, a progress bar, the 3 live search steps as a timeline (Finding your Viral Breakouts, Calculating Breakout Score, Building strategy), a timer, and the live counters Videos checked and Breakouts found. |
+| 8:36 "the other visual is 'while you wait, try to make a script' (better wording)" | Section 2, its own card: "Got a minute? Write a lip liner script" / "Your results keep loading while you write. We'll let you know the moment they're ready." / button Write my script. |
+| 8:41 "add an 'or' inbetween text entry and brief buddy" | Script start page now matches the live page: Start with your idea card, OR divider, Start with a brand brief card (PDF tag), then How it works. |
+| 8:41 "Make your own script (loading) - same notes as the search loading - more entertaining" | Script loading is the live bowl mixer as is: 3 ingredients (Breaking out, Your hook, Your style) and the 5 live steps, spread over the clock. The 3 Dec line sits in its own card: About 1 minute / Check out our breakouts and we'll let you know when it's done / Check out breakouts. |
+| 8:41 "make sure we dont change the script output (looks different in your mock)" | Finished script now uses the live script page markup and styles (read from ugcbreakouts.com/script/49syji7ynkl9 on 4 Dec): < Your script, Idea card with Practice full screen and Rewrite the whole script, Save script / Share / Copy, Hook, Body with 3 numbered beats, CTA, Practice full screen, the AI note, Not quite right? Rewrite. The old stand-in note and 3 grey cards are gone. |
+| 8:41 "be able to cross out 'connect your tiktok' (others should be good/easy to accomplish)" | Connect your TikTok has an × button. Crossed out, it stays in the list struck through, counts as done, and has Undo. No × on the other tasks. |
+| 8:41 "be able to cross out checklist when done" | When all 6 are done, an × next to "6 of 6 done" closes the checklist. |
+| 11:38 "for the starting questionnaire - let's have a pretty/good looking summary screen - where it shows their answers and makes it feel like we really understand them" | New screen after step 7 (finish or skip): "Nice to meet you, Maya", her TikTok (if connected), one sentence that plays her answers back, then every answer as tags. Then the search loading screen. |
+
+## Chip check, 4 Dec (live searches, Pro account; bar from file 85: recent, well above usual, topic is the point)
+
+| Search | Verdict | Top 5 (x usual, age) |
+|---|---|---|
+| home workout | In | 228x 4 mo, 529x 6 mo, 62x 14 d, 144x 35 d, 60x 2 mo. All home workout clips. Captions are short. |
+| travel tips | In | 82x 6 d, 607x 46 d, 864x 9 mo, 267x 3 mo, 814x 8 mo. Travel hacks; #2 is a travel app promo. |
+| #ugccreator | In | 47x 46 d, 250x 3 mo, 56x 3 yr, 54x 19 mo, 51x 5 mo. 4 of 5 are UGC how-to; #3 (Perfect Day) is 3 years old and off topic. |
+| nurse | In | 1951x 48 d, 41x 36 d, 433x 5 mo, 411x 3 mo, 114x 4 mo. All recent; #3 ("#war") is vague. |
+| fitness | Out | 3 of 5 are 11 to 23 months old, vague gym clips. Home workout covers it. |
+| hotel review | Out | 2 yr, 12 mo, 16 mo, 7 mo (only 9x), 9 d. |
+| sahm | Out | #1 19 mo, #4 9 mo; #2, #3, #5 are good (58 d to 5 mo). Mixed. |
+| teacher | Out | 14 mo, 4 yr, 11 mo in the top 5, vague captions. |
+| pilates workout | Not run | Pilates is already a chip with the best top 5 (3 Dec). |
+
+8 searches used. Results reflect 4 Dec; a later search may differ.
+
+## Added by us, not worded by Ivan (needs Veejay's OK)
+- Chip group names "Topics" and "Jobs", and which chips went in (from the check above).
+- Search loading: "Searching lip liner", "Usually 2 to 3 minutes. You can leave this page, the search keeps going.", the counters' sample numbers, breakout chips showing "Nx usual" + caption. The step names and counter labels are live.
+- "Got a minute? Write a lip liner script", "Your results keep loading while you write. We'll let you know the moment they're ready.", button "Write my script". If a script is already running: "Your script is on its way" / "Check out our breakouts and we'll let you know when both are done."
+- Script loading card title "About 1 minute" (the line under it is Ivan's 3 Dec wording).
+- Brand brief card: the live copy joins "Paste or upload a brief" and "Brief Buddy writes from it" with a long dash; shown with a comma here.
+- Finished script: the spoken lines are the live lip oil example with the product swapped in ("This lip liner feels like butter."). Sample only; for non-beauty chips they read oddly.
+- Checklist: × buttons, "Crossed out. You can still connect from your account.", Undo, "All done. Close this list with the × above.", toast "Checklist closed".
+- Summary screen: all copy ("Nice to meet you, Maya", "Here's what you told us. Every search and script starts from this.", the sentence, the row labels, "Skipped", "That's me, show my breakouts", "Change my answers"); red tags for things she won't do; sample answers used by the review jumps.
+- Prototype only: `?still=1` stops animations for screenshots.
+
+## Proposals, not built
+- Show the new Topics and Jobs chips on the top strip and Home too (Ivan's "2 - top strip 3 - home"), once he confirms that reading.
+- Try "stay at home mom" or "#momtok" for SAHM, and other jobs (e.g. hairstylist, real estate agent), each with the same top-5 check.
+- Let the summary screen's sentence be edited in place.
+- A partial top 5 inside the search bowl while it loads (needs Lester: partial results, Ivan 3 Dec call).
+
+## Open questions
+1. "1 - by category 2 - top strip 3 - home": is this where the chips should show (built: page 1 by category), or an order for something else?
+2. Summary screen: keep "Change my answers" going back to step 2, or let her tap a row to edit it?
+3. Crossed-out Connect: should the avatar's red dot also go away (it does now)?
+4. Hotel review, SAHM and Teacher failed the check: drop them, or try other wordings first?
+
+## Diff audit against f46ce6e (every hunk mapped to a note)
+
+| File, hunk (new lines) | What | Note |
+|---|---|---|
+| app.html 198 to 297 (CSS) | Mixer card, while-you-wait card | 8:36, 8:41 loading |
+| | sw4 start page rules (copied from live CSS) | 8:41 "or" |
+| | Newer live script output rules | 8:41 script output |
+| | Checklist × / crossed / Undo | 8:41 checklist |
+| | Summary screen | 11:38 |
+| | `.still` (screenshots only) | Re-render, no visual change in use |
+| app.html 305 | `?still=1` switch | Re-render only |
+| app.html 314 | `ckHidden` in state | 8:41 close checklist |
+| app.html 350 | `setFor` uses a chip's own set first | 5:28 / 8:29 chips |
+| app.html 459 to 483 | `summary()` and helpers | 11:38 |
+| app.html 524 to 544 | Checklist: × on Connect, crossed row, Undo, close × when all done | 8:41 checklist |
+| app.html 581 to 625 | Bowl, steps, search mixer, counters, script mixer | 8:36, 8:41 loading |
+| app.html 628 to 631 | `wait()`: section 1 mixer, section 2 while-you-wait card | 8:36 |
+| app.html 710 to 752 | `script()`: mixer loading, live start page with OR, live output (`scriptOut`) | 8:41 |
+| app.html 791, 794 | `render()` knows the summary screen | 11:38 |
+| app.html 810 | `finishOnboarding` goes to the summary (from the checklist, Connect still goes Home) | 11:38 |
+| app.html 818, 825 to 828 | Timer tick updates the mixers and counters | 8:36, 8:41 loading |
+| app.html 879 to 883 | Buttons: sumgo, sumedit, crossconnect, uncross, hideck | 11:38, 8:41 checklist |
+| app.html 893 to 913 | Review jumps: sum, sample answers, wait at 24 s, script writing at 13 s, home-crossed | Review shell for the above |
+| data.js 3 | Header comment | 5:28 / 8:29 chips |
+| data.js 12 | Topics and Jobs chip rows | 5:28 / 8:29 chips |
+| data.js 16 to 41 | Real top 5 for Home workout, Travel tips, #ugccreator, Nurse | 5:28 / 8:29 chips |
+| index.html 37, 41, 54 | Title, jumps "Your answers", "Checklist, Connect crossed out", "Checklist done, close it" | 11:38, 8:41 |
+| index.html 63 to 74, 88 | Side notes for page 1, steps 2 to 7, summary, loading, Home, Script; lede | All notes |
+
+No hunk outside these notes. Removed: the 3 grey sample script cards and the "Script page, same as live" stand-in (replaced by the live output, 8:41); the old Script start card markup (replaced by the live sw4 page, 8:41).
+
+---
+
 # Onboarding funnel: 3 Dec update (Ivan call, 3 Dec ~1 AM PH)
 
 Same prototype, brought up to Ivan's 3 Dec call. Review page title is now "Onboarding funnel". Not pushed (GitHub Pages auto-deploys; Veejay reviews before Ivan). Spec: the static board in the handover folder `onboarding-rethink-2026-12-02/` (index.html, notes.md 3 Dec section).

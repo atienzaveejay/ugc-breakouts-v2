@@ -195,6 +195,106 @@ button.rt-task:hover{background:#fcfaf8}
 .lv-rc-th .rt-play svg{width:12px;height:12px}
 .lv-rc-x{margin:0;font-size:12px;font-weight:600}.lv-rc-st{margin:0;font-size:11.5px;color:#6d6860}
 .lv-rc-a{border:0;border-top:1px solid #ece7de;background:none;font:inherit;font-size:13px;font-weight:700;text-align:left;padding:8px 2px 0;cursor:pointer}.lv-rc-a.ok{color:#0b7b7f}.lv-rc-a svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+
+/* ===== 4 Dec v2 (Ivan's 3 Dec Slack notes) ===== */
+/* loading screens: the live script mixer (sc-bowl, sc-gch, sc-pb, sc-gl are in live.css), used for both the search and the script */
+.rt-mix{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px #1713120f,0 2px 8px #1713120d}
+.rt-mix .sc-bowl{height:236px}
+.rt-mix .sc-gch{max-width:94%}
+.sc-gic.br{position:static;padding:0;border-radius:50%;color:#fff;font-size:14px}
+.rt-mix .sc-gl .dot{background:transparent;box-shadow:none;animation:none;opacity:1}
+.rt-mix .sc-gl li.ok .dot{background:var(--teal)}
+.sc-out .sc-act{position:static;background:0 0;border:0;padding:0;grid-template-columns:2.2fr 1fr 1fr}
+.rt-mix-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rt-mix-h b{font-size:16px;font-weight:750;letter-spacing:-.015em}
+.rt-cnt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rt-cnt div{border:1px solid var(--hair);border-radius:10px;padding:8px 10px}
+.rt-cnt small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--mid)}
+.rt-cnt b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.rt-mix .rt-fine{margin:0;color:var(--mid);font-size:13px}
+.rt-ww{background:var(--teal-soft);border:1px solid #c9e2e1;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.rt-ww b{font-size:16px;font-weight:800;letter-spacing:-.015em;display:block}
+.rt-ww p{margin:0;color:#4f5b5a;font-size:14px;line-height:1.45}
+.rt-ww .b{min-height:46px}
+
+/* live Script start page (ugcbreakouts.com/script, sw4-*, read 4 Dec). Rules copied from the live CSS */
+.sw4{flex-direction:column;gap:18px;width:100%;display:flex}
+.sw4-card{background:#dcebe9;border:1.5px solid #bedbd7;border-radius:22px;flex-direction:column;gap:0;padding:18px 16px;display:flex}
+.sw4-shd{flex-direction:column;gap:4px;display:flex;margin-bottom:8px}
+.sw4-shd b{letter-spacing:-.02em;color:var(--ink);font-size:20px;font-weight:800}
+.sw4-shd small{color:#5e5550;font-size:14px}
+.sw4-sf{background:#fff;border:1.5px solid #bedbd7;border-radius:14px;padding:14px 16px;display:block;box-shadow:0 1px 2px #1713120a}
+.sw4-sf:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px #0b7b7f33}
+.sw4-sf textarea{resize:none;width:100%;min-height:52px;border:0;outline:0;background:transparent;font:500 16px var(--sans);color:var(--ink);padding:0}
+.sw4-sug{flex-direction:column;gap:8px;display:flex;padding:0 2px;margin-top:14px}
+.sw4-sug .lbl{color:#4f7a77;font-size:13px;font-weight:600}
+.sw4-sug .chips{flex-wrap:wrap;gap:8px;display:flex}
+.sw4-sug .chips button{font:600 13.5px var(--sans);border:1px solid #bedbd7;background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+.sw4-sug .chips button.on{border-color:var(--teal);color:var(--teal)}
+.sw4-go{background:var(--teal);color:#fff;min-height:44px;font:800 15px var(--sans);letter-spacing:-.01em;cursor:pointer;border:0;border-radius:12px;justify-content:center;align-self:flex-end;align-items:center;gap:8px;margin-top:12px;padding:0 20px;display:inline-flex;box-shadow:0 2px 6px #0b7b7f40}
+.sw4-go:disabled{opacity:.7;cursor:default}
+.sw4-go svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px}
+.sw4-or{display:flex;align-items:center;gap:12px;margin:16px 0;color:#4f7a77;font:800 12px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.sw4-or:before,.sw4-or:after{content:"";flex:1;height:1px;background:#bedbd7}
+.sw4-brief{color:var(--ink);background:#fff;border:1.5px dashed #bedbd7;border-radius:14px;align-items:center;gap:12px;padding:12px 16px;display:flex;text-align:left;font:inherit;cursor:pointer;width:100%}
+.sw4-brief .tag{background:var(--teal-soft);min-width:44px;height:28px;color:var(--teal);font:800 12px var(--sans);letter-spacing:.06em;border-radius:8px;flex:0 0 auto;justify-content:center;align-items:center;padding:0 8px;display:inline-flex}
+.sw4-brief .tx{flex:1 1 0%;min-width:0}
+.sw4-brief .tx b{letter-spacing:-.01em;font-size:15px;font-weight:800;display:block}
+.sw4-brief .tx small{color:var(--mid);font-size:13px}
+.sw4-brief .chev{color:var(--mid)}.sw4-brief .chev svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sw4-how{display:flex;flex-direction:column;gap:12px;padding:2px 4px}
+.sw4-how h2{margin:0;font-size:15px;font-weight:800}
+.sw4-how ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sw4-how li{display:flex;gap:12px;font-size:14px;line-height:1.4}
+.sw4-how li i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--pill);font:800 12px var(--sans);font-style:normal;display:grid;place-items:center}
+.sw4-how li small{display:block;color:var(--mid);font-size:13px}
+
+/* live script output (ugcbreakouts.com/script/..., read 4 Dec): newer live rules that the 25 Nov live.css does not have */
+.sc-out{display:flex;flex-direction:column;gap:16px;padding:0 16px 28px}
+.sc-ideac{padding:14px 14px 16px}
+.sc-hookc,.sc-ctac,.sc-bodyc>.sc-ph,.sc-bodyc>.sc-dir,.sc-step{padding-left:14px;padding-right:14px}
+.sc-bodyc{box-shadow:inset 5px 0 0 var(--gold,#c9a227)}
+.sc-ctac{box-shadow:inset 5px 0 0 var(--coral,#ff4f5e)}
+.sc-bodyc>.sc-ph b{color:var(--gold-d,#9a7c1d)}
+.sc-ctac>.sc-ph b{color:var(--coral-d)}
+.sc-idea-acts{flex-wrap:wrap;gap:8px;margin-top:12px;display:flex}
+.sc-idea-acts .b{min-width:0;font:700 14px var(--sans);color:var(--ink);background:#fff;border:1px solid #b8dddd;border-radius:12px;flex:1 1 0%;justify-content:center;align-items:center;gap:8px;padding:10px 12px;display:inline-flex;min-height:0}
+.sl-note{color:var(--mid);margin:8px 0 0;font-size:13px}
+.sc-ed svg,.sc-ih .bulb svg,.sc-act svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+.sc-act button{font-family:var(--sans)}
+.sc-prac-btn{min-height:48px}
+.sc-tb2 .ib{background:0 0;border:0;padding:6px;display:grid;place-items:center;color:var(--ink);cursor:pointer}
+.sc-tb2 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* checklist: cross out Connect, close the list when done */
+.rt-x-btn{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--hair);background:#fff;color:var(--mid);display:grid;place-items:center;cursor:pointer;padding:0}
+.rt-x-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.rt-taskrow{display:flex;align-items:center;border-top:1px solid var(--hair);padding-right:12px;background:#fff}
+.rt-taskrow .rt-task{border-top:0;flex:1;min-width:0}
+.rt-task.crossed .tx b{text-decoration:line-through;color:var(--mid);font-weight:600}
+.rt-task.crossed .rt-dot{border-color:#d6cdc5;color:var(--mid)}
+.rt-undo{background:0 0;border:0;font:700 13px var(--sans);color:var(--teal);cursor:pointer;padding:4px 2px}
+.rt-ck-h .rt-x-btn{align-self:center}
+.rt-ck-h .r{display:flex;align-items:center;gap:10px}
+
+/* questionnaire summary (Ivan 11:38) */
+.rt-sum{display:flex;flex-direction:column;gap:16px;padding:8px 20px 28px}
+.rt-sum-id{display:flex;align-items:center;gap:12px}
+.rt-sum-id .av{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 19px var(--sans);flex:none}
+.rt-sum-id b{display:block;font-size:17px;font-weight:800}.rt-sum-id small{color:var(--mid);font-size:13.5px}
+.rt-sum-line{margin:0;font-size:19px;line-height:1.4;font-weight:650;letter-spacing:-.015em}
+.rt-sum-line em{font-style:normal;color:var(--teal)}
+.rt-sum-card{background:#fff;border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+.rt-sum-row{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 14px;border-top:1px solid var(--hair);align-items:start}
+.rt-sum-row:first-child{border-top:0}
+.rt-sum-row>span{font-size:12.5px;font-weight:700;color:var(--mid);padding-top:3px}
+.rt-tags{display:flex;flex-wrap:wrap;gap:6px}
+.rt-tags i{font-style:normal;font-size:13.5px;font-weight:650;background:var(--teal-soft);color:#0a5f62;border-radius:7px;padding:3px 8px}
+.rt-tags i.no{background:#fbeaea;color:#a1323d}
+.rt-tags .sk{font-size:13.5px;color:#9a908b}
+/* screenshots only: app.html?still=1 stops animations so a frame is not caught mid-drop */
+.still *,.still *:before,.still *:after{animation:none!important;transition:none!important}
+.rt-sum .obf-foot{position:static;padding:0;background:none;display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
 <body class="bk-body">
@@ -202,6 +302,7 @@ button.rt-task:hover{background:#fcfaf8}
 <script src="data.js"></script>
 <script>
 (function(){
+if (/still/.test(location.search)) document.documentElement.classList.add("still");
 /* Prototype of the onboarding funnel: Ivan's 27 Nov notes, updated to his 3 Dec call. Live onboarding steps 2 to 7 are the live flow.js (25 Nov capture) as is. */
 var IMG = "../top-breakouts/assets/";
 var SEARCH_SECS = 45;           /* prototype only: the copy says 2 to 3 minutes (Ivan, 3 Dec), the clock runs short */
@@ -210,7 +311,7 @@ var WAIT_AFTER_BROWSE = 10;     /* prototype only: the search finishes 10 s afte
 var SCRIPT_AFTER_BROWSE = 5;    /* prototype only: the script finishes 5 s after she opens Breakouts */
 
 function fresh(){ return { scr:"q1", step:1, q:"", search:null, vals:{}, others:{}, tt:"intro", handle:"", left:3, err:null, nf:false,
-  tasks:{ account:1, setup:0, search:0, script:0, analyze:0, connect:0 }, seen:false, lib:"searches", back:null, sc:null, sq:"" }; }
+  tasks:{ account:1, setup:0, search:0, script:0, analyze:0, connect:0 }, seen:false, lib:"searches", back:null, sc:null, sq:"", ckHidden:false }; }
 var S = fresh();
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -246,6 +347,7 @@ function el(){ return S.search ? (Date.now() - S.search.t0)/1000 : 0; }
 function done(){ return !!S.search && el() >= SEARCH_SECS; }
 function setFor(q){
   /* chips swapped 3 Dec after the live top-5 check (file 85); only Lip liner has its own (real) sample set, the others reuse the closest older sample set */
+  if (CH[q]) return q; /* 4 Dec: chips with their own real top 5 (Home workout, Travel tips, #ugccreator, Nurse, Lip liner) */
   var k = String(q).toLowerCase(), map = [["lip","Lip liner"],["mascara","GRWM"],["sunscreen","#SkinTok"],["moistur","#SkinTok"],["skin","#SkinTok"],["pilates","Resistance bands"],["workout","Resistance bands"],["crocs","Unboxing"],["owala","#TikTokMadeMeBuyIt"],["rhode","GRWM"],["nike","Day in my life"],["review","Product review"],["unbox","Unboxing"],["grwm","GRWM"]];
   for (var i = 0; i < map.length; i++) if (k.indexOf(map[i][0]) >= 0) return map[i][1];
   return CH[q] ? q : "Product review"; /* typed queries with no hand-picked set fall back to a sample set */
@@ -354,6 +456,31 @@ function step7(){
   return h + "</form>";
 }
 
+/* ---------- 4 Dec v2: summary after the questions (Ivan 11:38: "a pretty/good looking summary screen - where it shows their answers and makes it feel like we really understand them") ---------- */
+function ans(c){ var x = S.vals[c]; if (x == null) return []; return (Array.isArray(x) ? x : [x]).map(function(o){ return o === D.other ? (S.others[c] || "") : o; }).filter(Boolean); }
+function low(o){ return /^[A-Z][A-Z]/.test(o) ? o : o.charAt(0).toLowerCase() + o.slice(1); }
+function andList(a){ return a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+function em(a){ return a.map(function(o){ return "<em>" + esc(low(o)) + "</em>"; }); }
+var WONT = {"Show my face":"show your face","Show my kids or family":"show your kids or family","Before and after":"do a before and after","Dance":"dance","Talk about money":"talk about money","Swear":"swear","Health or medical claims":"make health or medical claims","Name other brands":"name other brands"};
+function summary(){
+  var t = ans("topics"), au = ans("audiences"), st = ans("styles"), vo = ans("voice"), ft = ans("film_time"), wd = (S.vals.wont_do || []).filter(function(o){ return WONT[o]; });
+  var line = [];
+  if (t.length) line.push("You make " + andList(em(t)) + " videos" + (au.length ? " for " + andList(em(au)) : "") + ".");
+  if (st.length) line.push("Mostly " + andList(em(st)) + (vo.length ? ", and you sound " + andList(em(vo)) : "") + ".");
+  else if (vo.length) line.push("You sound " + andList(em(vo)) + ".");
+  if (ft.length) line.push(ft[0] === "As long as it takes" ? "Each video gets <em>as long as it takes</em>." : "You spend <em>" + esc(low(ft[0])) + "</em> on a video.");
+  if (wd.length) line.push("We’ll never ask you to " + andList(wd.map(function(o){ return "<em>" + WONT[o] + "</em>"; })) + ".");
+  var tags = function(a, no){ return a.length ? '<span class="rt-tags">' + a.map(function(o){ return '<i' + (no ? ' class="no"' : "") + ">" + esc(o) + "</i>"; }).join("") + "</span>" : '<span class="rt-tags"><span class="sk">Skipped</span></span>'; };
+  var rows = [["You post about", tags(t)], ["Made for", tags(au)], ["Your style", tags(st)], ["How you film", tags(ans("film_setup").concat(ft))], ["How you sound", tags(vo)], ["Never in a script", tags(ans("wont_do"), true)], ["Paid UGC", tags(ans("ugc_paid"))], ["Posts a week", tags(ans("posts_per_week"))]];
+  var hd = S.handle.trim().replace(/^@+/, ""), tt = S.tasks.connect === 1 && hd;
+  var h = '<div class="rt-sum"><div class="obf-q"><h1 class="lp-h1 obf-title">Nice to meet you, Maya</h1><p class="lp-lede">Here’s what you told us. Every search and script starts from this.</p></div>';
+  h += '<div class="rt-sum-id"><span class="av">M</span><span><b>' + (tt ? "@" + esc(hd) : "Maya") + "</b><small>" + (tt ? "2.4K followers · 86 videos" : "TikTok not connected yet") + "</small></span></div>";
+  h += line.length ? '<p class="rt-sum-line">' + line.join(" ") + "</p>" : "";
+  h += '<div class="rt-sum-card">' + rows.map(function(r){ return '<div class="rt-sum-row"><span>' + r[0] + "</span>" + r[1] + "</div>"; }).join("") + "</div>";
+  h += '<div class="obf-foot"><button type="button" class="lp-btn lp-btn-p" data-a="sumgo">That’s me, show my breakouts</button><button type="button" class="obf-skip" data-a="sumedit">Change my answers</button></div></div>';
+  return h;
+}
+
 /* ---------- app chrome ---------- */
 function topbar(){
   return '<header class="rt-top"><span class="ugc-brand" aria-label="UGC Breakouts" role="img"><span aria-hidden="true">UGC<b>Breakouts</b></span></span>' +
@@ -394,21 +521,27 @@ var TASKS = [
   ["analyze","Analyze a video","See why a breakout worked","results"],
   ["connect","Connect your TikTok","Scripts and breakouts that fit your account","connect"]
 ];
+var XIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
 function checklist(){
+  if (S.ckHidden) return ""; /* Ivan 8:41: "be able to cross out checklist when done" */
   var n = 0, nextKey = null;
   TASKS.forEach(function(t){ if (S.tasks[t[0]]) n++; });
   if (!(S.search && (!done() || !S.seen))) TASKS.forEach(function(t){ if (!nextKey && !S.tasks[t[0]] && !(t[0] === "search" && S.search)) nextKey = t[0]; }); /* one primary action per screen: the search block wins while it shows */
-  var h = '<section class="rt-ck" aria-label="Get started"><div class="rt-ck-h"><h2>Get started</h2><span>' + n + " of " + TASKS.length + " done</span></div>";
+  var all = n === TASKS.length;
+  var h = '<section class="rt-ck" aria-label="Get started"><div class="rt-ck-h"><h2>Get started</h2><span class="r"><span>' + n + " of " + TASKS.length + " done</span>" +
+    (all ? '<button type="button" class="rt-x-btn" data-a="hideck" aria-label="Close the checklist">' + XIC + "</button>" : "") + "</span></div>";
   h += '<div class="rt-seg" aria-hidden="true">' + TASKS.map(function(t){ return '<i class="' + (S.tasks[t[0]] ? "on" : "") + '"></i>'; }).join("") + "</div><ol>";
   TASKS.forEach(function(t){
     var k = t[0];
+    /* Ivan 8:41: "be able to cross out 'connect your tiktok' (others should be good/easy to accomplish)" */
+    if (k === "connect" && S.tasks.connect === 2) { h += '<li><div class="rt-taskrow"><div class="rt-task crossed"><span class="rt-dot"></span><span class="tx"><b>' + t[1] + '</b><small>Crossed out. You can still connect from your account.</small></span></div><button type="button" class="rt-undo" data-a="uncross">Undo</button></div></li>'; return; }
     if (S.tasks[k]) { h += '<li><div class="rt-task done"><span class="rt-dot">' + IC.check + '</span><span class="tx"><b>' + t[1] + "</b></span></div></li>"; return; }
     if (k === "search" && S.search) { h += '<li><div class="rt-task run"><span class="rt-dot"><span class="hm-spn"></span></span><span class="tx"><b>' + t[1] + "</b><small>Searching ‘" + esc(S.search.q) + "’ now</small></span></div></li>"; return; }
     var go = k === "analyze" ? (S.search && done() ? "results" : "browse") : t[3];
-    h += '<li><button type="button" class="rt-task" data-go="' + go + '"><span class="rt-dot"></span><span class="tx"><b>' + t[1] + "</b><small>" + t[2] + "</small></span>" +
-      (k === nextKey ? '<span class="rt-start">Start</span>' : IC.chev) + "</button></li>";
+    var row = '<button type="button" class="rt-task" data-go="' + go + '"><span class="rt-dot"></span><span class="tx"><b>' + t[1] + "</b><small>" + t[2] + "</small></span>" + (k === nextKey ? '<span class="rt-start">Start</span>' : IC.chev) + "</button>";
+    h += k === "connect" ? '<li><div class="rt-taskrow">' + row + '<button type="button" class="rt-x-btn" data-a="crossconnect" aria-label="Cross out Connect your TikTok">' + XIC + "</button></div></li>" : "<li>" + row + "</li>";
   });
-  h += "</ol>" + (n === TASKS.length ? '<div class="rt-alldone">All done. This list hides after today.</div>' : "") + "</section>";
+  h += "</ol>" + (all ? '<div class="rt-alldone">All done. Close this list with the × above.</div>' : "") + "</section>";
   return h;
 }
 
@@ -445,10 +578,57 @@ function waitBlock(){
     "<p>" + CH[S.search.set].n + " breakouts. The 5 strongest are at the top.</p>" + '<button type="button" class="b b1" data-go="results">See results</button></section>';
   return "";
 }
+/* ---------- 4 Dec v2: loading screens use the live script mixer (Ivan 8:36 and 8:41: "entertaining like the bowl mixer") ---------- */
+var SEARCH_STEPS = ["Finding your Viral Breakouts","Calculating Breakout Score","Building strategy"]; /* the live search loading steps, as on ugcbreakouts.com/search (4 Dec) */
+var SCRIPT_STEPS = ["Peeking at what’s breaking out right now","Cooking up hooks that stop the scroll","Borrowing your words from your profile","Stirring it into the best script for you today","Making it look nice"]; /* the live script mixer steps */
+var TILT = [-4, 3, -2];
+function short(s, n){ s = String(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+function bowl(chips, stir, spoon, shine){
+  return '<div class="sc-bowl' + (stir ? " stir" : "") + '"><div class="pile">' + chips.map(function(c, i){
+    return '<div class="sc-gch' + (c.drop ? " drop" : "") + '" style="--r:' + TILT[i % 3] + 'deg">' + c.ic + "<span><small>" + esc(c.l) + "</small>" + esc(c.t) + "</span></div>";
+  }).join("") + '</div><div class="dish"></div>' + (spoon ? '<span class="spoon"></span>' : "") + (shine ? '<i class="sp a">✦</i><i class="sp b">✦</i><i class="sp c">✦</i>' : "") + "</div>";
+}
+function steps(list, k){
+  return '<ol class="sc-gl">' + list.map(function(x, i){ return '<li class="' + (i < k ? "ok" : i === k ? "now" : "") + '"><span class="dot">' + (i < k ? "✓" : i === k ? '<span class="spn"></span>' : "") + "</span>" + esc(x) + "</li>"; }).join("") + "</ol>";
+}
+/* search: breakout videos drop into the bowl as they are found (sample captions), then it stirs while the score is worked out */
+function searchMixInner(){
+  var f = Math.min(1, el()/SEARCH_SECS), rows = CH[S.search.set].r, k = f < .5 ? 0 : f < .8 ? 1 : 2;
+  var n = Math.min(rows.length, Math.floor(f * 7) + 1), shown = [];
+  for (var i = Math.max(0, n - 3); i < n; i++) shown.push({ ic:'<span class="sc-gic br">↗</span>', l:rows[i][4] + "x usual", t:short(rows[i][0], 30), drop: i === n - 1 });
+  return { key: k + "|" + n, html: bowl(shown, k >= 1, k >= 1, k === 2) + '<div class="sc-pb"><i style="width:' + Math.round(f*100) + '%"></i></div>' + steps(SEARCH_STEPS, k) };
+}
+function counts(){
+  var f = Math.min(1, el()/SEARCH_SECS);
+  return { vc: Math.round(40 + f * 1180), bf: Math.round(CH[S.search.set].n * Math.max(0, (f - .15) / .85)) };
+}
+function searchMix(){
+  var m = searchMixInner(), c = counts();
+  return '<section class="rt-mix" aria-label="Search progress"><div class="rt-mix-h"><b>Searching ' + esc(lc(S.search.q)) + '</b><span class="rt-t" data-tick>' + mmss(el()) + "</span></div>" +
+    '<div data-mix="search" data-key="' + m.key + '">' + m.html + "</div>" +
+    '<div class="rt-cnt"><div><small>VIDEOS CHECKED</small><b data-vc>' + c.vc + '</b></div><div><small>BREAKOUTS FOUND</small><b data-bf>' + c.bf + "</b></div></div>" +
+    '<p class="rt-fine">Usually 2 to 3 minutes. You can leave this page, the search keeps going.</p></section>';
+}
+/* script: the live mixer as is (3 ingredients, 5 steps), spread over the script clock */
+function scriptMixInner(){
+  var f = Math.min(1, scEl()/SCRIPT_SECS), k = Math.min(4, Math.floor(f * 5));
+  var set = CH[setFor(S.sc.q)], hk = set && set.r[0] ? set.r[0][0] : "";
+  var sty = [].concat((S.vals.styles || []), (S.vals.voice || [])).filter(function(x){ return x && x !== D.other; }).slice(0, 2).join(", ") || "Surprise me";
+  var ING = [['<span class="sc-gic br">↗</span>', "Breaking out", S.sc.q + " breakouts"], ['<span class="sc-gic">“</span>', "Your hook", short(hk, 40)], ['<span class="sc-gic at">@</span>', "Your style", sty]];
+  var shown = ING.filter(function(x, i){ return i <= k; }).map(function(x, i){ return { ic:x[0], l:x[1], t:x[2], drop: i === k }; });
+  return { key: String(k), html: bowl(shown, k === 3, k >= 3, k >= 4) + '<div class="sc-pb"><i style="width:' + Math.round(Math.min(1, k/5)*100) + '%"></i></div>' + steps(SCRIPT_STEPS, k) };
+}
+function scriptMix(){
+  var m = scriptMixInner();
+  return '<section class="rt-mix" aria-label="Script progress"><div class="rt-mix-h"><b>' + esc(S.sc.q) + ' script</b><span class="rt-t" data-sctick>' + mmss(scEl()) + "</span></div>" +
+    '<div data-mix="script" data-key="' + m.key + '">' + m.html + "</div></section>";
+}
 function wait(){
   if (!S.search || done()) return home();
-  var h = topbar() + '<div class="rt-pg">' + jobStrip({ noSearch:true }) + '<div><p class="rt-hi">Hi Maya</p><h1 class="rt-h1">Finding your ' + esc(lc(S.search.q)) + ' breakouts</h1></div>' + waitCard() +
-    '<p class="rt-meterline">We’ll let you know when your results are ready.</p>';
+  var h = topbar() + '<div class="rt-pg">' + jobStrip({ noSearch:true }) + '<div><p class="rt-hi">Hi Maya</p><h1 class="rt-h1">Finding your ' + esc(lc(S.search.q)) + ' breakouts</h1></div>' + searchMix();
+  /* Ivan 8:36: the other section is "while you wait, try to make a script" (better wording) */
+  h += S.sc ? '<section class="rt-ww"><b>Your script is on its way</b><p>Check out our breakouts and we’ll let you know when both are done.</p><button type="button" class="b b1" data-go="browse">Check out breakouts</button></section>'
+            : '<section class="rt-ww"><b>Got a minute? Write a ' + esc(lc(S.search.q)) + ' script</b><p>Your results keep loading while you write. We’ll let you know the moment they’re ready.</p><button type="button" class="b b1" data-a="makescript">Write my script</button></section>';
   return h + "</div>";
 }
 function home(){
@@ -527,28 +707,49 @@ function script(){
   var q = S.sq || (S.search ? S.search.q : "");
   var h = topbar() + '<div class="rt-pg">';
   if (S.sc && !scDone()) {
-    h += jobStrip({ noScript:true }) + '<div><h1 class="rt-h1">Writing your script</h1></div>';
-    h += '<section class="rt-wait"><div class="rt-wait-h"><span class="hm-spn" aria-hidden="true"></span><b>' + esc(S.sc.q) + ' script</b><span class="rt-t" data-sctick>' + mmss(scEl()) + '</span></div>' +
-      '<div class="rt-prog"><i data-scprog style="width:' + Math.min(100, scEl()/SCRIPT_SECS*100) + '%"></i></div>' +
-      '<p>This will take about <b>1 minute</b>. Check out our breakouts and we’ll let you know when it’s done.</p>' +
-      '<button type="button" class="b b1 rt-ink" data-go="browse">Check out breakouts</button></section>';
+    /* Ivan 8:41: script loading, "same notes as the search loading, more entertaining": the mixer, then the 3 Dec wording as its own section */
+    h += jobStrip({ noScript:true }) + '<div><h1 class="rt-h1">Writing your script</h1></div>' + scriptMix();
+    h += '<section class="rt-ww"><b>About 1 minute</b><p>Check out our breakouts and we’ll let you know when it’s done.</p><button type="button" class="b b1 rt-ink" data-go="browse">Check out breakouts</button></section>';
     return h + "</div>";
   }
   if (S.sc && scDone()) {
     S.sc.seen = true; S.tasks.script = 1;
-    h += jobStrip({ noScript:true }) + '<div><h1 class="rt-h1">Your script</h1><p class="rt-sub">' + esc(S.sc.q) + ' · 30 s</p></div>';
-    h += '<div class="rt-same"><b>Script page, same as live</b>The finished script looks like the live Script Writer page. The lines below are sample text.</div>';
-    h += '<div class="rt-sc"><div class="rt-sc-l">HOOK · 0–3s</div><p>“Here’s the ' + esc(lc(S.sc.q)) + ' I keep reaching for, and why.”</p><small>Close up, product in hand.</small></div>';
-    h += '<div class="rt-sc"><div class="rt-sc-l">BODY · 3–27s</div><p>“I use it every morning. Watch what happens after one swipe.”</p><small>Apply it on camera, then show the result.</small></div>';
-    h += '<div class="rt-sc"><div class="rt-sc-l">CTA · 27–30s</div><p>“Would you try it?”</p><small>Hold it up to the lens.</small></div>';
-    h += '<button type="button" class="b b2" data-go="home">Back to Home</button>';
-    return h + "</div>";
+    return topbar() + '<div class="rt-pg" style="padding:0">' + (jobStrip({ noScript:true }) ? '<div style="padding:0 16px">' + jobStrip({ noScript:true }) + "</div>" : "") + scriptOut() + "</div>";
   }
+  /* live Script start page (ugcbreakouts.com/script, 4 Dec): idea card, OR, brand brief card (Ivan 8:41: an "or" between text entry and Brief Buddy) */
   h += jobStrip() + '<div><h1 class="rt-h1">Write a script</h1></div>';
-  h += '<section class="rt-start-card"><div class="t">Start with your idea</div><div class="s">A product or a video idea. Built from your profile.</div>' +
-    '<form class="rt-box" data-f="script"><input id="sq" value="' + esc(q) + '" placeholder="What’s the product?" aria-label="What’s the product?" autocomplete="off"><button type="submit" class="go" aria-label="Write my script"' + (q.trim().length < 2 ? " disabled" : "") + '>' + IC.arrow + '</button></form>' +
-    '<button type="button" class="rt-bb" data-toast="Brief Buddy, same as live"><span class="pdf">PDF</span><span class="tx"><b>Brief Buddy</b><small>Paste or upload a brand brief</small></span></button>' +
-    '<div class="sml">Suggested products</div><div class="rt-chips">' + D.ideas.Products.map(function(c){ return '<button type="button" data-sqchip="' + esc(c) + '"' + (lc(c) === lc(q) ? ' class="on"' : "") + ">" + esc(c) + "</button>"; }).join("") + "</div></section>";
+  h += '<section class="sw4"><form class="sw4-card" data-f="script"><div class="sw4-shd"><b>Start with your idea</b><small>A product or a video idea. Built from your profile.</small></div>' +
+    '<label class="sw4-sf"><span class="sr-only">What’s the product?</span><textarea id="sq" rows="2" placeholder="What’s the product?">' + esc(q) + "</textarea></label>" +
+    '<div class="sw4-sug"><span class="lbl">Suggested products</span><div class="chips">' + D.ideas.Products.map(function(c){ return '<button type="button" data-sqchip="' + esc(c) + '"' + (lc(c) === lc(q) ? ' class="on"' : "") + ">" + esc(c) + "</button>"; }).join("") + "</div></div>" +
+    '<button type="submit" class="sw4-go"' + (q.trim().length < 2 ? " disabled" : "") + ">Write script" + IC.arrow + "</button>" +
+    '<div class="sw4-or" role="separator"><span>or</span></div>' +
+    '<button type="button" class="sw4-brief alt" data-toast="Brief Buddy, same as live"><span class="tag">PDF</span><span class="tx"><b>Start with a brand brief</b><small>Paste or upload a brief, Brief Buddy writes from it</small></span><span class="chev">' + IC.chev.replace(' class="chev"', "") + "</span></button></form>" +
+    '<div class="sw4-how"><h2>How it works</h2><ol><li><i>1</i><span>Pick a starting point<small>Your idea, a brief, or a breakout video.</small></span></li><li><i>2</i><span>We write the script<small>A hook, the body, and a call to action.</small></span></li><li><i>3</i><span>Refine any part<small>Shorter, punchier, or a different shot. The rest stays as it is.</small></span></li></ol></div></section>';
+  return h + "</div>";
+}
+/* finished script: the live output page markup (ugcbreakouts.com/script/49syji7ynkl9, read 4 Dec). Ivan 8:41: "make sure we dont change the script output".
+   Structure, labels, buttons and order are live. The spoken lines follow the live lip oil example with the product swapped in (sample). */
+var SV = {
+  bulb:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"></path></svg>',
+  edit:'<svg viewBox="0 0 24 24"><path d="M15 5l4 4L8 20H4v-4L15 5z"></path></svg>',
+  cam:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"></rect><path d="M16 10.5l5-3v9l-5-3"></path></svg>',
+  save:'<svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"></path></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>',
+  copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>'
+};
+function scriptOut(){
+  var p = lc(S.sc.q), ed = '<button type="button" class="sc-ed" aria-label="Edit" data-toast="Edit this part, same as live">' + SV.edit + "</button>";
+  var step = function(n, t, line){ return '<div class="sc-step"><div class="sc-sp"><span class="sn">' + n + "</span><b>" + t + "</b>" + ed + '</div><p class="sc-q2">“' + line + '”</p></div>'; };
+  var h = '<div class="sc-tb2" style="padding:0 16px 8px"><button type="button" class="ib" aria-label="Back" data-go="home">' + IC.back + '</button><span class="tt">Your script</span></div><div class="sc-pad sc-out">';
+  h += '<section class="sc-ideac"><div class="sc-ih"><span class="bulb">' + SV.bulb + '</span><b>IDEA</b><span class="len">30 s</span></div><h1>' + esc(p) + ' feels like butter</h1>' +
+    '<div class="sc-idea-acts"><button type="button" class="b b3" data-toast="Practice mode, same as live">Practice full screen</button><button type="button" class="b b3" data-toast="Rewrite, same as live">Rewrite the whole script</button></div></section>';
+  h += '<div class="sc-act"><button type="button" class="sv" data-toast="Saved to your Library, same as live">' + SV.save + "<span>Save script</span></button><button type=\"button\" data-toast=\"Share, same as live\">" + SV.share + "<span>Share</span></button><button type=\"button\" data-toast=\"Copied, same as live\">" + SV.copy + "<span>Copy</span></button></div>";
+  h += '<div class="sc-pts"><section class="sc-hookc"><div class="sc-ph"><b>Hook</b><span class="tm">0–3s</span>' + ed + '</div><p class="sc-q1">“This ' + esc(p) + ' feels like butter.”</p><p class="sc-dir">' + SV.cam + "Close-up of the " + esc(p) + " being held in her hand.</p></section>";
+  h += '<section class="sc-bodyc"><div class="sc-ph"><b>Body</b><span class="tm">4–25s</span></div><p class="sc-dir">Apply it on camera, focusing on the smooth application.</p>' +
+    step(1, "calm application", "It’s so smooth. Really easy to use.") + step(2, "comparative look", "Look at the difference. Before, and after.") + step(3, "final thoughts", "This is my go-to now. So worth it.") + "</section>";
+  h += '<section class="sc-ctac"><div class="sc-ph"><b>CTA</b><span class="tm">26–30s</span>' + ed + '</div><p class="sc-q1">“Which look would you pick?”</p><p class="sc-dir">Hold the ' + esc(p) + " directly to the camera as a prompt.</p></section></div>";
+  h += '<button type="button" class="b b2 full-w sc-prac-btn" data-toast="Practice mode, same as live">Practice full screen</button><p class="sl-note">Written with AI from your answers. Check it before you post.</p>' +
+    '<div class="sc-rw"><b>Not quite right?</b><button type="button" class="b b2" data-toast="Rewrite, same as live">Rewrite the whole script</button><small>3 of 3 rewrites left</small></div>';
   return h + "</div>";
 }
 function library(){
@@ -587,9 +788,10 @@ function library(){
 var APP = { wait:wait, home:home, browse:browse, results:results, analyze:analyze, script:script, library:library };
 var TAB = { wait:"home", home:"home", browse:"browse", results:"browse", analyze:"browse", script:"script", library:"library" };
 function render(focusId){
-  var s = S.scr, h, onb = s === "q1" || s === "ob" || s === "connect";
+  var s = S.scr, h, onb = s === "q1" || s === "ob" || s === "connect" || s === "sum";
   if (s === "q1") { S.step = 1; h = '<div class="lp obf"><div class="obf-col">' + obTop() + step1() + "</div></div>"; }
   else if (s === "ob") h = '<div class="lp obf"><div class="obf-col">' + obTop() + pill() + (S.step === 7 ? step7() : stepQ()) + "</div></div>";
+  else if (s === "sum") h = '<div class="lp obf"><div class="obf-col">' + pill() + summary() + "</div></div>";
   else if (s === "connect") h = '<div class="lp obf"><div class="obf-col"><header class="obf-top"><button type="button" class="obf-back" aria-label="Back" data-go="home">' + IC.back + "</button></header>" + step7() + "</div></div>";
   else h = APP[s]();
   document.getElementById("app").innerHTML = h;
@@ -605,7 +807,7 @@ function go(scr, keepScroll){
   S.scr = scr; S.err = null; render(); if (!keepScroll) window.scrollTo(0, 0);
 }
 function goStep(n){ S.scr = "ob"; S.step = n; S.err = null; render(); window.scrollTo(0, 0); }
-function finishOnboarding(connected){ S.tasks.setup = 1; if (connected) S.tasks.connect = 1; go(S.search && !done() ? "wait" : "home"); } /* Ivan 3 Dec: after the questions, the first search loading screen */
+function finishOnboarding(connected){ if (S.scr === "connect") { S.tasks.connect = 1; go("home"); return; } S.tasks.setup = 1; if (connected) S.tasks.connect = 1; go("sum"); } /* Ivan 11:38: after the questions, a summary of her answers; then the first search loading screen (3 Dec call) */
 function toast(t){ var s = document.getElementById("toastslot"); s.innerHTML = '<div class="toast" role="status">' + esc(t) + "</div>"; clearTimeout(toast.k); toast.k = setTimeout(function(){ s.innerHTML = ""; }, 2400); }
 
 setInterval(function(){
@@ -613,12 +815,17 @@ setInterval(function(){
     var st = scEl();
     document.querySelectorAll("[data-sctick]").forEach(function(e){ e.textContent = mmss(st); });
     document.querySelectorAll("[data-scprog]").forEach(function(e){ e.style.width = Math.min(100, st/SCRIPT_SECS*100) + "%"; });
+    document.querySelectorAll('[data-mix="script"]').forEach(function(e){ if (scDone()) return; var m = scriptMixInner(); if (e.dataset.key !== m.key) { e.dataset.key = m.key; e.innerHTML = m.html; } });
     if (st >= SCRIPT_SECS && !S.sc.fired) { S.sc.fired = true; S.tasks.script = 1; if (S.scr !== "q1" && S.scr !== "ob" && S.scr !== "connect") { var y0 = window.scrollY; render(); window.scrollTo(0, y0); } }
   }
   if (!S.search) return;
   var t = el();
   document.querySelectorAll("[data-tick]").forEach(function(e){ e.textContent = mmss(t); });
   document.querySelectorAll("[data-prog]").forEach(function(e){ e.style.width = Math.min(100, t/SEARCH_SECS*100) + "%"; });
+  if (t < SEARCH_SECS) { var cn = counts();
+    document.querySelectorAll("[data-vc]").forEach(function(e){ e.textContent = cn.vc; });
+    document.querySelectorAll("[data-bf]").forEach(function(e){ e.textContent = cn.bf; });
+    document.querySelectorAll('[data-mix="search"]').forEach(function(e){ var m = searchMixInner(); if (e.dataset.key !== m.key) { e.dataset.key = m.key; e.innerHTML = m.html; } }); }
   var p = document.getElementById("pilltxt");
   if (p) { if (t < SEARCH_SECS) p.textContent = "Searching ‘" + S.search.q + "’ · " + mmss(t); else if (!p.parentNode.classList.contains("done")) { p.parentNode.classList.add("done"); p.textContent = "Results ready for ‘" + S.search.q + "’"; } }
   if (t >= SEARCH_SECS && !S.search.fired) { S.search.fired = true; S.tasks.search = 1; if (S.scr !== "q1" && S.scr !== "ob" && S.scr !== "connect") { var y = window.scrollY; render(); window.scrollTo(0, y); } }
@@ -669,6 +876,11 @@ document.addEventListener("click", function(ev){
   else if (a === "analyze") { S.ai = +b.dataset.i || 0; go("analyze"); }
   else if (a === "makescript") { S.sq = S.search ? S.search.q : ""; go("script"); }
   else if (a === "seescript") { go("script"); }
+  else if (a === "sumgo") go(S.search && !done() ? "wait" : "home");
+  else if (a === "sumedit") goStep(2);
+  else if (a === "crossconnect") { S.tasks.connect = 2; render(); }
+  else if (a === "uncross") { S.tasks.connect = 0; render(); }
+  else if (a === "hideck") { S.ckHidden = true; render(); toast("Checklist closed"); }
 });
 
 /* review jumps: from the shell (postMessage) or a #hash when app.html is opened on its own */
@@ -678,13 +890,17 @@ function jump(id){
   var past = function(){ startSearch(q); S.search.t0 -= (SEARCH_SECS + 5) * 1000; S.search.fired = true; S.tasks.search = 1; S.tasks.setup = 1; };
   var running = function(sec){ startSearch(q); S.search.t0 -= sec * 1000; S.tasks.setup = 1; };
   var scRun = function(sec){ startScript(q); S.sc.t0 -= sec * 1000; };
+  var sample = function(){ /* sample answers for the review jumps */
+    S.vals = { topics:["Beauty & skincare","Lifestyle"], audiences:["Women 25-34","Busy professionals"], styles:["Talking head","GRWM"], ugc_paid:"Sometimes, a few gigs",
+      film_setup:["I show my face","Phone on a tripod","Ring light"], film_time:"About 30 minutes", voice:["Warm","Relatable"], wont_do:["Show my kids or family","Dance"], posts_per_week:"5-7" }; };
   var scPast = function(){ startScript(q); S.sc.t0 -= (SCRIPT_SECS + 5) * 1000; S.sc.fired = true; S.tasks.script = 1; };
   if (id === "q1") { S.scr = "q1"; }
   else if (id === "q1-picked") { S.scr = "q1"; S.q = q; }
   else if (/^ob[2-7]$/.test(id)) { startSearch(q); S.scr = "ob"; S.step = +id.slice(2); }
-  else if (id === "wait") { running(8); S.scr = "wait"; }
+  else if (id === "sum") { running(6); sample(); S.tasks.connect = 1; S.handle = "maya.makes"; S.scr = "sum"; }
+  else if (id === "wait") { running(24); sample(); S.scr = "wait"; }
   else if (id === "script-start") { running(14); S.sq = q; S.scr = "script"; }
-  else if (id === "script-wait") { running(20); scRun(3); S.scr = "script"; }
+  else if (id === "script-wait") { running(20); sample(); scRun(13); S.scr = "script"; }
   else if (id === "browse-run") { running(26); scRun(9); S.scr = "browse"; }
   else if (id === "browse-ready") { past(); scPast(); S.scr = "browse"; }
   else if (id === "script-done") { past(); scPast(); S.scr = "script"; }
@@ -694,6 +910,7 @@ function jump(id){
   else if (id === "analyze") { past(); scPast(); S.sc.seen = true; S.seen = true; S.scr = "analyze"; }
   else if (id === "library") { past(); scPast(); S.sc.seen = true; S.seen = true; S.scr = "library"; S.lib = "searches"; }
   else if (id === "library-locked") { past(); scPast(); S.sc.seen = true; S.seen = true; S.scr = "library"; S.lib = "saved"; }
+  else if (id === "home-crossed") { past(); scPast(); S.sc.seen = true; S.seen = true; S.tasks.analyze = 1; S.tasks.connect = 2; S.scr = "home"; }
   else if (id === "home-done") { past(); scPast(); S.sc.seen = true; S.seen = true; S.tasks.analyze = 1; S.tasks.connect = 1; S.scr = "home"; }
   else { S.scr = "q1"; }
   render(); window.scrollTo(0, 0);

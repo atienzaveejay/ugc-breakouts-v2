@@ -34,10 +34,11 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 'Plus 
 </style>
 </head>
 <body>
-<nav class="jump" aria-label="Jump to a screen"><span class="t">Onboarding funnel, Ivan 3 Dec</span>
+<nav class="jump" aria-label="Jump to a screen"><span class="t">Onboarding funnel v2, Ivan’s 3 Dec notes</span>
 <button type="button" data-jump="q1">1 Search</button>
 <button type="button" data-jump="q1-picked">1 Chip picked</button>
 <button type="button" data-jump="ob2">2 to 7 (same as live)</button>
+<button type="button" data-jump="sum">Your answers (new)</button>
 <button type="button" data-jump="wait">Search loading</button>
 <button type="button" data-jump="script-start">Make your own script</button>
 <button type="button" data-jump="script-wait">Script writing</button>
@@ -50,7 +51,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 'Plus 
 <button type="button" data-jump="home-after">Home, checklist</button>
 <button type="button" data-jump="library">Library</button>
 <button type="button" data-jump="library-locked">Library, Saved tab</button>
-<button type="button" data-jump="home-done">Checklist done</button>
+<button type="button" data-jump="home-crossed">Checklist, Connect crossed out</button>
+<button type="button" data-jump="home-done">Checklist done, close it</button>
 </nav>
 <div class="stage">
   <div class="dev"><iframe id="app" src="app.html" title="UGC Breakouts prototype"></iframe></div>
@@ -58,16 +60,18 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 'Plus 
 </div>
 <script>
 var NOTES = {
-  q1: ["Page 1: what are you filming next", "yeah these are all good... let's make them all good right now (3 Dec call, on the chips)",
-    "Same live screen. Chips changed 3 Dec after checking each one's live top 5: Lip liner, Mascara, Moisturizer, Sunscreen, Pilates, Rhode beauty (Nike, Crocs, Lip oil and Owala dropped for weak or old top 5s, see notes). Rule kept: every chip must open on an amazing top 5. In this prototype only Lip oil has its own sample top 5; the other chips reuse older sample sets."],
+  q1: ["Page 1: what are you filming next", "let's find/add more to the list - they're pretty product based, maybe add other categories sahm, professions (3 Dec, Slack)",
+    "Two new rows under Products. Topics: Home workout, Travel tips, #ugccreator. Jobs: Nurse. Each one was searched live on 4 Dec and kept only if its top 5 was recent, well above usual and on topic. Fitness, Hotel review, SAHM and Teacher were searched too and left out (old or off-topic top 5s, see notes). The new chips open their real top 5 in this prototype."],
   ob: ["Steps 2 to 7: the questionnaire, same as live", "onboarding questionnaire comes first, then the onboarding funnel (3 Dec)",
-    "These run the live flow code from the 25 Nov capture, unchanged (the questionnaire is a separate task). The search keeps running in the pill at the top. Finish or skip to land on the search loading screen."],
-  wait: ["First search loading", "this will take, you know, two to three minutes. This is what we're doing. And then say, why don't you try to make your own script?",
-    "Right after the questions: what the search is doing, how long it takes, and one button, Make your own script. In this prototype the clock runs in seconds, not minutes."],
-  home: ["Home and the checklist", "have a 'task' checklist - search breakout, create script, analyze video, connect account / add glowing button to features they haven't done? (3 Dec: maybe, maybe not)",
-    "Get started checklist: 2 setup steps already ticked, then Search, Script, Analyze, Connect. The next step has the one Start button. The small red dot on features not tried yet is OPTIONAL (Ivan, 3 Dec: maybe, maybe not)."],
-  script: ["Make your own script, then while it writes", "Maybe on the script loading, just be like, this will take one minute. Check out our breakouts and we'll let you know when it's done.",
-    "The live Script page (Start with your idea, Brief Buddy, suggested products) with her search term already in the box. Tap the arrow and the script starts: about 1 minute, with one button, Check out breakouts. The search keeps running in the strip at the top. When the script is done this page shows it (sample lines, the live Script page is unchanged)."],
+    "These run the live flow code from the 25 Nov capture, unchanged (the questionnaire is a separate task). The search keeps running in the pill at the top. Finish or skip to land on the new summary of her answers."],
+  sum: ["Your answers (new)", "for the starting questionnaire - let's have a pretty/good looking summary screen - where it shows their answers and makes it feel like we really understand them (3 Dec, Slack)",
+    "Right after step 7: one sentence that plays her answers back in plain words, then every answer as tags (skipped ones say Skipped; things she won't do are red). Two buttons: That's me, show my breakouts (goes to the search loading screen) and Change my answers (back to step 2). The search keeps running in the pill."],
+  wait: ["First search loading", "make the animation better - entertaining like the bowl mixer - add some pizzazzz to the app - one section with the visual and time line - the other visual is 'while you wait, try to make a script' (better wording) (3 Dec, Slack)",
+    "Two sections. 1) The visual and timeline: the bowl mixer from the live script writer, with her breakout videos dropping in as they are found, the live search steps (Finding your Viral Breakouts, Calculating Breakout Score, Building strategy), a timer and two counters. 2) A separate card: Got a minute? Write a lip liner script, with one button."],
+  home: ["Home and the checklist", "be able to cross out 'connect your tiktok' (others should be good/easy to accomplish) - be able to cross out checklist when done (3 Dec, Slack)",
+    "Connect your TikTok has an × to cross it out. It stays in the list, struck through, counts as done, and has Undo. The other tasks have no ×. When all 6 are done, an × next to 6 of 6 done closes the whole checklist. The small red dot on features not tried yet is still OPTIONAL (Ivan, 3 Dec call: maybe, maybe not)."],
+  script: ["Make your own script, then while it writes", "add an 'or' inbetween text entry and brief buddy / Make your own script (loading) - same notes as the search loading - more entertaining - make sure we dont change the script output (3 Dec, Slack)",
+    "Start page now matches live: Start with your idea, then OR, then Start with a brand brief. Writing uses the live bowl mixer and its 5 steps, with the 3 Dec line in its own card: about 1 minute, Check out breakouts. The finished script is the live script page layout (Idea, Save / Share / Copy, Hook, Body, CTA, Practice, Rewrite). Only the spoken lines are sample."],
   browse: ["Breakouts while both run, then the notifications", "Loading, while we're loading, go to scripts. While scripts is loading, go to breakouts. They're here, we'll notify them.",
     "Top breakouts for her search topic. The strip at the top shows both the search and the script. Each one turns dark with its own button when done: See script, See results. That is the script notification Ivan noticed was missing (today only search results notify). In this prototype the script finishes 5 seconds and the search 10 seconds after she opens this page."],
   results: ["Her first results", "everything that we offer up, it should have a great result",
@@ -81,7 +85,7 @@ var NOTES = {
 var frame = document.getElementById("app"), side = document.getElementById("side");
 function show(scr){
   var k = /^ob/.test(scr) ? "ob" : scr, n = NOTES[k] || NOTES.q1;
-  side.innerHTML = "<h1>Onboarding funnel</h1><p class=\"lede\">Clickable prototype, updated to Ivan’s 3 Dec call. Tap through, or jump with the bar above.</p>" +
+  side.innerHTML = "<h1>Onboarding funnel</h1><p class=\"lede\">Clickable prototype, v2: Ivan’s 3 Dec Slack notes. Tap through, or jump with the bar above.</p>" +
     "<h2>" + n[0] + "</h2>" + (n[1] ? "<p class=\"ask\">Ivan: “" + n[1] + "”</p>" : "") + "<p>" + n[2] + "</p>" +
     "<p class=\"foot\">Timers are sped up: the search and the script finish in seconds here, while the copy says 2 to 3 minutes and about 1 minute. Videos, view counts, handles and the script lines are sample data; handles are blurred. Ask Lester: can a search show partial results while it loads? (Ivan, 3 Dec)</p>";
 }

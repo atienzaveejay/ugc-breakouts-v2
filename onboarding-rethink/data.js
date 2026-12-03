@@ -1,6 +1,7 @@
 /* Onboarding rethink: sample data only.
    - D is the live onboarding page props captured 25 Nov 2026 (onboarding-live-2026-11-25/data.json),
-     with only D.ideas (the page 1 chips) set to the 7 products Ivan approved for Home on 1 Dec (he called them good on the 3 Dec call).
+     with only D.ideas (the page 1 chips) changed: Products = the 6 that passed the 3 Dec top-5 check; Topics and Jobs = the non-product chips
+     Ivan asked for in Slack on 3 Dec that passed the same check on 4 Dec (see NOTES.md, 4 Dec v2).
    - CH["Lip oil"] copies the sample cards from the 3 Dec board. The other new chips reuse the closest older sample set (see setFor in app.html).
    - CH holds, per chip, 5 search results and 6 "top this week" breakouts. Every hook, product,
      view count, usual-views figure and handle here is SAMPLE DATA written for the prototype.
@@ -8,10 +9,36 @@
    - Row format: [hook, product, niche, image, times-usual, usual views in K, days ago, length]
    - Images reuse the stock photos already in ../top-breakouts/assets/. */
 var D = {"stepCount":7,"pageTitles":{"2":["Tell us about your content","So your searches and scripts fit your niche."],"5":["How you film","So every script is one you can actually shoot."],"6":["Your voice","Last one before your TikTok."]},"other":"Other","otherMax":60,"noteMax":200,
-"ideas":{"Products":["Lip liner","Mascara","Moisturizer","Sunscreen","Pilates","Rhode beauty"]},
+"ideas":{"Products":["Lip liner","Mascara","Moisturizer","Sunscreen","Pilates","Rhode beauty"],"Topics":["Home workout","Travel tips","#ugccreator"],"Jobs":["Nurse"]},
 "meter":{"next":1,"limit":3},"questions":{"2":[{"column":"topics","title":"What else do you post about?","lede":"Pick up to 3.","max":3,"required":true,"options":["Beauty & skincare","Fashion","Food & cooking","Fitness & health","Home & cleaning","Parenting & family","Tech & gadgets","Pets","Lifestyle","Travel","Other"]},{"column":"audiences","title":"Who do you make content for?","lede":"Pick up to 2.","max":2,"required":false,"options":["Moms","Dads","Women 18-24","Women 25-34","Women 35+","Men","Gen Z","Millennials","Busy professionals","Students","Fitness lovers","Beauty lovers","Foodies","Pet owners","Homeowners","Deal shoppers","Other"]}],"3":[{"column":"styles","title":"How would you describe your style of videos?","lede":"Pick up to 3.","max":3,"required":false,"options":["Talking head","Voiceover","Text on screen","Product demo","Before & after","GRWM","Storytime","Skits","POV","Unboxing","Tutorial / how-to","Faceless","Other"]}],"4":[{"column":"ugc_paid","title":"Do you get paid for UGC?","lede":null,"max":1,"required":true,"options":["Not yet, but I want to","Sometimes, a few gigs","Yes, a few brands a month","Yes, it’s my side income","It’s my full-time job"]}],"5":[{"column":"film_setup","required":false,"title":"How do you film?","lede":"Pick all that fit.","max":5,"options":["I show my face","Voiceover, no face","Hands and product only","Phone on a tripod","Handheld phone","Ring light","External mic","I film outside","Other"]},{"column":"film_time","required":true,"title":"How long can you spend on one video?","lede":"Filming and editing.","max":1,"options":["Under 15 minutes","About 30 minutes","About an hour","As long as it takes","Other"]}],"6":[{"column":"voice","required":false,"title":"How do you sound on camera?","lede":"Pick up to 3.","max":3,"options":["Funny","Calm","Blunt","Bubbly","Expert","Relatable","Sarcastic","Warm","Other"]},{"column":"wont_do","required":false,"title":"Anything you won’t do?","lede":"We’ll never put it in a script.","max":8,"options":["Show my face","Show my kids or family","Before and after","Dance","Talk about money","Swear","Health or medical claims","Name other brands","Other"]},{"column":"posts_per_week","title":"How many times do you post a week?","lede":null,"max":1,"required":true,"options":["I haven’t posted yet","1-4","5-7","Every day","Multiple times a day"]}]}};
 
 var CH = {
+/* 4 Dec: new non-product chips (Ivan 3 Dec Slack). Each r = the real top 5 from a live search on 4 Dec (Pro account): caption, x usual, followers in K (usual views for travel tips #5), age in days (months rounded to 30).
+   Images and lengths are sample. */
+"Home workout": {n: 170,
+ r: [["🔥❤️‍🩹💪🏻 #workout #gym #home", "Home workout", "Fitness", "bands", 228, 3.6, 120, "0:19"],
+     ["Gym vs. home workout ✨", "Home workout", "Fitness", "bands", 529, 21.5, 180, "0:15"],
+     ["Home workout 💤", "Home workout", "Fitness", "bands", 62, 1.6, 14, "0:21"],
+     ["simple home workout", "Home workout", "Fitness", "bands", 144, 6.3, 35, "0:24"],
+     ["Home workout 💪", "Home workout", "Fitness", "bands", 60, 18, 60, "0:18"]]},
+"Travel tips": {n: 146,
+ r: [["Save this video & send it to your travel bestie !!", "Travel tips", "Travel", "closet", 82, 8.7, 6, "0:27"],
+     ["This is a game changer 🤯🤯 imma try out the free trial right now!!", "Travel app", "Travel", "tripod", 607, 0.92, 46, "0:33"],
+     ["you know, you should try!", "Travel tips", "Travel", "closet", 864, 29.9, 270, "0:22"],
+     ["Santorini 🇬🇷🤩", "Travel", "Travel", "neon", 267, 9.4, 90, "0:16"],
+     ["Share with someone who loves to travel and needs these travel hacks!", "Travel tips", "Travel", "flatlay", 814, 1.6, 240, "0:38"]]},
+"#ugccreator": {n: 36,
+ r: [["Empiezo mi era UGC", "UGC", "Lifestyle", "tripod", 47, 10.6, 46, "0:31"],
+     ["honestly IT IS a number game😳🩷 #ugc #ugccreator", "UGC", "Lifestyle", "tripod", 250, 1.1, 90, "0:24"],
+     ["Perfect Day ✨", "Lifestyle", "Lifestyle", "closet", 56, 330, 1095, "0:29"],
+     ["How to ACTUALLY start UGC!!", "UGC", "Lifestyle", "flatlay", 54, 4.5, 570, "0:47"],
+     ["If you've been thinking about starting UGC, this is your sign! ✨", "UGC", "Lifestyle", "tripod", 51, 12.3, 150, "0:42"]]},
+"Nurse": {n: 146,
+ r: [["life’s hard, makes others easier, go into healthcare", "Nursing", "Jobs", "face", 1951, 1.3, 48, "0:14"],
+     ["Literally all the time 😭😂", "Nursing", "Jobs", "face", 41, 40.7, 36, "0:12"],
+     ["#war", "Nursing", "Jobs", "neon", 433, 1.5, 150, "0:17"],
+     ["life hack 101 #nurse #nursing #nurselife ***not medical advice**", "Nursing", "Jobs", "flatlay", 411, 3.8, 90, "0:26"],
+     ["security x head nurse? idk, cringe i think", "Nursing", "Jobs", "face", 114, 16.5, 120, "0:19"]]},
 "Lip liner": {n: 450,
  /* real top 5 from the live "lip liner" search (checked 3 Dec): caption, x usual, usual views in K, days old; images and lengths are sample */
  r: [["I love a warm toned brown lip liner", "Lip liner", "Beauty", "face", 62, 4.5, 15, "0:24"],
