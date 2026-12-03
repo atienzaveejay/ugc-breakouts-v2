@@ -4,7 +4,7 @@
      Ivan asked for in Slack on 3 Dec that passed the same check on 4 Dec (see NOTES.md, 4 Dec v2).
      4 Dec v3: Brands row (Rhode skin, Owala, Medicube), Dental hygienist, Hashtags row (#ugccreator, #GymTok, #FoodTok), each with its real top 5
      hand-picked from the live search; #GymTok and #FoodTok replace their old made-up sets. Mascara, Moisturizer, Sunscreen, Pilates and
-     Rhode beauty still reuse the closest sample set (the 3 Dec check saved verdicts only).
+     Rhode beauty now have their real top 5 too (read from the Library searches, no new searches).
    - CH["Lip oil"] copies the sample cards from the 3 Dec board. The other new chips reuse the closest older sample set (see setFor in app.html).
    - CH holds, per chip, 5 search results and 6 "top this week" breakouts. Every hook, product,
      view count, usual-views figure and handle here is SAMPLE DATA written for the prototype.
@@ -78,6 +78,41 @@ var CH = {
      ["80/20 rule gives a balance #FoodTok #healthy #healthyfood #nutrition #gymgirl", "Food", "Food", "fries", 604, 1.5, 196, "0:08"],
      ["Just a snack. #Foodie #FoodTok #parisfood #viralfood", "Food", "Food", "fries", 159, 11, 53, "0:17"],
      ["Monday night dinner #FoodTok #dinner #fyp", "Food", "Food", "fries", 67, 30, 128, "0:20"]]},
+"Mascara": {n: 259,
+ /* real top 5 from the live "mascara" search (Library, read 4 Dec): caption (cut short when long), x, usual views or followers in K, days old, length; images are sample */
+ r: [["#girlblogger- love mascara sm…", "Mascara", "Beauty", "face", 1581, 0.7, 11, "0:15"],
+     ["#mascara #sephora #ysl…", "Mascara", "Beauty", "palette", 1041, 7.4, 107, "0:32"],
+     ["Best combo!#lashes #mascara #makeup #hack…", "Mascara", "Beauty", "brushes", 109, 6.6, 15, "0:13"],
+     ["GRWM haven't done a Smokey eye in a while…", "Mascara", "Beauty", "face", 63, 10, 31, "0:58"],
+     ["i love mascara omds #fyp #mascara…", "Mascara", "Beauty", "face", 34, 11, 23, "0:10"]]},
+"Moisturizer": {n: 551,
+ /* real top 5 from the live "moisturizer" search (Library, read 4 Dec): caption (cut short when long), x, usual views or followers in K, days old, length; images are sample */
+ r: [["Water ain't touching bro #vase…", "Moisturizer", "Beauty", "oil", 320, 3.0, 92, "0:34"],
+     ["help a girl out. #skincare #gl…", "Moisturizer", "Beauty", "face", 113, 15, 28, "0:07"],
+     ["The best moisturizer revealed…", "Moisturizer", "Beauty", "oil", 63, 1.7, 16, "0:21"],
+     ["the world best homemade moistu…", "Moisturizer", "Beauty", "flatlay", 54, 7.5, 10, "1:33"],
+     ["Please no gatekeeping what…", "Moisturizer", "Beauty", "face", 49, 8.6, 14, "0:09"]]},
+"Sunscreen": {n: 631,
+ /* real top 5 from the live "sunscreen" search (Library, read 4 Dec): caption (cut short when long), x, usual views or followers in K, days old, length; images are sample */
+ r: [["Holy mog…", "Sunscreen", "Beauty", "face", 980, 0.7, 146, "0:13"],
+     ["the cause of sunburn is the ab…", "Sunscreen", "Beauty", "face", 764, 0.7, 168, "0:13"],
+     ["Eyes is burning, but that…", "Sunscreen", "Beauty", "face", 287, 0.9, 121, "0:06"],
+     ["STOP buying viral things .. wh…", "Sunscreen", "Beauty", "flatlay", 73, 16, 35, "2:06"],
+     ["Or play both sides and find a…", "Sunscreen", "Beauty", "oil", 50, 28, 44, "0:12"]]},
+"Pilates": {n: 299,
+ /* real top 5 from the live "pilates" search (Library, read 4 Dec): caption (cut short when long), x, usual views or followers in K, days old, length; images are sample */
+ r: [["don't knock it till you try it…", "Pilates", "Fitness", "bands", 1061, 4.4, 26, "0:07"],
+     ["Best #foryourpage #foryou #pil…", "Pilates", "Fitness", "bands", 71, 42, 118, "0:11"],
+     ["i do pilates with…", "Pilates", "Fitness", "bands", 41, 31, 32, "0:07"],
+     ["Strong, skinny healthy ofc…", "Pilates", "Fitness", "tripod", 37, 8.3, 37, "0:05"],
+     ["pilates sculpt workout from ho…", "Pilates", "Fitness", "bands", 34, 5.8, 14, "0:34"]]},
+"Rhode beauty": {n: 73,
+ /* real top 5 from the live "rhode beauty" search (Library, read 4 Dec): caption (cut short when long), x, usual views or followers in K, days old, length; images are sample */
+ r: [["need her flawless makeup!! #ha…", "Rhode beauty", "Beauty", "face", 882, 4.0, 19, "0:13"],
+     ["Rhode's cake pop influencers r…", "Rhode beauty", "Beauty", "palette", 544, 13, 6, "0:43"],
+     ["#fyp #pourtoi #xyzabc #alexand…", "Rhode beauty", "Beauty", "face", 184, 3.5, 86, "0:13"],
+     ["rhode sephora europe…", "Rhode beauty", "Beauty", "flatlay", 76, 3.8, 64, "0:14"],
+     ["Bieber lin…", "Rhode beauty", "Beauty", "face", 103, 13, 234, "0:20"]]},
 "Nurse": {n: 146,
  r: [["life’s hard, makes others easier, go into healthcare", "Nursing", "Jobs", "face", 1951, 1.3, 48, "0:14"],
      ["Literally all the time 😭😂", "Nursing", "Jobs", "face", 41, 40.7, 36, "0:12"],

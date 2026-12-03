@@ -215,4 +215,4 @@ How the real top 5 could work (for Lester, not built): for each chip, someone ru
 - Brands tested live: Rhode skin, Owala and Medicube in; Crocs, Nike, Stanley, Sol de Janeiro, e.l.f., Glow Recipe, Dyson out (mostly old or off-topic top results).
 - Jobs: Dental hygienist added. Hashtags row back: #ugccreator, #GymTok, #FoodTok (real top 5s replace the old made-up #GymTok/#FoodTok sets).
 - Each new chip's 5 are hand-picked from the live search's top 9: recent, on topic, strong multiplier. Captions, multipliers, followers/usual views, ages and lengths are real; images are sample.
-- Still sample: Mascara, Moisturizer, Sunscreen, Pilates, Rhode beauty (3 Dec check kept verdicts, not the videos).
+- Product chips (Mascara, Moisturizer, Sunscreen, Pilates, Rhode beauty): real top 5s read from the existing Library searches on 4 Dec (no searches spent; captions cut short where long). Every chip now opens a real hand-picked 5. Rhode beauty avoids the two videos already used under Rhode skin.
