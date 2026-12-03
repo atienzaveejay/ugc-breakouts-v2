@@ -34,6 +34,8 @@ html,body{margin:0}.jump{position:relative;z-index:50;display:flex;align-items:c
 .rt-tags .sk{font-size:13.5px;color:#9a908b}
 .rt-sum .obf-foot{position:static;padding:0;background:none;display:flex;flex-direction:column;gap:8px}
 .framed .jump,.framed .chg{display:none}
+/* fix (also on live): .obf-perks span{display:block} overrode the icon box's grid, so icons sat top-left */
+.obf-perks .obf-perk-ic{display:grid;place-items:center;margin-top:0}
 .jump button.cur{background:#f6f2ee;color:#171312;border-color:#f6f2ee}
 </style>
 </head>
