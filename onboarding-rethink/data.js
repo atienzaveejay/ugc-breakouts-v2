@@ -2,6 +2,9 @@
    - D is the live onboarding page props captured 25 Nov 2026 (onboarding-live-2026-11-25/data.json),
      with only D.ideas (the page 1 chips) changed: Products = the 6 that passed the 3 Dec top-5 check; Topics and Jobs = the non-product chips
      Ivan asked for in Slack on 3 Dec that passed the same check on 4 Dec (see NOTES.md, 4 Dec v2).
+     4 Dec v3: Brands row (Rhode skin, Owala, Medicube), Dental hygienist, Hashtags row (#ugccreator, #GymTok, #FoodTok), each with its real top 5
+     hand-picked from the live search; #GymTok and #FoodTok replace their old made-up sets. Mascara, Moisturizer, Sunscreen, Pilates and
+     Rhode beauty still reuse the closest sample set (the 3 Dec check saved verdicts only).
    - CH["Lip oil"] copies the sample cards from the 3 Dec board. The other new chips reuse the closest older sample set (see setFor in app.html).
    - CH holds, per chip, 5 search results and 6 "top this week" breakouts. Every hook, product,
      view count, usual-views figure and handle here is SAMPLE DATA written for the prototype.
@@ -9,7 +12,7 @@
    - Row format: [hook, product, niche, image, times-usual, usual views in K, days ago, length]
    - Images reuse the stock photos already in ../top-breakouts/assets/. */
 var D = {"stepCount":7,"pageTitles":{"2":["Tell us about your content","So your searches and scripts fit your niche."],"5":["How you film","So every script is one you can actually shoot."],"6":["Your voice","Last one before your TikTok."]},"other":"Other","otherMax":60,"noteMax":200,
-"ideas":{"Products":["Lip liner","Mascara","Moisturizer","Sunscreen","Pilates","Rhode beauty"],"Topics":["Home workout","Travel tips","#ugccreator"],"Jobs":["Nurse"]},
+"ideas":{"Products":["Lip liner","Mascara","Moisturizer","Sunscreen","Pilates","Rhode beauty"],"Brands":["Rhode skin","Owala","Medicube"],"Topics":["Home workout","Travel tips"],"Jobs":["Nurse","Dental hygienist"],"Hashtags":["#ugccreator","#GymTok","#FoodTok"]},
 "meter":{"next":1,"limit":3},"questions":{"2":[{"column":"topics","title":"What else do you post about?","lede":"Pick up to 3.","max":3,"required":true,"options":["Beauty & skincare","Fashion","Food & cooking","Fitness & health","Home & cleaning","Parenting & family","Tech & gadgets","Pets","Lifestyle","Travel","Other"]},{"column":"audiences","title":"Who do you make content for?","lede":"Pick up to 2.","max":2,"required":false,"options":["Moms","Dads","Women 18-24","Women 25-34","Women 35+","Men","Gen Z","Millennials","Busy professionals","Students","Fitness lovers","Beauty lovers","Foodies","Pet owners","Homeowners","Deal shoppers","Other"]}],"3":[{"column":"styles","title":"How would you describe your style of videos?","lede":"Pick up to 3.","max":3,"required":false,"options":["Talking head","Voiceover","Text on screen","Product demo","Before & after","GRWM","Storytime","Skits","POV","Unboxing","Tutorial / how-to","Faceless","Other"]}],"4":[{"column":"ugc_paid","title":"Do you get paid for UGC?","lede":null,"max":1,"required":true,"options":["Not yet, but I want to","Sometimes, a few gigs","Yes, a few brands a month","Yes, it’s my side income","It’s my full-time job"]}],"5":[{"column":"film_setup","required":false,"title":"How do you film?","lede":"Pick all that fit.","max":5,"options":["I show my face","Voiceover, no face","Hands and product only","Phone on a tripod","Handheld phone","Ring light","External mic","I film outside","Other"]},{"column":"film_time","required":true,"title":"How long can you spend on one video?","lede":"Filming and editing.","max":1,"options":["Under 15 minutes","About 30 minutes","About an hour","As long as it takes","Other"]}],"6":[{"column":"voice","required":false,"title":"How do you sound on camera?","lede":"Pick up to 3.","max":3,"options":["Funny","Calm","Blunt","Bubbly","Expert","Relatable","Sarcastic","Warm","Other"]},{"column":"wont_do","required":false,"title":"Anything you won’t do?","lede":"We’ll never put it in a script.","max":8,"options":["Show my face","Show my kids or family","Before and after","Dance","Talk about money","Swear","Health or medical claims","Name other brands","Other"]},{"column":"posts_per_week","title":"How many times do you post a week?","lede":null,"max":1,"required":true,"options":["I haven’t posted yet","1-4","5-7","Every day","Multiple times a day"]}]}};
 
 var CH = {
@@ -33,6 +36,48 @@ var CH = {
      ["Perfect Day ✨", "Lifestyle", "Lifestyle", "closet", 56, 330, 1095, "0:29"],
      ["How to ACTUALLY start UGC!!", "UGC", "Lifestyle", "flatlay", 54, 4.5, 570, "0:47"],
      ["If you've been thinking about starting UGC, this is your sign! ✨", "UGC", "Lifestyle", "tripod", 51, 12.3, 150, "0:42"]]},
+"Rhode skin": {n: 949,
+ /* real top 5 from the live "rhode skin" search (4 Dec): caption, x usual, usual views or followers in K, days old, length; images are sample */
+ r: [["i really didn’t need another blush but it’s so cute and we finally have rhode sets💞 #holidaysets #rhode…", "Rhode skin", "Beauty", "face", 389, 1.0, 55, "0:13"],
+     ["Just being honest 😂 #rhode#skincare#beauty#sephora#girly", "Rhode skin", "Beauty", "face", 229, 14, 107, "0:06"],
+     ["rhode girlies run to sephora 🤍 #rhode #rhodeskin #holidaysets #haileybieber #fyp", "Rhode skin", "Beauty", "flatlay", 182, 13, 56, "0:18"],
+     ["like i knew they were small but this is a sample size #rhode", "Rhode skin", "Beauty", "flatlay", 147, 0.5, 3, "0:06"],
+     ["PLS Bieber the girls need this #rhodedrop #rhodebirthdaycollection #rhodewebsite #haileybieber #rhode", "Rhode skin", "Beauty", "palette", 52, 0.7, 13, "0:12"]]},
+"Owala": {n: 153,
+ /* real top 5 from the live "owala" search (4 Dec): caption, x usual, usual views or followers in K, days old, length; images are sample */
+ r: [["sip of straight air #owala #overstimulated", "Owala bottle", "Lifestyle", "face", 7238, 0.6, 48, "0:05"],
+     ["ayyy been needing a new waterbottle 👄#SpiderManBrandNewDay #fyp #owala #trending #spiderman", "Owala bottle", "Lifestyle", "flatlay", 1909, 0.7, 122, "0:06"],
+     ["we did it joe. fully inspired by the owala owner who cleaned theirs and posted it to the greatest showman…", "Owala bottle", "Lifestyle", "flatlay", 704, 3.7, 5, "0:11"],
+     ["The exclusive Eeveelutions from the 30th anniversary drop today!💘 #Pokemon #pokemoncommunity #owala…", "Owala bottle", "Lifestyle", "closet", 183, 1.1, 78, "0:19"],
+     ["best roomie ever #owala #waterbottle #college #roomates #amazon", "Owala bottle", "Lifestyle", "closet", 145, 6.7, 73, "0:18"]]},
+"Medicube": {n: 50,
+ /* real top 5 from the live "medicube" search (4 Dec): caption, x usual, usual views or followers in K, days old, length; images are sample */
+ r: [["medicube volufiline stick #medicube #skincare #girltalk #volufiline", "Medicube", "Beauty", "oil", 3124, 0.8, 157, "0:09"],
+     ["if you’re planning on purchasing this is your sign not to !#medicube #acne #fyp", "Medicube", "Beauty", "face", 1035, 7.0, 34, "0:28"],
+     ["#medicube #medicubecollagen #facemask", "Medicube", "Beauty", "face", 569, 7.9, 69, "0:09"],
+     ["GLASS SKIN✨😊 #glassskin #collagenmask #skincareroutine #viral #medicube", "Medicube", "Beauty", "face", 268, 1.2, 5, "0:15"],
+     ["im speechless 🥹🤍 #fyp #prhaul #medicube #unboxingvideo", "Medicube", "Beauty", "flatlay", 180, 5.7, 140, "0:06"]]},
+"Dental hygienist": {n: 63,
+ /* real top 5 from the live "dental hygienist" search (4 Dec): caption, x usual, usual views or followers in K, days old, length; images are sample */
+ r: [["This is your reason to become a Dental Hygienist! 🦷 #fypシ #dentalhygienist #pediatric #dental", "Dental hygiene", "Jobs", "face", 233, 0.6, 187, "0:59"],
+     ["i promise i love being a dental hygienist 🫶🏼 #dental #dentalhygienist", "Dental hygiene", "Jobs", "face", 112, 1.6, 41, "0:15"],
+     ["Like this career is so slept on #dentalhygiene #dhycareer #rdh #dentaltiktok #dentalhygienist", "Dental hygiene", "Jobs", "tripod", 64, 9.7, 95, "1:30"],
+     ["DITL of a hygienist 🧚🏼🦷🧼🫧 #dentalhygienist #dentalhygiene #dentaltok #workingmom", "Dental hygiene", "Jobs", "tripod", 43, 4.2, 99, "0:24"],
+     ["It’s still a sensitive subject 😭🦷🪥 #fyp #dentalhumor #dentalassistant #dentalhygienist #dental", "Dental hygiene", "Jobs", "face", 24, 5.6, 1, "0:07"]]},
+"#GymTok": {n: 52,
+ /* real top 5 from the live "#gymtok" search (4 Dec): caption, x usual, usual views or followers in K, days old, length; images are sample */
+ r: [["Lucky we still have 2 months left 😭 #gymememes #relatable #GymTok #funny #edi", "Gym", "Fitness", "bands", 1671, 0.8, 34, "0:17"],
+     ["the form police😒 #gymcouple #GymTok #funny #relatable #couple", "Gym", "Fitness", "bands", 377, 1.4, 2, "0:05"],
+     ["lock in or get left #gymmotivation #gymtok #gymgirls #winterarc #fypシ゚viral", "Gym", "Fitness", "bands", 364, 5.4, 100, "0:09"],
+     ["Diamond gym audio part 10 #diamondgym #mindset #GymTok", "Gym", "Fitness", "tripod", 292, 3.4, 16, "1:00"],
+     ["Broke the record 😉 #olympicweightlifting #GymTok #weightlifting #viral #fyp", "Gym", "Fitness", "bands", 284, 3.2, 1, "0:09"]]},
+"#FoodTok": {n: 688,
+ /* real top 5 from the live "#foodtok" search (4 Dec): caption, x usual, usual views or followers in K, days old, length; images are sample */
+ r: [["What u do #FoodTok #foodlovers #foodies #foodporn #food", "Food", "Food", "fries", 1346, 1.4, 21, "0:11"],
+     ["Tutorial pinned😭😍 #olivegarden #olivegardenhack #fyp #FoodTok #breadsticks", "Food", "Food", "fries", 694, 1.3, 113, "0:06"],
+     ["80/20 rule gives a balance #FoodTok #healthy #healthyfood #nutrition #gymgirl", "Food", "Food", "fries", 604, 1.5, 196, "0:08"],
+     ["Just a snack. #Foodie #FoodTok #parisfood #viralfood", "Food", "Food", "fries", 159, 11, 53, "0:17"],
+     ["Monday night dinner #FoodTok #dinner #fyp", "Food", "Food", "fries", 67, 30, 128, "0:20"]]},
 "Nurse": {n: 146,
  r: [["life’s hard, makes others easier, go into healthcare", "Nursing", "Jobs", "face", 1951, 1.3, 48, "0:14"],
      ["Literally all the time 😭😂", "Nursing", "Jobs", "face", 41, 40.7, 36, "0:12"],
@@ -124,30 +169,6 @@ var CH = {
      ["Filming UGC during nap time, real setup.", "Ring light", "Tech", "tripod", 38, 8, 1, "0:31"],
      ["Lip oil in the school pickup line.", "Lip oil", "Beauty", "oil", 35, 10, 5, "0:22"],
      ["Toy storage that the kids actually use.", "Closet organizer", "Home", "closet", 32, 13, 6, "0:39"]]},
-"#FoodTok": {n: 51,
- r: [["3 ingredient dinner in the air fryer.", "Air fryer liners", "Food", "fries", 61, 27, 4, "0:41"],
-     ["I chopped a week of onions in 2 minutes.", "Mini chopper", "Food", "fries", 54, 18, 6, "0:33"],
-     ["The $15 gadget I use every single day.", "Mini chopper", "Food", "fries", 48, 21, 3, "0:36"],
-     ["Crispy fries, no oil, real test.", "Air fryer liners", "Food", "fries", 44, 15, 8, "0:39"],
-     ["Meal prep for the week in 30 minutes.", "Home organizers", "Food", "closet", 40, 12, 5, "0:52"]],
- b: [["Air fryer breakfast in 7 minutes.", "Air fryer liners", "Food", "fries", 51, 17, 2, "0:35"],
-     ["My pantry reset with $20 bins.", "Home organizers", "Home", "closet", 46, 13, 3, "0:44"],
-     ["Testing the viral chopper on garlic.", "Mini chopper", "Food", "fries", 42, 14, 4, "0:27"],
-     ["Snack board for movie night.", "Home organizers", "Food", "closet", 38, 9, 1, "0:38"],
-     ["Cooking with one pan, no cleanup.", "Air fryer liners", "Food", "fries", 35, 11, 5, "0:42"],
-     ["What I eat after the gym.", "Resistance bands", "Fitness", "bands", 32, 8, 6, "0:33"]]},
-"#GymTok": {n: 43,
- r: [["The bands I take when I can’t go to the gym.", "Resistance bands", "Fitness", "bands", 60, 16, 4, "0:42"],
-     ["Leg day at home, 15 minutes.", "Resistance bands", "Fitness", "bands", 53, 13, 6, "0:47"],
-     ["What’s in my gym bag, under $50.", "Gym bag", "Fitness", "closet", 47, 18, 3, "0:39"],
-     ["Glute bands, ranked after a month.", "Resistance bands", "Fitness", "bands", 43, 11, 8, "0:44"],
-     ["Gym makeup that survives a workout.", "Setting powder", "Beauty", "palette", 39, 14, 5, "0:31"]],
- b: [["The tripod setup I use to film my sets.", "Phone tripod", "Tech", "tripod", 50, 9, 2, "0:28"],
-     ["Upper body with one band.", "Resistance bands", "Fitness", "bands", 46, 12, 3, "0:41"],
-     ["Post-workout skincare, 2 steps.", "Cleanser", "Skincare", "flatlay", 42, 10, 4, "0:26"],
-     ["My gym bag reset every Sunday.", "Gym bag", "Fitness", "closet", 38, 8, 1, "0:35"],
-     ["High protein snack in the air fryer.", "Air fryer liners", "Food", "fries", 35, 13, 5, "0:37"],
-     ["Filming gym content without bothering anyone.", "Ring light", "Tech", "tripod", 32, 7, 6, "0:30"]]},
 "Product review": {n: 48,
  r: [["I paid $38 for this so you don’t have to.","Setting powder","Beauty","palette",61,30,6,"0:34"],
      ["Honest review after 30 days. One thing annoyed me.","Vitamin C serum","Skincare","flatlay",54,17,9,"0:41"],

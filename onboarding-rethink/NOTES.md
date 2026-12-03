@@ -209,3 +209,10 @@ How the real top 5 could work (for Lester, not built): for each chip, someone ru
 - Results now mirror the live results page: "Breakouts for lip liner", Showing 5, Sort, the "Make a script from this search" banner, and list cards with thumb + #rank + Breakout Score ring, caption, handle, followers, views, "Nx their F followers · age", likes / comments / shares / eng., "Analyze this video" (turns to "Analysis ready").
 - Replaces the big-image card from the 2 Dec board ("card B"); Ivan's pick of card B was not found in his messages, so live wins.
 - Scores, likes, comments, shares and images are sample; captions, views, followers and ages are the real lip liner top 5.
+
+### 4 Dec v3, chip list with Brands and Hashtags rows
+- Ivan 4 Dec: brands row ("rhode skin, owala, 2-3 more"), N/A-style options, and a hand-picked pre-fetched 5 per chip for Lester.
+- Brands tested live: Rhode skin, Owala and Medicube in; Crocs, Nike, Stanley, Sol de Janeiro, e.l.f., Glow Recipe, Dyson out (mostly old or off-topic top results).
+- Jobs: Dental hygienist added. Hashtags row back: #ugccreator, #GymTok, #FoodTok (real top 5s replace the old made-up #GymTok/#FoodTok sets).
+- Each new chip's 5 are hand-picked from the live search's top 9: recent, on topic, strong multiplier. Captions, multipliers, followers/usual views, ages and lengths are real; images are sample.
+- Still sample: Mascara, Moisturizer, Sunscreen, Pilates, Rhode beauty (3 Dec check kept verdicts, not the videos).
