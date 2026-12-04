@@ -1,3 +1,14 @@
+# Onboarding funnel: 4 Dec v5 (Ivan's 4 Dec 12:08 and 12:12 PM Slack DM)
+
+| Ivan (4 Dec, Slack DM) | Prototype now |
+|---|---|
+| 12:08 "results and breakouts use the video card of our UGCB LIVE website version - these card layouts are not what i'm looking for" / "should be this" + screenshot of the live web Breakouts grid | Results and Breakouts both use the live web card: markup copied from ugcbreakouts.com/top (article.r4c, read 4 Dec), styles from live.css untouched. Big teal score + info button, Views / Likes / Comments / Shares strip, @handle · followers · age, quoted hook, Analyze video. The old results list card (rank badge, score ring, "Nx their followers") is gone. Results data unchanged (real live top 5 for chips with LV data, sample otherwise). |
+| 12:12 "searching animation - you have lip liner and videos of that - but we wont have the videos of the search - just make them general videos" | The scanner wall now shows 8 general live videos from other niches (FoodTok, travel, home workout, Owala, nurse, GymTok, dental, #ugccreator; Pilates as a spare), the same wall for every search. The "Nx usual" labels on lit tiles were removed, since those numbers were her search's results. |
+
+Not changed: Home "New Breakouts this week" list (live Home, SAME AS LIVE). Screenshots: `shots-4dec-v5/`.
+
+---
+
 # Onboarding funnel: 4 Dec v4 (Ivan's 4 Dec 5:33 AM Slack notes)
 
 | Ivan (4 Dec, Slack DM) | Prototype now |

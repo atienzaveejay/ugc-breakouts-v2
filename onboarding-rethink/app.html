@@ -520,6 +520,28 @@ function nav(cur){
   }).join("") + "</nav>";
 }
 function fmtViews(k){ var v = k * 1000; return v >= 1e6 ? (v/1e6).toFixed(1).replace(/\.0$/,"") + "M" : Math.round(v/1000) + "K"; }
+/* 4 Dec v5, Ivan 12:08 PM: Results and Breakouts use the live web Breakouts card ("should be this" + his screenshot of ugcbreakouts.com/top).
+   Markup copied from the live page (article.r4c, read 4 Dec); styles come from live.css as is. */
+var R4 = {
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>',
+  bk: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i" d="M7 4h10v16l-5-3.6L7 20z"></path></svg>',
+  info: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i" d="M12 11v6M12 7.5h.01" stroke-width="2.6"></path></svg>',
+  eye: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle class="i" cx="12" cy="12" r="3"></circle></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>',
+  cmt: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i" d="M4 5h16v11H9l-5 4z"></path></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path></svg>',
+  scan: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="i" cx="11" cy="11" r="7"></circle><path class="i" d="m20 20-3.5-3.5"></path></svg>'
+};
+function r4c(o){
+  /* o: img, pos, dur, score, views, likes, comments, shares, who (html), hook, cta (html, optional) */
+  return '<article class="r4c"><div class="r4c-vid" role="button" tabindex="0" aria-label="Play video" style="background:url(' + o.img + ') ' + (o.pos || "center") + '/cover">' +
+    '<span class="r4c-play" aria-hidden="true">' + R4.play + '</span><span class="r4c-dur">' + o.dur + '</span>' +
+    '<button type="button" class="r4c-bk" aria-label="Save video" aria-pressed="false" data-toast="Saving, same as live">' + R4.bk + '</button></div>' +
+    '<div class="r4c-stats"><div class="r4c-sc"><div class="row"><b>' + o.score + '</b><button type="button" class="r4c-info" aria-label="What is the Breakout Score?" data-toast="Explains the Breakout Score, same as live">' + R4.info + '</button></div><small>SCORE</small></div>' +
+    '<div class="r4c-st"><div><b>' + R4.eye + o.views + '</b><small>Views</small></div><div><b>' + R4.heart + o.likes + '</b><small>Likes</small></div><div><b>' + R4.cmt + o.comments + '</b><small>Comments</small></div><div><b>' + R4.share + o.shares + '</b><small>Shares</small></div></div></div>' +
+    '<div class="r4c-body"><p class="r4c-meta">' + o.who + '</p><p class="r4c-hook">“' + esc(o.hook) + '”</p>' +
+    (o.cta || '<button type="button" class="r4c-cta" data-toast="Opens the video analysis, same as live">' + R4.scan + 'Analyze video</button>') + '</div></article>';
+}
 function handle(i, j){ var a = ["mara.makes","jo.films","the.dani.diary","kels.ugc","rhea.reviews","nina.at.home","tess.tries","ava.everyday"]; return "@" + a[(i*3 + j) % a.length]; }
 function card(r, rank, opts){
   opts = opts || {};
@@ -625,19 +647,18 @@ function counts(){
   return { vc: Math.round(40 + f * 1180), bf: Math.round(CH[S.search.set].n * Math.max(0, (f - .15) / .85)) };
 }
 /* 4 Dec v4, Ivan 5:33: "first search loading - new visual, not a mixing bowl. something about finding or searching".
-   A magnifier sweeps a wall of real videos (live thumbnails); the chip's real top 5 light up one by one with their "Nx usual". */
-var SCAN_POS = [5, 2, 7, 0, 4];   /* tile where breakout #1..#5 sits in the 4 x 2 wall */
+   4 Dec v5, Ivan 12:12 PM: "we wont have the videos of the search - just make them general videos".
+   A magnifier sweeps a wall of general live videos from other niches (the same wall for every search); tiles light up as the search runs. */
+var SCAN_POS = [5, 2, 7, 0, 4];   /* tiles that light up, in order */
+var SCAN_MIX = ["#FoodTok","Travel tips","Home workout","Owala","Nurse","#GymTok","Dental hygienist","#ugccreator","Pilates"]; /* general videos, not from her search */
 function scanFound(){ return Math.min(5, Math.floor(Math.min(1, el()/SEARCH_SECS) * 6)); }
 function scanWall(){
-  var set = S.search.set, lv = LV[set] || [], rows = CH[set].r, mine = {}, fill = [];
-  lv.forEach(function(x){ mine[x[0]] = 1; });
-  LB.forEach(function(x){ if (!mine[x[0]]) fill.push(x[0]); });
-  Object.keys(LV).forEach(function(k){ if (k !== set) LV[k].forEach(function(x){ if (!mine[x[0]] && fill.indexOf(x[0]) < 0) fill.push(x[0]); }); });
+  var set = S.search.set, ids = [];
+  SCAN_MIX.forEach(function(k){ if (k !== set && LV[k] && ids.length < 8) ids.push(LV[k][0][0]); });
   var n = scanFound(), h = '<div class="rt-scan" aria-hidden="true">';
   for (var t = 0; t < 8; t++) {
-    var i = SCAN_POS.indexOf(t), id = i >= 0 && lv[i] ? lv[i][0] : fill[t % fill.length];
-    h += '<span class="tl' + (i >= 0 && i < n ? " hit" : "") + '"' + (i >= 0 ? ' data-h="' + i + '"' : "") + ' style="background-image:url(' + LIVE + id + '.jpg)">' +
-      (i >= 0 ? '<span class="x"' + (i < n ? "" : ' hidden') + ">" + rows[i][4] + "x usual</span>" : "") + "</span>";
+    var i = SCAN_POS.indexOf(t);
+    h += '<span class="tl' + (i >= 0 && i < n ? " hit" : "") + '"' + (i >= 0 ? ' data-h="' + i + '"' : "") + ' style="background-image:url(' + LIVE + ids[t % ids.length] + '.jpg)"></span>';
   }
   return h + '<span class="rt-lens"><i></i><b></b></span></div>';
 }
@@ -727,19 +748,13 @@ function browse(){
   h += '<h2 class="rt-h2">Top Breakouts</h2>';
   h += '<div class="lv-cats">' + cats.map(function(c){ return '<button type="button" class="' + (c === cat ? "on" : "") + '" data-toast="Filters Top Breakouts, same as live">' + c + "</button>"; }).join("") + "</div>";
   if (cat === "Beauty") h += LB.slice(0, 6).map(function(r){ /* 4 Dec v4: the live Top Breakouts, Beauty (ugcbreakouts.com/top?category=Beauty, 4 Dec) */
-    return '<article class="lv-card"><div class="rt-th" style="background-image:url(' + LIVE + r[0] + '.jpg);background-position:center">' +
-      '<button type="button" class="rt-save" aria-label="Save" data-toast="Saving, same as live">' + IC.mark + '</button><span class="rt-play" aria-hidden="true">' + IC.play + '</span><span class="rt-len">' + r[10] + '</span></div>' +
-      '<div class="lv-stats"><div><b>' + r[8] + '</b><small>SCORE</small></div><div><b>' + r[4] + '</b><small>VIEWS</small></div><div><b>' + r[5] + '</b><small>LIKES</small></div><div><b>' + r[6] + '</b><small>COMMENTS</small></div><div><b>' + r[7] + '</b><small>SHARES</small></div></div>' +
-      '<p class="lv-who">@' + esc(r[1]) + ' · ' + r[3] + ' followers · ' + r[9] + 'd ago</p><p class="lv-cap">“' + esc(r[2]) + '”</p>' +
-      '<button type="button" class="b b2" data-toast="Opens the video analysis, same as live">' + IC.scan + 'Analyze video</button></article>';
+    return r4c({ img: LIVE + r[0] + ".jpg", dur: r[10], score: r[8], views: r[4], likes: r[5], comments: r[6], shares: r[7],
+      who: "<b>@" + esc(r[1]) + "</b> · " + r[3] + " followers · " + r[9] + "d ago", hook: r[2] });
   }).join("");
-  else h += rows.map(function(r, i){
+  else h += rows.map(function(r, i){ /* sample data: see data.js header */
     var views = r[4] * r[5], pos = ["center","30% 40%","70% 30%","50% 70%","20% 60%","80% 50%"][(i+1) % 6];
-    return '<article class="lv-card"><div class="rt-th" style="background-image:url(' + IMG + r[3] + '.jpg);background-position:' + pos + '">' +
-      '<button type="button" class="rt-save" aria-label="Save" data-toast="Saving, same as live">' + IC.mark + '</button><span class="rt-play" aria-hidden="true">' + IC.play + '</span><span class="rt-len">' + r[7] + '</span></div>' +
-      '<div class="lv-stats"><div><b>100</b><small>SCORE</small></div><div><b>' + fmtViews(views) + '</b><small>VIEWS</small></div><div><b>' + fmtViews(Math.round(views*0.12)) + '</b><small>LIKES</small></div><div><b>' + Math.max(1, Math.round(views/900)) + 'K</b><small>COMMENTS</small></div><div><b>' + fmtViews(Math.round(views*0.04)) + '</b><small>SHARES</small></div></div>' +
-      '<p class="lv-who"><span class="rt-blur">' + handle(i+1, r[0].length) + '</span> · ' + (20 + (i*13) % 70) + 'K followers · ' + r[6] + 'd ago</p><p class="lv-cap">“' + esc(r[0]) + '”</p>' +
-      '<button type="button" class="b b2" data-toast="Opens the video analysis, same as live">' + IC.scan + 'Analyze video</button></article>';
+    return r4c({ img: IMG + r[3] + ".jpg", pos: pos, dur: r[7], score: 100, views: fmtViews(views), likes: fmtViews(Math.round(views*0.12)), comments: Math.max(1, Math.round(views/900)) + "K", shares: fmtViews(Math.round(views*0.04)),
+      who: '<b><span class="rt-blur">' + handle(i+1, r[0].length) + "</span></b> · " + (20 + (i*13) % 70) + "K followers · " + r[6] + "d ago", hook: r[0] });
   }).join("");
   if (S.search && S.seen) h += '<button type="button" class="b b2" data-go="results">Back to your ' + esc(lc(q)) + " results</button>";
   return h + "</div>";
@@ -759,12 +774,11 @@ function results(){
     var views = r[4] * r[5], f = r[5], sc = [92,90,88,87,85][i] || 84, pos = ["center","30% 40%","70% 30%","50% 70%","20% 60%"][i % 5];
     var L = lv[i], img = L ? LIVE + L[0] + ".jpg" : IMG + r[3] + ".jpg"; if (L) { sc = L[2]; pos = "center"; }
     var ready = S.tasks.analyze && (S.ai || 0) === i;
-    return '<article class="lv-rc"><div class="lv-rc-top"><div class="lv-rc-th" style="background-image:url(' + img + ');background-position:' + pos + '"><span class="lv-rank">#' + (i+1) + '</span><span class="rt-play" aria-hidden="true">' + IC.play + '</span><span class="lv-ring"><b>' + sc + '</b><small>Breakout<br>Score</small></span></div>' +
-      '<div class="lv-rc-tx"><p class="lv-rc-cap">“' + esc(r[0]) + '”</p><p class="lv-rc-h">' + (L ? "@" + esc(L[1]) : '<span class="rt-blur">' + handle(i+1, r[0].length) + "</span>") + '</p><p class="lv-rc-f">' + fmtViews(f) + ' followers</p><p class="lv-rc-v"><b>' + fmtViews(views) + '</b> views</p></div></div>' +
-      '<p class="lv-rc-x">' + r[4] + 'x their ' + fmtViews(f) + ' followers · ' + r[6] + 'd ago</p>' +
-      '<p class="lv-rc-st">' + (L ? "♡ " + L[3] + " · " + L[4] + " comments · " + L[5] + " shares · " + L[6] + " eng." : '♡ ' + fmtViews(Math.round(views*0.1)) + ' · ' + fmtViews(Math.max(0.1, views*0.004)) + ' comments · ' + fmtViews(Math.round(views*0.02)) + ' shares · ' + (8 + (i*3)%9) + '% eng.') + '</p>' +
-      (ready ? '<button type="button" class="lv-rc-a ok" data-a="analyze" data-i="' + i + '">' + IC.check + 'Analysis ready</button>'
-             : '<button type="button" class="lv-rc-a' + (!S.tasks.analyze && i === 0 ? " rt-glow t" : "") + '" data-a="analyze" data-i="' + i + '">Analyze this video</button>') + '</article>';
+    var cta = ready ? '<button type="button" class="r4c-cta" data-a="analyze" data-i="' + i + '">' + IC.check + "Analysis ready</button>"
+                    : '<button type="button" class="r4c-cta' + (!S.tasks.analyze && i === 0 ? " rt-glow t" : "") + '" data-a="analyze" data-i="' + i + '">' + R4.scan + "Analyze video</button>";
+    return r4c({ img: img, pos: pos, dur: r[7], score: sc, views: fmtViews(views),
+      likes: L ? L[3] : fmtViews(Math.round(views*0.1)), comments: L ? L[4] : fmtViews(Math.max(0.1, views*0.004)), shares: L ? L[5] : fmtViews(Math.round(views*0.02)),
+      who: (L ? "<b>@" + esc(L[1]) + "</b>" : '<b><span class="rt-blur">' + handle(i+1, r[0].length) + "</span></b>") + " · " + fmtViews(f) + " followers · " + r[6] + "d ago", hook: r[0], cta: cta });
   }).join("");
   h += '<button type="button" class="b b2" data-toast="Opens the full results list, same as live">See all ' + c.n + " breakouts</button>";
   h += "</div>";
