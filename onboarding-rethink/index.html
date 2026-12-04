@@ -87,7 +87,7 @@ function show(scr){
   var k = /^ob/.test(scr) ? "ob" : scr, n = NOTES[k] || NOTES.q1;
   side.innerHTML = "<h1>Onboarding funnel</h1><p class=\"lede\">Clickable prototype, v4: Ivan’s 4 Dec Slack notes on top of 3 Dec. Tap through, or jump with the bar above.</p>" +
     "<h2>" + n[0] + "</h2>" + (n[1] ? "<p class=\"ask\">Ivan: “" + n[1] + "”</p>" : "") + "<p>" + n[2] + "</p>" +
-    "<p class=\"foot\">Timers are sped up: the search and the script finish in seconds here, while the copy says 2 to 3 minutes and about 1 minute. Videos, handles and stats are real, from the live app on 4 Dec; the script lines are sample. The bars at the top of the screen (search and script running) are new: live shows a spinner on the nav instead. Ask Lester: can a search show partial results while it loads? (Ivan, 3 Dec)</p>";
+    "<p class=\"foot\">Timers are sped up: the search and the script finish in seconds here, while the copy says 2 to 3 minutes and about 1 minute. Videos, handles and stats are real, from the live app on 4 Dec; the script lines are sample. The bars at the top of the screen show a spinner only, no timer or progress bar (Ivan 4 Dec: those can get stuck). Ask Lester: can a search show partial results while it loads? (Ivan, 3 Dec)</p>";
 }
 window.addEventListener("message", function(e){
   if (!e.data || !e.data.rt) return;

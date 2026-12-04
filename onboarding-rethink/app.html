@@ -388,7 +388,7 @@ function pill(){
   if (!S.search) return "";
   var t = el(), run = t < SEARCH_SECS;
   return '<span class="obf-pill' + (run ? "" : " done") + '" role="status"><span class="obf-spin" aria-hidden="true"></span><span id="pilltxt">' +
-    (run ? "Searching ‘" + esc(S.search.q) + "’ · " + mmss(t) : "Results ready for ‘" + esc(S.search.q) + "’") + "</span></span>";
+    (run ? "Searching ‘" + esc(S.search.q) + "’" : "Results ready for ‘" + esc(S.search.q) + "’") + "</span></span>";
 }
 function obTop(){
   var n = D.stepCount, e = S.step, h = '<header class="obf-top">' +
@@ -574,12 +574,12 @@ function checklist(){
 /* Ivan, 3 Dec call: first search loading -> make your own script; script loading -> breakouts; notify when each is done */
 function searchStrip(){
   if (!S.search || (done() && S.seen)) return "";
-  if (!done()) return '<div class="row"><span class="hm-spn" aria-hidden="true"></span><span class="tx"><b>Searching for ' + esc(lc(S.search.q)) + '</b><small>We’ll let you know when it’s ready · <span data-tick>' + mmss(el()) + '</span></small></span></div><div class="rt-prog"><i data-prog style="width:' + Math.min(100, el()/SEARCH_SECS*100) + '%"></i></div>';
+  if (!done()) return '<div class="row"><span class="hm-spn" aria-hidden="true"></span><span class="tx"><b>Searching for ' + esc(lc(S.search.q)) + '</b><small>We’ll let you know when it’s ready</small></span></div>'; /* Ivan 4 Dec 5:33: no timer or progress bar at the top (they can get stuck), just a spinner */
   return '<div class="row"><span class="rt-ok">' + IC.check + '</span><span class="tx"><b>Your ' + esc(lc(S.search.q)) + ' results are ready</b><small>' + CH[S.search.set].n + ' breakouts, top 5 first</small></span><button type="button" class="b b1 rt-onink" data-go="results">See results</button></div>';
 }
 function scriptStrip(){
   if (!S.sc || (scDone() && S.sc.seen)) return "";
-  if (!scDone()) return '<div class="row"><span class="hm-spn" aria-hidden="true"></span><span class="tx"><b>Writing your ' + esc(lc(S.sc.q)) + ' script</b><small>We’ll let you know when it’s done · <span data-sctick>' + mmss(scEl()) + '</span></small></span></div><div class="rt-prog"><i data-scprog style="width:' + Math.min(100, scEl()/SCRIPT_SECS*100) + '%"></i></div>';
+  if (!scDone()) return '<div class="row"><span class="hm-spn" aria-hidden="true"></span><span class="tx"><b>Writing your ' + esc(lc(S.sc.q)) + ' script</b><small>We’ll let you know when it’s done</small></span></div>';
   return '<div class="row"><span class="rt-ok">' + IC.check + '</span><span class="tx"><b>Your ' + esc(lc(S.sc.q)) + ' script is ready</b><small>Hook, body and call to action</small></span><button type="button" class="b b1 rt-onink" data-a="seescript">See script</button></div>';
 }
 function jobStrip(opt){
@@ -590,8 +590,7 @@ function jobStrip(opt){
   return '<div class="rt-strip' + (ready ? " ready" : "") + '" role="status">' + a + (a && b ? '<div class="rt-gap"></div>' : "") + b + "</div>";
 }
 function waitCard(){
-  return '<section class="rt-wait"><div class="rt-wait-h"><span class="hm-spn" aria-hidden="true"></span><b>Searching for ' + esc(lc(S.search.q)) + '</b><span class="rt-t" data-tick>' + mmss(el()) + '</span></div>' +
-    '<div class="rt-prog"><i data-prog style="width:' + Math.min(100, el()/SEARCH_SECS*100) + '%"></i></div>' +
+  return '<section class="rt-wait"><div class="rt-wait-h"><span class="hm-spn" aria-hidden="true"></span><b>Searching for ' + esc(lc(S.search.q)) + '</b></div>' +
     '<p>This takes about <b>2 to 3 minutes</b>. We’re scanning TikTok for ' + esc(lc(S.search.q)) + ' videos that got far more views than their creator usually gets, then ranking them.</p>' +
     (S.sc ? '<button type="button" class="b b1" data-go="browse">Check out breakouts</button>'
           : '<p>Why don’t you try making your own script while you wait?</p><button type="button" class="b b1" data-a="makescript">Make your own script</button>') + "</section>";
@@ -619,7 +618,7 @@ function steps(list, k){
 /* search: breakout videos drop into the bowl as they are found (sample captions), then it stirs while the score is worked out */
 function searchMixInner(){
   var f = Math.min(1, el()/SEARCH_SECS), rows = CH[S.search.set].r, k = f < .5 ? 0 : f < .8 ? 1 : 2;
-  return { key: k + "|" + Math.floor(f * 20), html: '<div class="sc-pb"><i style="width:' + Math.round(f*100) + '%"></i></div>' + steps(SEARCH_STEPS, k) }; /* 4 Dec v4: the bowl is gone from search (scanWall above); script keeps the live bowl */
+  return { key: k + "|" + Math.floor(f * 20), html: steps(SEARCH_STEPS, k) }; /* no progress bar (Ivan 4 Dec: they can get stuck) */ /* 4 Dec v4: the bowl is gone from search (scanWall above); script keeps the live bowl */
 }
 function counts(){
   var f = Math.min(1, el()/SEARCH_SECS);
@@ -653,7 +652,7 @@ function scanTick(){
 }
 function searchMix(){
   var m = searchMixInner(), c = counts();
-  return '<section class="rt-mix" aria-label="Search progress"><div class="rt-mix-h"><b>Searching ' + esc(lc(S.search.q)) + '</b><span class="rt-t" data-tick>' + mmss(el()) + "</span></div>" +
+  return '<section class="rt-mix" aria-label="Search progress"><div class="rt-mix-h"><b>Searching ' + esc(lc(S.search.q)) + '</b><span class="hm-spn" aria-hidden="true"></span></div>' + /* Ivan 4 Dec: no timer, a spinner */
     scanWall() + '<div data-mix="search" data-key="' + m.key + '">' + m.html + "</div>" +
     '<div class="rt-cnt"><div><small>VIDEOS CHECKED</small><b data-vc>' + c.vc + '</b></div><div><small>BREAKOUTS FOUND</small><b data-bf>' + c.bf + "</b></div></div>" +
     '<p class="rt-fine">Usually 2 to 3 minutes. You can leave this page, the search keeps going.</p></section>';
@@ -669,7 +668,7 @@ function scriptMixInner(){
 }
 function scriptMix(){
   var m = scriptMixInner();
-  return '<section class="rt-mix" aria-label="Script progress"><div class="rt-mix-h"><b>' + esc(S.sc.q) + ' script</b><span class="rt-t" data-sctick>' + mmss(scEl()) + "</span></div>" +
+  return '<section class="rt-mix" aria-label="Script progress"><div class="rt-mix-h"><b>' + esc(S.sc.q) + ' script</b><span class="hm-spn" aria-hidden="true"></span></div>' +
     '<div data-mix="script" data-key="' + m.key + '">' + m.html + "</div></section>";
 }
 function wait(){
@@ -907,7 +906,7 @@ setInterval(function(){
     document.querySelectorAll("[data-bf]").forEach(function(e){ e.textContent = cn.bf; });
     document.querySelectorAll('[data-mix="search"]').forEach(function(e){ var m = searchMixInner(); if (e.dataset.key !== m.key) { e.dataset.key = m.key; e.innerHTML = m.html; } }); scanTick(); }
   var p = document.getElementById("pilltxt");
-  if (p) { if (t < SEARCH_SECS) p.textContent = "Searching ‘" + S.search.q + "’ · " + mmss(t); else if (!p.parentNode.classList.contains("done")) { p.parentNode.classList.add("done"); p.textContent = "Results ready for ‘" + S.search.q + "’"; } }
+  if (p) { if (t < SEARCH_SECS) p.textContent = "Searching ‘" + S.search.q + "’"; else if (!p.parentNode.classList.contains("done")) { p.parentNode.classList.add("done"); p.textContent = "Results ready for ‘" + S.search.q + "’"; } }
   if (t >= SEARCH_SECS && !S.search.fired) { S.search.fired = true; S.tasks.search = 1; if (S.scr !== "q1" && S.scr !== "ob" && S.scr !== "connect") { var y = window.scrollY; render(); window.scrollTo(0, y); } }
 }, 1000);
 

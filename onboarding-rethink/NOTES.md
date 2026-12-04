@@ -8,11 +8,11 @@
 | Her first results: "should be video cards from LIVE breakouts" | Results cards use real live data for every chip (thumbnail, handle, Breakout Score, likes, comments, shares, engagement), read 4 Dec from the Library searches (0 searches spent). Breakouts page Top Breakouts (Beauty) uses the live list from /top?category=Beauty. Thumbnails saved in `live-thumbs/` (86 files). Handles are no longer blurred (Ivan 26 Nov: no blur). |
 | "script writer pages look like a totally new design - make sure it's clear we're not updating these?" | Black "SAME AS LIVE" label on the Script start page, script loading and the finished script, saying what (if anything) is new on each. |
 | "home page items below the fold - not on this mock - dont want lester to be confused" | Added the live Home below the cards (read 4 Dec on the Pro account), under a "SAME AS LIVE" label: last-search suggestion, New Breakouts this week (4 real cards), Your TikTok (live copy), Recent searches / analyses / scripts (each once she has one). |
-| "processing bars (top of screen)" | Not changed. Read as a flag: the bars at the top are new (live shows a spinner on the nav and a card on Home). Side note says so. Open question for Ivan. |
+| "processing bars (top of screen)- should not be a timer or a progress bar - those can get stuck - just a circular motion that 'it's working'" | Top bars show a spinner and the line only: no timer, no progress bar. Same on the search loading card, the Home search card and the onboarding pill. The script loading keeps the live mixer's own bar (live page). |
+| 5:19 AM questionnaire: "remove rhode beauty from products - add 1 more topic and jobs to even it out" | Products: Rhode beauty out (5 left). Topics: Christmas added (all 5 under a week old, 64x to 1946x usual; seasonal, swap in January). Jobs: Hairstylist added (14 to 136 days, 67x to 810x, all on topic). Both from existing Library searches, 0 searches spent; real thumbnails. Same list in the questionnaire demo. Corporate 9 to 5 was the other job option (skipped earlier by Veejay); wear test and cheap vs expensive failed (off-topic or old). |
 
 Wording added by us (needs OK): the Script Writer card line and button; the three SAME AS LIVE labels; "Everything below here is the live Home, not changing."; Recent scripts row text "lip liner · 0:30 · 4 parts" copies the live row format.
 
-Open question: processing bars at the top, keep them (new), or switch to the live nav spinner + Home card?
 
 ---
 
