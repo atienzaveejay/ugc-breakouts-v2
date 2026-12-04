@@ -256,3 +256,6 @@ How the real top 5 could work (for Lester, not built): for each chip, someone ru
 2. Live desktop site, Script results: move the 3 buttons (Save, Share, Copy) from the top of the page to the bottom.
 3. Live desktop site, Script results: remove the first "Rewrite the whole script" button, the one above the fold.
 4. Use the new video card for every video card (search results, Breakouts, Analyzed), with the new Breakout Score info copy above.
+
+## 4 Dec v7 (Ivan, 10:17 PM)
+- Loading circle in the bottom menu is on Library only (was on Breakouts and Script). Inside Library, the Searches and Scripts tabs show a circle while each one runs.

@@ -72,6 +72,7 @@ button.rt-task:hover{background:#fcfaf8}
 .rt-glow::after{content:"";position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .pnav-i .rt-ic{display:grid;place-items:center;width:34px;height:28px;border-radius:9px}
 .pnav-i .rt-ic.rt-glow::after{top:-1px;right:2px}
+.lb-tabs .lb-tab-spn{display:inline-block;width:12px;height:12px;margin-left:6px;vertical-align:-1px}
 .rt-ready{background:var(--teal)!important;border-color:var(--teal)!important;color:#fff!important}
 .rt-ready svg{fill:none!important;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px}
 
@@ -535,8 +536,8 @@ function nav(cur){
   var items = [["home","Home",IC.home],["browse","Breakouts",IC.flame],["script","Script",IC.pen2],["library","Library",IC.mark]];
   return '<nav class="pnav" aria-label="Main">' + items.map(function(it){
     var glow = it[0] === "script" && !S.tasks.script;
-    var run = (it[0] === "browse" && S.search && !done()) || (it[0] === "script" && S.sc && !scDone());
-    return '<button type="button" class="pnav-i" data-go="' + it[0] + '"' + (cur === it[0] ? ' aria-current="page"' : "") + '><span class="rt-ic' + (glow ? " rt-glow" : "") + '">' + it[2] + "</span>" + it[1] + (run ? '<span class="pnav-run" aria-label="Search running"></span>' : "") + "</button>";
+    var run = it[0] === "library" && ((S.search && !done()) || (S.sc && !scDone())); /* Ivan 4 Dec 10:17 PM: the loading circle goes on Library only, not Breakouts or Script */
+    return '<button type="button" class="pnav-i" data-go="' + it[0] + '"' + (cur === it[0] ? ' aria-current="page"' : "") + '><span class="rt-ic' + (glow ? " rt-glow" : "") + '">' + it[2] + "</span>" + it[1] + (run ? '<span class="pnav-run" aria-label="Still loading"></span>' : "") + "</button>";
   }).join("") + "</nav>";
 }
 function fmtViews(k){ var v = k * 1000; return v >= 1e6 ? (v/1e6).toFixed(1).replace(/\.0$/,"") + "M" : Math.round(v/1000) + "K"; }
@@ -875,7 +876,8 @@ function library(){
   var tabs = [["searches","Searches",false],["analyzed","Analyzed",false],["saved","Saved",false],["scripts","Scripts",false]]; /* Ivan, 27 Nov call: unlock the whole Library, limit the actions instead */
   var h = topbar() + '<div class="rt-pg">' + jobStrip() + '<div class="lb-head"><span class="lb-lbl">Saved by you</span><h1 class="lb-h">Library</h1></div>';
   h += '<label class="sf lb-sf">' + IC.search.replace(/class="i"/g,"") + '<input placeholder="Search your Library" aria-label="Search your Library"></label>';
-  h += '<div class="tabs lb-tabs" role="tablist">' + tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (S.lib === t[0]) + '" data-lib="' + t[0] + '">' + (t[2] ? IC.lock : "") + t[1] + "</button>"; }).join("") + "</div>";
+  h += '<div class="tabs lb-tabs" role="tablist">' + tabs.map(function(t){ var ld = (t[0] === "searches" && S.search && !done()) || (t[0] === "scripts" && S.sc && !scDone()); /* Ivan 4 Dec 10:17 PM: and on Searches and Scripts inside Library */
+    return '<button type="button" role="tab" aria-selected="' + (S.lib === t[0]) + '" data-lib="' + t[0] + '">' + (t[2] ? IC.lock : "") + t[1] + (ld ? '<span class="hm-spn lb-tab-spn" aria-label="Still loading"></span>' : "") + "</button>"; }).join("") + "</div>";
   if (S.lib === "searches") {
     if (S.search) {
       var c = CH[S.search.set];
