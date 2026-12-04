@@ -245,3 +245,14 @@ How the real top 5 could work (for Lester, not built): for each chip, someone ru
 - Jobs: Dental hygienist added. Hashtags row back: #ugccreator, #GymTok, #FoodTok (real top 5s replace the old made-up #GymTok/#FoodTok sets).
 - Each new chip's 5 are hand-picked from the live search's top 9: recent, on topic, strong multiplier. Captions, multipliers, followers/usual views, ages and lengths are real; images are sample.
 - Product chips (Mascara, Moisturizer, Sunscreen, Pilates, Rhode beauty): real top 5s read from the existing Library searches on 4 Dec (no searches spent; captions cut short where long). Every chip now opens a real hand-picked 5. Rhode beauty avoids the two videos already used under Rhode skin.
+
+### 4 Dec v6, Ivan 9:40 to 9:43 PM
+- New video card (Ivan's screenshot) on every video card: search results, Breakouts and Library > Analyzed. Video with play, length and save; then the Breakout Score with its info button and label, "X views from Y followers", likes / comments / shares / saves, handle and age, caption, Analyze video.
+- Breakout Score info button now opens this copy (Ivan's words): "Breakout Score shows how much this video beat the creator's usual views. Higher means the format is doing the heavy lifting, so it's a strong idea to try."
+- Saves show a dash, as in Ivan's screenshot (no saves count in our data).
+
+## For Lester (Ivan, 4 Dec 9:40 PM)
+1. After a search or a script finishes, the loading circle on the bottom menu goes on Library, not on Breakouts or Script. (Ivan: no new demo needed, so the prototype still shows the old spot.)
+2. Live desktop site, Script results: move the 3 buttons (Save, Share, Copy) from the top of the page to the bottom.
+3. Live desktop site, Script results: remove the first "Rewrite the whole script" button, the one above the fold.
+4. Use the new video card for every video card (search results, Breakouts, Analyzed), with the new Breakout Score info copy above.
