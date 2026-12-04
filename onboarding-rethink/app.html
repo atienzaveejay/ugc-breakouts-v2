@@ -295,6 +295,30 @@ button.rt-task:hover{background:#fcfaf8}
 /* screenshots only: app.html?still=1 stops animations so a frame is not caught mid-drop */
 .still *,.still *:before,.still *:after{animation:none!important;transition:none!important}
 .rt-sum .obf-foot{position:static;padding:0;background:none;display:flex;flex-direction:column;gap:8px}
+/* 4 Dec v4 (Ivan 4 Dec 5:33): search loading is a scanner, not the bowl: a magnifier sweeps a wall of real videos and the breakouts light up */
+.rt-scan{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-radius:12px;overflow:hidden}
+.rt-scan .tl{position:relative;aspect-ratio:5/8;border-radius:8px;background:#d9d2cc 50%/cover;filter:grayscale(1);opacity:.35;transition:opacity .4s,filter .4s}
+.rt-scan .tl.hit{filter:none;opacity:1;box-shadow:0 0 0 2.5px var(--coral,#ff4f5e)}
+.rt-scan .tl.hit.new{animation:rt-pop .6s cubic-bezier(.2,.8,.2,1)}
+.rt-scan .tl .x{position:absolute;left:5px;bottom:5px;background:#fff;color:#b8243b;border-radius:999px;padding:2px 7px;font-size:11.5px;font-weight:800;box-shadow:0 1px 3px #0003}
+.rt-lens{position:absolute;top:0;left:0;width:26%;aspect-ratio:1;pointer-events:none;z-index:2;animation:rt-sweep 7s ease-in-out infinite}
+.rt-lens i{position:absolute;inset:6%;border:5px solid #fff;border-radius:50%;background:#ffffff26;box-shadow:0 0 0 2px #17131255,0 6px 18px #0004;backdrop-filter:brightness(1.25) saturate(1.3)}
+.rt-lens b{position:absolute;width:30%;height:9px;right:-10%;bottom:4%;background:#fff;border-radius:6px;transform:rotate(45deg);box-shadow:0 0 0 2px #17131255}
+@keyframes rt-sweep{0%{transform:translate(0,10%)}20%{transform:translate(280%,0)}40%{transform:translate(150%,190%)}60%{transform:translate(15%,180%)}80%{transform:translate(230%,90%)}100%{transform:translate(0,10%)}}
+@keyframes rt-pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rt-lens{animation:none;transform:translate(150%,60%)}.rt-scan .tl.hit.new{animation:none}}
+.still .rt-lens{transform:translate(150%,60%)}
+/* 4 Dec v4: Script Writer pages are the live pages, not part of this update (Ivan 5:33) */
+.rt-live{display:flex;align-items:center;gap:8px;background:#171312;color:#f6f2ee;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:600;line-height:1.35}
+.rt-live b{background:#f6f2ee;color:#171312;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800;letter-spacing:.04em;flex:none}
+/* 4 Dec v4: live Home below the fold (ugcbreakouts.com, checked 4 Dec) */
+.hm2-below{display:flex;flex-direction:column;gap:22px}
+button.hm-li{width:100%;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}button.hm-li+button.hm-li{border-top:1px solid var(--hair)}
+button.hm2-sug{font:inherit;color:var(--ink);text-align:left;cursor:pointer;width:100%}
+.hm-li .th1{flex:none;width:40px;height:56px;border-radius:7px;background:#d9d2cc 50%/cover}
+.hm-tt{border:1px solid var(--hair);background:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.hm-tt b{font-size:16px;font-weight:800}.hm-tt p{margin:0;color:var(--mid);font-size:14px;line-height:1.4}
+.hm-tt .b{align-self:flex-start;min-height:40px;padding:0 14px;font-size:14px}
 </style>
 </head>
 <body class="bk-body">
@@ -305,6 +329,7 @@ button.rt-task:hover{background:#fcfaf8}
 if (/still/.test(location.search)) document.documentElement.classList.add("still");
 /* Prototype of the onboarding funnel: Ivan's 27 Nov notes, updated to his 3 Dec call. Live onboarding steps 2 to 7 are the live flow.js (25 Nov capture) as is. */
 var IMG = "../top-breakouts/assets/";
+var LIVE = "live-thumbs/";      /* 4 Dec v4: real thumbnails from the live app (see data.js LV, LB) */
 var SEARCH_SECS = 45;           /* prototype only: the copy says 2 to 3 minutes (Ivan, 3 Dec), the clock runs short */
 var SCRIPT_SECS = 20;           /* prototype only: the copy says about 1 minute */
 var WAIT_AFTER_BROWSE = 10;     /* prototype only: the search finishes 10 s after she opens Breakouts */
@@ -594,18 +619,42 @@ function steps(list, k){
 /* search: breakout videos drop into the bowl as they are found (sample captions), then it stirs while the score is worked out */
 function searchMixInner(){
   var f = Math.min(1, el()/SEARCH_SECS), rows = CH[S.search.set].r, k = f < .5 ? 0 : f < .8 ? 1 : 2;
-  var n = Math.min(rows.length, Math.floor(f * 7) + 1), shown = [];
-  for (var i = Math.max(0, n - 3); i < n; i++) shown.push({ ic:'<span class="sc-gic br">↗</span>', l:rows[i][4] + "x usual", t:short(rows[i][0], 30), drop: i === n - 1 });
-  return { key: k + "|" + n, html: bowl(shown, k >= 1, k >= 1, k === 2) + '<div class="sc-pb"><i style="width:' + Math.round(f*100) + '%"></i></div>' + steps(SEARCH_STEPS, k) };
+  return { key: k + "|" + Math.floor(f * 20), html: '<div class="sc-pb"><i style="width:' + Math.round(f*100) + '%"></i></div>' + steps(SEARCH_STEPS, k) }; /* 4 Dec v4: the bowl is gone from search (scanWall above); script keeps the live bowl */
 }
 function counts(){
   var f = Math.min(1, el()/SEARCH_SECS);
   return { vc: Math.round(40 + f * 1180), bf: Math.round(CH[S.search.set].n * Math.max(0, (f - .15) / .85)) };
 }
+/* 4 Dec v4, Ivan 5:33: "first search loading - new visual, not a mixing bowl. something about finding or searching".
+   A magnifier sweeps a wall of real videos (live thumbnails); the chip's real top 5 light up one by one with their "Nx usual". */
+var SCAN_POS = [5, 2, 7, 0, 4];   /* tile where breakout #1..#5 sits in the 4 x 2 wall */
+function scanFound(){ return Math.min(5, Math.floor(Math.min(1, el()/SEARCH_SECS) * 6)); }
+function scanWall(){
+  var set = S.search.set, lv = LV[set] || [], rows = CH[set].r, mine = {}, fill = [];
+  lv.forEach(function(x){ mine[x[0]] = 1; });
+  LB.forEach(function(x){ if (!mine[x[0]]) fill.push(x[0]); });
+  Object.keys(LV).forEach(function(k){ if (k !== set) LV[k].forEach(function(x){ if (!mine[x[0]] && fill.indexOf(x[0]) < 0) fill.push(x[0]); }); });
+  var n = scanFound(), h = '<div class="rt-scan" aria-hidden="true">';
+  for (var t = 0; t < 8; t++) {
+    var i = SCAN_POS.indexOf(t), id = i >= 0 && lv[i] ? lv[i][0] : fill[t % fill.length];
+    h += '<span class="tl' + (i >= 0 && i < n ? " hit" : "") + '"' + (i >= 0 ? ' data-h="' + i + '"' : "") + ' style="background-image:url(' + LIVE + id + '.jpg)">' +
+      (i >= 0 ? '<span class="x"' + (i < n ? "" : ' hidden') + ">" + rows[i][4] + "x usual</span>" : "") + "</span>";
+  }
+  return h + '<span class="rt-lens"><i></i><b></b></span></div>';
+}
+function scanTick(){
+  var n = scanFound();
+  document.querySelectorAll(".rt-scan .tl[data-h]").forEach(function(e){
+    var i = +e.dataset.h, on = i < n;
+    if (on && !e.classList.contains("hit")) e.classList.add("hit", "new");
+    if (!on) e.classList.remove("hit", "new");
+    var x = e.querySelector(".x"); if (x) x.hidden = !on;
+  });
+}
 function searchMix(){
   var m = searchMixInner(), c = counts();
   return '<section class="rt-mix" aria-label="Search progress"><div class="rt-mix-h"><b>Searching ' + esc(lc(S.search.q)) + '</b><span class="rt-t" data-tick>' + mmss(el()) + "</span></div>" +
-    '<div data-mix="search" data-key="' + m.key + '">' + m.html + "</div>" +
+    scanWall() + '<div data-mix="search" data-key="' + m.key + '">' + m.html + "</div>" +
     '<div class="rt-cnt"><div><small>VIDEOS CHECKED</small><b data-vc>' + c.vc + '</b></div><div><small>BREAKOUTS FOUND</small><b data-bf>' + c.bf + "</b></div></div>" +
     '<p class="rt-fine">Usually 2 to 3 minutes. You can leave this page, the search keeps going.</p></section>';
 }
@@ -628,17 +677,39 @@ function wait(){
   var h = topbar() + '<div class="rt-pg">' + jobStrip({ noSearch:true }) + '<div><p class="rt-hi">Hi Maya</p><h1 class="rt-h1">Finding your ' + esc(lc(S.search.q)) + ' breakouts</h1></div>' + searchMix();
   /* Ivan 8:36: the other section is "while you wait, try to make a script" (better wording) */
   h += S.sc ? '<section class="rt-ww"><b>Your script is on its way</b><p>Check out our breakouts and we’ll let you know when both are done.</p><button type="button" class="b b1" data-go="browse">Check out breakouts</button></section>'
-            : '<section class="rt-ww"><b>Got a minute? Write a ' + esc(lc(S.search.q)) + ' script</b><p>Your results keep loading while you write. We’ll let you know the moment they’re ready.</p><button type="button" class="b b1" data-a="makescript">Write my script</button></section>';
+            : '<section class="rt-ww"><b>Try our Script Writer</b><p>Give it a product or an idea and get a script you can film today: a hook, the body and a call to action, in your style. Your search keeps running.</p><button type="button" class="b b1" data-a="makescript">Write a ' + esc(lc(S.search.q)) + ' script</button></section>'; /* Ivan 4 Dec 5:33: "try our script writer (better description)" */
   return h + "</div>";
 }
 function home(){
   var h = '<div class="hm hm2">' + (S.sc && (!scDone() || !S.sc.seen) ? '<div style="padding:0 16px">' + jobStrip({ noSearch:true }) + "</div>" : "") + '<header><div class="hm2-hello"><p>Hi Maya</p></div><h1>What are you filming next?</h1></header>';
-  h += waitBlock() + checklist();
+  h += waitBlock(); /* Ivan 4 Dec 5:33: the checklist goes below Breakout Finder and Write a script */
   h += '<div class="hm2-core"><button type="button" class="hm2-hero hm2-finder" data-go="browse"><span class="tile">' + IC.search.replace(/class="i"/g,"") + '</span><span class="t">Breakout Finder</span><span class="s">High views from small accounts, in your niche</span>' +
     '<span class="foot"><span class="fake">' + IC.search + '<span class="ft" data-empty></span></span><span class="go">' + IC.arrow + "</span></span></button>";
   h += '<button type="button" class="hm2-hero hm2-script' + (S.tasks.script || S.sc ? "" : " rt-glow t") + '" data-go="script"><span class="tile">' + IC.pen + '</span><span class="t">Write a script</span><span class="s">Built from your profile</span>' +
     '<span class="foot"><span class="chips"><span>Lip liner</span><span>Mascara</span><span>Moisturizer</span></span></span></button></div>';
+  h += checklist() + below();
   return topbar() + h + "</div>";
+}
+/* 4 Dec v4, Ivan 5:33: "home page items below the fold - not on this mock - dont want lester to be confused".
+   The live Home below the two cards (ugcbreakouts.com, read 4 Dec on the Pro account): last-search suggestion, New Breakouts this week,
+   Your TikTok, Recent searches, Recent analyses, Recent scripts. Same labels and order as live; shown for what she has done so far. */
+function below(){
+  var q = S.search ? lc(S.search.q) : "", h = '<div class="hm2-below"><div class="rt-live"><b>SAME AS LIVE</b>Everything below here is the live Home, not changing.</div>';
+  if (S.search) {
+    var nx = D.ideas.Products.filter(function(c){ return lc(c) !== q; })[0];
+    h += '<button type="button" class="hm2-sug" data-toast="Starts a search, same as live"><span class="sug-main"><span class="spark" aria-hidden="true"></span><span class="sug-txt"><span class="sug-why">Your last search was ‘' + esc(S.search.q) + '’</span><span class="sug-what">Try <b>' + esc(nx) + "</b> next</span></span></span></button>";
+  }
+  h += '<section class="hm-sec"><div class="hm-sech"><h3 class="hm-h3">New Breakouts this week</h3></div><div class="hm-list">' + LB.slice(0, 4).map(function(r){
+    return '<button type="button" class="hm-li" data-toast="Opens the video, same as live"><span class="th1" style="background-image:url(' + LIVE + r[0] + '.jpg)"></span><span class="tx"><b>“' + esc(r[2]) + '”</b><small>@' + esc(r[1]) + " · " + r[4] + " views · " + r[3] + " followers</small></span>" + IC.chev + "</button>";
+  }).join("") + "</div></section>";
+  if (!S.tasks.connect || S.tasks.connect === 2) h += '<section class="hm-tt"><b>Your TikTok</b><p>No TikTok connected</p><p>Connect it and we’ll find your breakouts. Searches work now.</p><button type="button" class="b b2" data-go="connect">Connect TikTok</button></section>';
+  else h += '<section class="hm-tt"><b>Your TikTok</b><p>@' + esc(S.handle.replace(/^@+/, "") || "maya.makes") + " · connected</p></section>";
+  var sec = function(t, items){ return '<section class="hm-sec"><div class="hm-sech"><h3 class="hm-h3">' + t + '</h3><button type="button" class="hm-more" data-go="library">See all</button></div><div class="hm-list">' + items + "</div></section>"; };
+  var li = function(b, sm, img){ return '<button type="button" class="hm-li" data-go="library">' + (img ? '<span class="th1" style="background-image:url(' + LIVE + img + '.jpg)"></span>' : "") + '<span class="tx"><b>' + b + "</b><small>" + sm + "</small></span>" + IC.chev + "</button>"; };
+  if (S.search && done()) h += sec("Recent searches", li(esc(S.search.q), CH[S.search.set].n + " breakouts · all open", (LV[S.search.set] || [[null]])[0][0]));
+  if (S.tasks.analyze && S.search) { var a = CH[S.search.set].r[S.ai || 0], al = (LV[S.search.set] || [])[S.ai || 0]; h += sec("Recent analyses", li("“" + esc(a[0]) + "”", (al ? "@" + esc(al[1]) + " · " : "") + a[4] + "x usual", al && al[0])); }
+  if (S.tasks.script && S.sc) h += sec("Recent scripts", li("“This " + esc(lc(S.sc.q)) + " feels like butter.”", esc(lc(S.sc.q)) + " · 0:30 · 4 parts"));
+  return h + "</div>";
 }
 function browse(){
   /* Mirrors the live Breakouts page (ugcbreakouts.com/top, checked 3 Dec): search bar, "Try" chips, Top Breakouts with category chips.
@@ -656,7 +727,14 @@ function browse(){
   h += '<div class="lv-try"><span>Try</span>' + ["Collagen powder","Shoes","GRWM","Storytime"].map(function(c){ return '<button type="button" data-toast="Starts a search, same as live">' + c + "</button>"; }).join("") + "</div>";
   h += '<h2 class="rt-h2">Top Breakouts</h2>';
   h += '<div class="lv-cats">' + cats.map(function(c){ return '<button type="button" class="' + (c === cat ? "on" : "") + '" data-toast="Filters Top Breakouts, same as live">' + c + "</button>"; }).join("") + "</div>";
-  h += rows.map(function(r, i){
+  if (cat === "Beauty") h += LB.slice(0, 6).map(function(r){ /* 4 Dec v4: the live Top Breakouts, Beauty (ugcbreakouts.com/top?category=Beauty, 4 Dec) */
+    return '<article class="lv-card"><div class="rt-th" style="background-image:url(' + LIVE + r[0] + '.jpg);background-position:center">' +
+      '<button type="button" class="rt-save" aria-label="Save" data-toast="Saving, same as live">' + IC.mark + '</button><span class="rt-play" aria-hidden="true">' + IC.play + '</span><span class="rt-len">' + r[10] + '</span></div>' +
+      '<div class="lv-stats"><div><b>' + r[8] + '</b><small>SCORE</small></div><div><b>' + r[4] + '</b><small>VIEWS</small></div><div><b>' + r[5] + '</b><small>LIKES</small></div><div><b>' + r[6] + '</b><small>COMMENTS</small></div><div><b>' + r[7] + '</b><small>SHARES</small></div></div>' +
+      '<p class="lv-who">@' + esc(r[1]) + ' · ' + r[3] + ' followers · ' + r[9] + 'd ago</p><p class="lv-cap">“' + esc(r[2]) + '”</p>' +
+      '<button type="button" class="b b2" data-toast="Opens the video analysis, same as live">' + IC.scan + 'Analyze video</button></article>';
+  }).join("");
+  else h += rows.map(function(r, i){
     var views = r[4] * r[5], pos = ["center","30% 40%","70% 30%","50% 70%","20% 60%","80% 50%"][(i+1) % 6];
     return '<article class="lv-card"><div class="rt-th" style="background-image:url(' + IMG + r[3] + '.jpg);background-position:' + pos + '">' +
       '<button type="button" class="rt-save" aria-label="Save" data-toast="Saving, same as live">' + IC.mark + '</button><span class="rt-play" aria-hidden="true">' + IC.play + '</span><span class="rt-len">' + r[7] + '</span></div>' +
@@ -677,13 +755,15 @@ function results(){
      Lip liner captions, views, followers and ages are the real live top 5; scores, likes, comments, shares and images are sample. */
   h += '<div><h1 class="rt-h1">Breakouts for <span class="lv-q">' + esc(lc(S.search.q)) + '</span></h1><div class="lv-row"><p class="rt-sub">Showing 5 breakouts</p><span class="lv-sort">Sort Score</span></div></div>';
   h += '<button type="button" class="lv-mk" data-go="script"><span class="lv-mk-ic">' + IC.pen + '</span><span><b>Make a script from this search</b><small>We find what the top breakouts share and write it in your style</small></span></button>';
+  var lv = LV[set] || []; /* 4 Dec v4, Ivan 5:33: "should be video cards from LIVE breakouts": real thumbnails, handles, scores and stats from the live search */
   h += c.r.map(function(r, i){
     var views = r[4] * r[5], f = r[5], sc = [92,90,88,87,85][i] || 84, pos = ["center","30% 40%","70% 30%","50% 70%","20% 60%"][i % 5];
+    var L = lv[i], img = L ? LIVE + L[0] + ".jpg" : IMG + r[3] + ".jpg"; if (L) { sc = L[2]; pos = "center"; }
     var ready = S.tasks.analyze && (S.ai || 0) === i;
-    return '<article class="lv-rc"><div class="lv-rc-top"><div class="lv-rc-th" style="background-image:url(' + IMG + r[3] + '.jpg);background-position:' + pos + '"><span class="lv-rank">#' + (i+1) + '</span><span class="rt-play" aria-hidden="true">' + IC.play + '</span><span class="lv-ring"><b>' + sc + '</b><small>Breakout<br>Score</small></span></div>' +
-      '<div class="lv-rc-tx"><p class="lv-rc-cap">“' + esc(r[0]) + '”</p><p class="lv-rc-h"><span class="rt-blur">' + handle(i+1, r[0].length) + '</span></p><p class="lv-rc-f">' + fmtViews(f) + ' followers</p><p class="lv-rc-v"><b>' + fmtViews(views) + '</b> views</p></div></div>' +
+    return '<article class="lv-rc"><div class="lv-rc-top"><div class="lv-rc-th" style="background-image:url(' + img + ');background-position:' + pos + '"><span class="lv-rank">#' + (i+1) + '</span><span class="rt-play" aria-hidden="true">' + IC.play + '</span><span class="lv-ring"><b>' + sc + '</b><small>Breakout<br>Score</small></span></div>' +
+      '<div class="lv-rc-tx"><p class="lv-rc-cap">“' + esc(r[0]) + '”</p><p class="lv-rc-h">' + (L ? "@" + esc(L[1]) : '<span class="rt-blur">' + handle(i+1, r[0].length) + "</span>") + '</p><p class="lv-rc-f">' + fmtViews(f) + ' followers</p><p class="lv-rc-v"><b>' + fmtViews(views) + '</b> views</p></div></div>' +
       '<p class="lv-rc-x">' + r[4] + 'x their ' + fmtViews(f) + ' followers · ' + r[6] + 'd ago</p>' +
-      '<p class="lv-rc-st">♡ ' + fmtViews(Math.round(views*0.1)) + ' · ' + fmtViews(Math.max(0.1, views*0.004)) + ' comments · ' + fmtViews(Math.round(views*0.02)) + ' shares · ' + (8 + (i*3)%9) + '% eng.</p>' +
+      '<p class="lv-rc-st">' + (L ? "♡ " + L[3] + " · " + L[4] + " comments · " + L[5] + " shares · " + L[6] + " eng." : '♡ ' + fmtViews(Math.round(views*0.1)) + ' · ' + fmtViews(Math.max(0.1, views*0.004)) + ' comments · ' + fmtViews(Math.round(views*0.02)) + ' shares · ' + (8 + (i*3)%9) + '% eng.') + '</p>' +
       (ready ? '<button type="button" class="lv-rc-a ok" data-a="analyze" data-i="' + i + '">' + IC.check + 'Analysis ready</button>'
              : '<button type="button" class="lv-rc-a' + (!S.tasks.analyze && i === 0 ? " rt-glow t" : "") + '" data-a="analyze" data-i="' + i + '">Analyze this video</button>') + '</article>';
   }).join("");
@@ -708,7 +788,7 @@ function script(){
   var h = topbar() + '<div class="rt-pg">';
   if (S.sc && !scDone()) {
     /* Ivan 8:41: script loading, "same notes as the search loading, more entertaining": the mixer, then the 3 Dec wording as its own section */
-    h += jobStrip({ noScript:true }) + '<div><h1 class="rt-h1">Writing your script</h1></div>' + scriptMix();
+    h += jobStrip({ noScript:true }) + '<div class="rt-live"><b>SAME AS LIVE</b>The live script loading. Only the card under it is new.</div><div><h1 class="rt-h1">Writing your script</h1></div>' + scriptMix();
     h += '<section class="rt-ww"><b>About 1 minute</b><p>Check out our breakouts and we’ll let you know when it’s done.</p><button type="button" class="b b1 rt-ink" data-go="browse">Check out breakouts</button></section>';
     return h + "</div>";
   }
@@ -717,7 +797,7 @@ function script(){
     return topbar() + '<div class="rt-pg" style="padding:0">' + (jobStrip({ noScript:true }) ? '<div style="padding:0 16px">' + jobStrip({ noScript:true }) + "</div>" : "") + scriptOut() + "</div>";
   }
   /* live Script start page (ugcbreakouts.com/script, 4 Dec): idea card, OR, brand brief card (Ivan 8:41: an "or" between text entry and Brief Buddy) */
-  h += jobStrip() + '<div><h1 class="rt-h1">Write a script</h1></div>';
+  h += jobStrip() + '<div class="rt-live"><b>SAME AS LIVE</b>The live Script Writer page. Only the “or” between the two cards is new.</div><div><h1 class="rt-h1">Write a script</h1></div>'; /* Ivan 4 Dec 5:33: make it clear these pages are not being updated */
   h += '<section class="sw4"><form class="sw4-card" data-f="script"><div class="sw4-shd"><b>Start with your idea</b><small>A product or a video idea. Built from your profile.</small></div>' +
     '<label class="sw4-sf"><span class="sr-only">What’s the product?</span><textarea id="sq" rows="2" placeholder="What’s the product?">' + esc(q) + "</textarea></label>" +
     '<div class="sw4-sug"><span class="lbl">Suggested products</span><div class="chips">' + D.ideas.Products.map(function(c){ return '<button type="button" data-sqchip="' + esc(c) + '"' + (lc(c) === lc(q) ? ' class="on"' : "") + ">" + esc(c) + "</button>"; }).join("") + "</div></div>" +
@@ -740,7 +820,7 @@ var SV = {
 function scriptOut(){
   var p = lc(S.sc.q), ed = '<button type="button" class="sc-ed" aria-label="Edit" data-toast="Edit this part, same as live">' + SV.edit + "</button>";
   var step = function(n, t, line){ return '<div class="sc-step"><div class="sc-sp"><span class="sn">' + n + "</span><b>" + t + "</b>" + ed + '</div><p class="sc-q2">“' + line + '”</p></div>'; };
-  var h = '<div class="sc-tb2" style="padding:0 16px 8px"><button type="button" class="ib" aria-label="Back" data-go="home">' + IC.back + '</button><span class="tt">Your script</span></div><div class="sc-pad sc-out">';
+  var h = '<div style="padding:0 16px 10px"><div class="rt-live"><b>SAME AS LIVE</b>The live script page, not changing.</div></div><div class="sc-tb2" style="padding:0 16px 8px"><button type="button" class="ib" aria-label="Back" data-go="home">' + IC.back + '</button><span class="tt">Your script</span></div><div class="sc-pad sc-out">';
   h += '<section class="sc-ideac"><div class="sc-ih"><span class="bulb">' + SV.bulb + '</span><b>IDEA</b><span class="len">30 s</span></div><h1>' + esc(p) + ' feels like butter</h1>' +
     '<div class="sc-idea-acts"><button type="button" class="b b3" data-toast="Practice mode, same as live">Practice full screen</button><button type="button" class="b b3" data-toast="Rewrite, same as live">Rewrite the whole script</button></div></section>';
   h += '<div class="sc-act"><button type="button" class="sv" data-toast="Saved to your Library, same as live">' + SV.save + "<span>Save script</span></button><button type=\"button\" data-toast=\"Share, same as live\">" + SV.share + "<span>Share</span></button><button type=\"button\" data-toast=\"Copied, same as live\">" + SV.copy + "<span>Copy</span></button></div>";
@@ -825,7 +905,7 @@ setInterval(function(){
   if (t < SEARCH_SECS) { var cn = counts();
     document.querySelectorAll("[data-vc]").forEach(function(e){ e.textContent = cn.vc; });
     document.querySelectorAll("[data-bf]").forEach(function(e){ e.textContent = cn.bf; });
-    document.querySelectorAll('[data-mix="search"]').forEach(function(e){ var m = searchMixInner(); if (e.dataset.key !== m.key) { e.dataset.key = m.key; e.innerHTML = m.html; } }); }
+    document.querySelectorAll('[data-mix="search"]').forEach(function(e){ var m = searchMixInner(); if (e.dataset.key !== m.key) { e.dataset.key = m.key; e.innerHTML = m.html; } }); scanTick(); }
   var p = document.getElementById("pilltxt");
   if (p) { if (t < SEARCH_SECS) p.textContent = "Searching ‘" + S.search.q + "’ · " + mmss(t); else if (!p.parentNode.classList.contains("done")) { p.parentNode.classList.add("done"); p.textContent = "Results ready for ‘" + S.search.q + "’"; } }
   if (t >= SEARCH_SECS && !S.search.fired) { S.search.fired = true; S.tasks.search = 1; if (S.scr !== "q1" && S.scr !== "ob" && S.scr !== "connect") { var y = window.scrollY; render(); window.scrollTo(0, y); } }

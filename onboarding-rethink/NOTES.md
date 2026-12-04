@@ -1,3 +1,21 @@
+# Onboarding funnel: 4 Dec v4 (Ivan's 4 Dec 5:33 AM Slack notes)
+
+| Ivan (4 Dec, Slack DM) | Prototype now |
+|---|---|
+| First search loading: "new visual, not a mixing bowl. something about finding or searching" | Search scanner: a magnifier sweeps a 4 x 2 wall of real video thumbnails; the chip's real top 5 light up one by one with "Nx usual". Live search steps, timer and counters stay. The script loading keeps the live bowl (it is the live page). |
+| "'got a minute?' isnt the best hook - try our script writer (better description)" | Card title "Try our Script Writer", line "Give it a product or an idea and get a script you can film today: a hook, the body and a call to action, in your style. Your search keeps running.", button "Write a lip liner script". |
+| Home: "checklist is the focus - should be below breakout and script" | Checklist moved below Breakout Finder and Write a script. The results-ready block stays at the top. |
+| Her first results: "should be video cards from LIVE breakouts" | Results cards use real live data for every chip (thumbnail, handle, Breakout Score, likes, comments, shares, engagement), read 4 Dec from the Library searches (0 searches spent). Breakouts page Top Breakouts (Beauty) uses the live list from /top?category=Beauty. Thumbnails saved in `live-thumbs/` (86 files). Handles are no longer blurred (Ivan 26 Nov: no blur). |
+| "script writer pages look like a totally new design - make sure it's clear we're not updating these?" | Black "SAME AS LIVE" label on the Script start page, script loading and the finished script, saying what (if anything) is new on each. |
+| "home page items below the fold - not on this mock - dont want lester to be confused" | Added the live Home below the cards (read 4 Dec on the Pro account), under a "SAME AS LIVE" label: last-search suggestion, New Breakouts this week (4 real cards), Your TikTok (live copy), Recent searches / analyses / scripts (each once she has one). |
+| "processing bars (top of screen)" | Not changed. Read as a flag: the bars at the top are new (live shows a spinner on the nav and a card on Home). Side note says so. Open question for Ivan. |
+
+Wording added by us (needs OK): the Script Writer card line and button; the three SAME AS LIVE labels; "Everything below here is the live Home, not changing."; Recent scripts row text "lip liner · 0:30 · 4 parts" copies the live row format.
+
+Open question: processing bars at the top, keep them (new), or switch to the live nav spinner + Home card?
+
+---
+
 # Onboarding funnel: 4 Dec v2 (Ivan's 3 Dec Slack notes)
 
 Built from Ivan's notes in the Slack DM thread under "Onboarding funnel prototype (clickable, mobile)", 3 Dec (5:28, 8:29 to 8:41, 11:38 AM). Only those notes are built. Base: commit f46ce6e (the version Ivan saw). Not pushed. Screenshots: `shots-4dec/`.
