@@ -326,15 +326,14 @@ button.hm2-sug{font:inherit;color:var(--ink);text-align:left;cursor:pointer;widt
 .r4n-sc{display:flex;align-items:center;gap:8px;position:relative}
 .r4n-sc>b{color:var(--teal);font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1}
 .r4n-sc>span{color:var(--teal);font-size:15px;font-weight:750}
-.r4n-sc .r4c-info{width:24px;height:24px}
-.r4n-sc .r4c-info svg{width:14px;height:14px}
+.r4n-sc .r4c-info{width:18px;height:18px;margin-left:-3px}
+.r4n-sc .r4c-info svg{width:11px;height:11px}
 .r4n-sc .r4c-tip{bottom:calc(100% + 12px);left:-4px}
-.r4n-sc .r4c-tip:after{left:44px}
+.r4n-sc .r4c-tip:after{left:var(--ax,44px)}
 .r4n-vf{margin:0;color:var(--mid);font-size:14px}
 .r4n-vf b{color:var(--ink);font-weight:700}
 .r4n-st{display:flex;gap:18px;margin:0 16px;padding:10px 0;border-top:1.5px solid var(--hair);border-bottom:1.5px solid var(--hair);color:var(--mid);font-size:14px;font-weight:650}
 .r4n-st span{display:flex;align-items:center;gap:5px}
-.r4n-st span:last-child{margin-left:auto}
 .r4n-st svg{width:15px;height:15px;fill:none;stroke:var(--mid);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round}
 .r4n-body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px}
 .r4n-meta{margin:0;color:var(--mid);font-size:14px}
@@ -554,16 +553,18 @@ var R4 = {
   scan: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="i" cx="11" cy="11" r="7"></circle><path class="i" d="m20 20-3.5-3.5"></path></svg>'
 };
 var BS_INFO = "Breakout Score shows how much this video beat the creator\u2019s usual views. Higher means the format is doing the heavy lifting, so it\u2019s a strong idea to try."; /* Ivan, 4 Dec 9:43 PM, word for word */
+/* Ivan 4 Dec 10:26 PM: the saved count gets a number (the dash was a typo in his mock). The live data has no saves yet, so this is a sample: about 6% of likes */
+function savesOf(l){ var m = String(l).match(/([\d.]+)\s*([KM]?)/i); if (!m) return "0"; var n = parseFloat(m[1]) * ({ k:1e3, m:1e6 }[m[2].toLowerCase()] || 1); var v = Math.max(1, Math.round(n * 0.06)); return v >= 1e6 ? (v/1e6).toFixed(1).replace(/\.0$/,"") + "M" : v >= 1e3 ? (v/1e3).toFixed(1).replace(/\.0$/,"") + "K" : String(v); }
 function r4c(o){
   /* 4 Dec v6, Ivan 9:40 PM: his new video card, used for every video card (search results, Breakouts, Library > Analyzed).
      o: img, pos, dur, score, views, fol (followers), likes, comments, shares, who (html: handle · age), hook, cta (html, optional) */
   return '<article class="r4c r4n"><div class="r4c-vid" role="button" tabindex="0" aria-label="Play video" style="background:url(' + o.img + ') ' + (o.pos || "center") + '/cover">' +
     '<span class="r4c-play" aria-hidden="true">' + R4.play + '</span><span class="r4c-dur">' + o.dur + '</span>' +
     '<button type="button" class="r4c-bk" aria-label="Save video" aria-pressed="false" data-toast="Saving, same as live">' + R4.bk + '</button></div>' +
-    '<div class="r4n-top"><div class="r4n-sc"><b>' + o.score + '</b><button type="button" class="r4c-info" aria-label="What is the Breakout Score?" aria-expanded="false" data-a="bsinfo">' + R4.info + '</button><span>Breakout Score</span>' +
+    '<div class="r4n-top"><div class="r4n-sc"><b>' + o.score + '</b><span>Breakout Score</span><button type="button" class="r4c-info" aria-label="What is the Breakout Score?" aria-expanded="false" data-a="bsinfo">' + R4.info + '</button>' +
     '<p class="r4c-tip" role="tooltip" hidden>' + BS_INFO + '</p></div>' +
     '<p class="r4n-vf"><b>' + o.views + '</b> views from <b>' + o.fol + '</b> followers</p></div>' +
-    '<div class="r4n-st"><span>' + R4.heart + o.likes + '</span><span>' + R4.cmt + o.comments + '</span><span>' + R4.share + o.shares + '</span><span>' + R4.bk + '\u2014</span></div>' +
+    '<div class="r4n-st"><span>' + R4.heart + o.likes + '</span><span>' + R4.cmt + o.comments + '</span><span>' + R4.share + o.shares + '</span><span>' + R4.bk + (o.saves || savesOf(o.likes)) + '</span></div>' +
     '<div class="r4n-body"><p class="r4n-meta">' + o.who + '</p><p class="r4n-hook">\u201c' + esc(o.hook) + '\u201d</p>' +
     (o.cta || '<button type="button" class="r4c-cta" data-toast="Opens the video analysis, same as live">' + R4.scan + 'Analyze video</button>') + '</div></article>';
 }
@@ -993,7 +994,7 @@ document.addEventListener("click", function(ev){
   else if (a === "ttopen") { S.tt = "input"; render("tth"); }
   else if (a === "change") { S.tt = "input"; S.err = null; render("tth"); }
   else if (a === "finish") { if (S.scr === "connect") go("home"); else finishOnboarding(false); }
-  else if (a === "bsinfo") { var tip = b.parentNode.querySelector(".r4c-tip"), op = tip.hidden; document.querySelectorAll(".r4n .r4c-tip").forEach(function(t){ t.hidden = true; }); document.querySelectorAll(".r4n .r4c-info").forEach(function(x){ x.setAttribute("aria-expanded","false"); }); tip.hidden = !op; b.setAttribute("aria-expanded", String(op)); }
+  else if (a === "bsinfo") { var tip = b.parentNode.querySelector(".r4c-tip"), op = tip.hidden; document.querySelectorAll(".r4n .r4c-tip").forEach(function(t){ t.hidden = true; }); document.querySelectorAll(".r4n .r4c-info").forEach(function(x){ x.setAttribute("aria-expanded","false"); }); tip.hidden = !op; b.setAttribute("aria-expanded", String(op)); if (op) { var br = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(); tip.style.setProperty("--ax", Math.round(br.left + br.width/2 - tr.left - 9) + "px"); } } /* arrow points at the info button, now on the right of Breakout Score (Ivan 4 Dec 10:26 PM) */
   else if (a === "analyze") { S.ai = +b.dataset.i || 0; go("analyze"); }
   else if (a === "makescript") { S.sq = S.search ? S.search.q : ""; go("script"); }
   else if (a === "seescript") { go("script"); }

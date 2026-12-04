@@ -259,3 +259,8 @@ How the real top 5 could work (for Lester, not built): for each chip, someone ru
 
 ## 4 Dec v7 (Ivan, 10:17 PM)
 - Loading circle in the bottom menu is on Library only (was on Breakouts and Script). Inside Library, the Searches and Scripts tabs show a circle while each one runs.
+
+## 4 Dec v8 (Ivan, 10:26 PM)
+- Card: saved shows a number and sits with the other numbers (the dash on the far right was a typo in Ivan's mock); likes, comments, shares, saved evenly spaced.
+- Info button on the right of "Breakout Score", smaller (18px, was 24px). Ivan confirmed 10:36 PM: "smaller footprint" meant the info button.
+- Saved count is a sample (about 6% of likes): our search data has no saves. Ivan "ok" 10:36 PM.
