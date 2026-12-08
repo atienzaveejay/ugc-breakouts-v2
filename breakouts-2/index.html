@@ -33,6 +33,7 @@ input{font:inherit}
 
 /* layout */
 .app{position:fixed;inset:36px 0 0 0;display:grid;grid-template-columns:80px 264px minmax(0,1fr)}
+.app.noside{grid-template-columns:80px minmax(0,1fr)}.app.noside .side{display:none}
 .rail{background:#fff;border-right:1px solid var(--hair);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:8px}
 .rail .a{width:68px;padding:8px 0 7px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mid);font-size:11px;font-weight:600;letter-spacing:-.005em}
 .rail .a:hover{background:var(--paper)}
@@ -276,6 +277,35 @@ button.bo:hover{box-shadow:0 0 0 3px var(--coral)}
 .seg button{height:34px;border-radius:7px;color:var(--mid)}
 .seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .fbtn{border-color:var(--ink)!important;font-weight:700}
+.srt .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 2px #fff;position:absolute;top:-3px;right:-3px}
+.menu .nb{margin-left:auto;font-size:11.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:99px;padding:2px 7px}
+.menu .nb+.ic{margin-left:6px}
+.fs .hd .hl{margin-left:auto;font-size:12px;font-weight:700;color:var(--teal)}
+/* plans page */
+.pl-hd{text-align:center;max-width:640px;margin:8px auto 22px}
+.pl-hd h1{margin:0 0 8px;font-size:32px;letter-spacing:-.03em;line-height:1.1}
+.pl-hd p{margin:0;color:var(--mid);font-size:15.5px}
+.pl-proof{display:flex;justify-content:center;gap:8px;margin:0 auto 22px}
+.pl-proof div{width:64px;aspect-ratio:4/5;border-radius:8px;background-size:cover;background-position:center}
+.pl-tg{display:flex;justify-content:center;margin:0 0 22px}
+.pl-tg div{display:inline-grid;grid-template-columns:1fr 1fr;background:#E9E2DB;border-radius:99px;padding:3px;font-weight:700;font-size:14px}
+.pl-tg button{height:34px;padding:0 18px;border-radius:99px;color:var(--mid)}
+.pl-tg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pl-tg small{color:var(--teal);font-weight:700;margin-left:4px}
+.pl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:960px;margin:0 auto}
+.pl-c{background:#fff;border:1.5px solid var(--hair);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column}
+.pl-c.on{border-color:var(--red);box-shadow:0 10px 30px rgba(220,45,75,.12)}
+.pl-c h3{margin:0 0 4px;font-size:18px}
+.pl-c .pr{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:6px 0 0}
+.pl-c .pr small{font-size:14px;font-weight:600;color:var(--mid);letter-spacing:0}
+.pl-c .bl{font-size:12.5px;color:var(--mid);min-height:18px;margin:2px 0 14px}
+.pl-c ul{list-style:none;margin:0 0 18px;padding:0;font-size:14px;flex:1}
+.pl-c li{display:flex;gap:8px;padding:5px 0}
+.pl-c li::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.pl-c .btn{margin-top:auto}
+.pl-ft{text-align:center;margin:18px 0 0;color:var(--mid);font-size:13.5px}
+.pl-ft button{color:var(--ink);font-weight:700;text-decoration:underline}
+.dvn{display:block;max-width:960px;margin:16px auto 0;font-size:12px;color:var(--soft);text-align:center}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:16px 16px 0 0;max-height:88vh;display:none;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
 .sheet.on{display:flex}
 .sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--hair);margin:10px auto 6px;flex:none}
@@ -287,10 +317,15 @@ button.bo:hover{box-shadow:0 0 0 3px var(--coral)}
 .bnav{display:none}
 
 @media (max-width:900px){
-  .app{grid-template-columns:minmax(0,1fr);bottom:64px}
+  .app,.app.noside{grid-template-columns:minmax(0,1fr);bottom:64px}
   .rail,.side{display:none}
   .seg.ph-only{display:grid}
   .chip.ph-only{display:inline-flex}
+  .chip.fbtn{height:42px;padding:0 18px;border-radius:21px;font-size:15.5px;background:var(--ink);color:#fff;gap:8px}
+  .chip.fbtn .ic{width:17px;height:17px}
+  .srt>button{height:42px}
+  .pl-g{grid-template-columns:minmax(0,1fr)}
+  .pl-hd h1{font-size:26px}
   .top{padding:10px 14px;flex-wrap:wrap;gap:10px}
   .top .srch{order:3;flex-basis:100%;max-width:none}
   .view{padding:14px 14px 40px}
@@ -324,7 +359,7 @@ button.bo:hover{box-shadow:0 0 0 3px var(--coral)}
   <div class="tg"><button id="asPro">Pro member</button><button id="asFree">Free, no email</button></div>
   <button class="rs" id="reset">Reset</button></div>
 
-<div class="app">
+<div class="app" id="app">
   <nav class="rail"><span class="mk"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-7"/></svg></span>
     <button class="a" data-toast="Home stays as it is today"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</button>
     <button class="a on" data-go="#/breakouts"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 3s1-4 1-7z"/></svg>Breakouts</button>
@@ -369,11 +404,11 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 // ---------- sample data ----------
 const IMGS = ['oil','neon','flatlay','tripod','bands','brushes','fries','face','closet','palette'];
 const BRANDS = {
-  elf:{n:'e.l.f. Cosmetics', s:'e.l.f.', k:'e.l.f', c:'#171312', cat:'Beauty', t:'Product', h:'@elfcosmetics'},
+  elf:{n:'e.l.f. Cosmetics', s:'e.l.f.', k:'e.l.f', c:'#171312', cat:'Beauty', t:'Product', tts:1, h:'@elfcosmetics'},
   boj:{n:'Beauty of Joseon', s:'Beauty of Joseon', k:'BoJ', c:'#8C6A4F', cat:'Skincare', t:'Product', h:'@beautyofjoseon'},
-  medi:{n:'Medicube', s:'Medicube', k:'M', c:'#3A3A3A', cat:'Skincare', t:'Product', h:'@medicube_global'},
-  tree:{n:'Tree Hut', s:'Tree Hut', k:'TH', c:'#7A4A2E', cat:'Body care', t:'Product', h:'@treehutshea'},
-  poppi:{n:'Poppi', s:'Poppi', k:'P', c:'#E8417A', cat:'Food & drink', t:'Product', h:'@drinkpoppi'},
+  medi:{n:'Medicube', s:'Medicube', k:'M', c:'#3A3A3A', cat:'Skincare', t:'Product', tts:1, h:'@medicube_global'},
+  tree:{n:'Tree Hut', s:'Tree Hut', k:'TH', c:'#7A4A2E', cat:'Body care', t:'Product', tts:1, h:'@treehutshea'},
+  poppi:{n:'Poppi', s:'Poppi', k:'P', c:'#E8417A', cat:'Food & drink', t:'Product', tts:1, h:'@drinkpoppi'},
   yeti:{n:'Yeti', s:'Yeti', k:'Y', c:'#2B5C78', cat:'Home & lifestyle', t:'Product', h:'@yeti'},
   rhode:{n:'Rhode', s:'Rhode', k:'r', c:'#B89A85', cat:'Beauty', t:'Product', h:'@rhode'},
   notion:{n:'Notion', s:'Notion', k:'N', c:'#2F2F2F', cat:'AI & productivity', t:'App', h:'@notionhq'},
@@ -428,9 +463,8 @@ const ago = d => d === 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
 const LAST = 2; // prototype: last visit was 2 days ago
 const isNew = x => x.added < LAST;
 const FGROUPS = [
-  {k:'new', t:'Added', opts:[['Since your last visit', isNew], ['This week', x => x.added < 7]]},
   {k:'type', t:'Post type', open:1, opts:[['Videos', x => !x.car], ['Carousels', x => !!x.car]]},
-  {k:'btype', t:'Brand type', open:1, opts:[['Apps', x => BRANDS[x.b].t === 'App'], ['Products', x => BRANDS[x.b].t === 'Product']]},
+  {k:'btype', t:'Subject type', open:1, opts:[['Apps', x => BRANDS[x.b].t === 'App'], ['Products', x => BRANDS[x.b].t === 'Product'], ['TikTok Shop', x => !!BRANDS[x.b].tts]]},
   {k:'cat', t:'Category', open:1, opts:[...new Set(Object.values(BRANDS).map(b => b.cat))].map(c => [c, x => BRANDS[x.b].cat === c])},
   {k:'brand', t:'Brand', opts:Object.keys(BRANDS).map(k => [k, x => x.b === k])},
   {k:'hook', t:'Hook type', dev:1, opts:HOOKT.map(h => [h, x => x.hook === h])},
@@ -447,10 +481,10 @@ function matchR(x, skip) {
   if (skip !== 'len' && lenOn() && (x.car || x.dur < LST[S.r.lo] || (S.r.hi < LT && x.dur > LST[S.r.hi]))) return false;
   return true;
 }
-const SORTS = [['score','Breakout Score'],['views','Most viewed'],['save','Best save rate'],['eng','Most engagement'],['posted','Newest on TikTok']];
+const SORTS = [['score','Breakout Score'],['added','Recently added'],['views','Most viewed'],['save','Best save rate'],['eng','Most engagement'],['posted','Newest on TikTok']];
 const SORTF = {added:(a,b)=>a.added-b.added||b.score-a.score, score:(a,b)=>b.score-a.score, views:(a,b)=>b.views-a.views, save:(a,b)=>b.save-a.save, eng:(a,b)=>b.eng-a.eng, posted:(a,b)=>a.posted-b.posted};
 const BSORTS = [['most','Most breakouts'],['views','Most viewed'],['median','Highest median views'],['added','Recently added']];
-const S = {free:false, f:{}, q:'', sort:'score', bsort:'most', shown:10, lm:0, saved:new Set(), sortOpen:false, expand:{}, slide:0};
+const S = {newSeen:false, yearly:true, payWhy:'', free:false, f:{}, q:'', sort:'score', bsort:'most', shown:10, lm:0, saved:new Set(), sortOpen:false, expand:{}, slide:0};
 const resetF = () => { S.r = {v: 0, lo: 0, hi: LT}; S.f = {}; FGROUPS.forEach(g => S.f[g.k] = new Set()); S.q = ''; $('q').value = ''; S.shown = 10; S.lm = 0; };
 resetF();
 const PAGE = 10;
@@ -472,7 +506,7 @@ function matches(x, skip) {
   return true;
 }
 const limited = brandPage => brandPage || S.q || S.r.v > 0 || lenOn() || FGROUPS.some(g => !g.open && S.f[g.k].size);
-const activeChips = () => { const out = []; FGROUPS.forEach(g => S.f[g.k].forEach(v => out.push([g.k, v, g.k === 'brand' ? BRANDS[v].s : g.k === 'new' ? (v === 'This week' ? 'Added this week' : 'New since last visit') : g.k === 'views' ? v + ' views' : v]))); if (S.r.v) out.push(['rv', '', vLabel()]); if (lenOn()) out.push(['rl', '', lLabel()]); if (S.q) out.push(['q', S.q, '"' + S.q + '"']); return out; };
+const activeChips = () => { const out = []; FGROUPS.forEach(g => S.f[g.k].forEach(v => out.push([g.k, v, g.k === 'brand' ? BRANDS[v].s : g.k === 'views' ? v + ' views' : v]))); if (S.r.v) out.push(['rv', '', vLabel()]); if (lenOn()) out.push(['rl', '', lLabel()]); if (S.q) out.push(['q', S.q, '"' + S.q + '"']); return out; };
 
 // ---------- sidebar ----------
 function filterGroups(page, brandLocked) {
@@ -481,12 +515,13 @@ function filterGroups(page, brandLocked) {
     h += `<div class="fs"><div class="hd">Sort by</div>${BSORTS.map(([k, t]) => `<button class="fi ${S.bsort === k ? 'on' : ''}" data-bsort="${k}"><i class="rd"></i>${t}<span></span></button>`).join('')}</div>`;
     for (const gk of ['btype', 'cat']) {
       const g = FGROUPS.find(x => x.k === gk);
-      h += `<div class="fs"><div class="hd">${g.t}</div>${g.opts.map(([v]) => { const n = Object.values(BRANDS).filter(b => gk === 'btype' ? (v === 'Apps' ? b.t === 'App' : b.t === 'Product') : b.cat === v).length;
+      h += `<div class="fs"><div class="hd">${g.t}</div>${g.opts.map(([v]) => { const n = Object.values(BRANDS).filter(b => gk === 'btype' ? bType(b, v) : b.cat === v).length;
         return `<button class="fi ${S.f[gk].has(v) ? 'on' : ''}" data-f="${gk}" data-v="${esc(v)}"><i class="ck"></i>${v}<span class="num">${n}</span></button>`; }).join('')}</div>`;
     }
     return h;
   }
-  for (const g of FGROUPS) {
+  for (const g of [...FGROUPS.filter(g => g.k !== 'brand'), 'ranges', FGROUPS.find(g => g.k === 'brand')]) {
+    if (g === 'ranges') { h += rangeGroups(brandLocked); continue; }
     if (g.k === 'brand' && brandLocked) continue;
     const base = DATA.filter(x => matches(x, g.k) && (!brandLocked || x.b === brandLocked));
     let opts = g.opts.map(([v, fn]) => [v, base.filter(fn).length]);
@@ -494,13 +529,14 @@ function filterGroups(page, brandLocked) {
     const lim = g.k === 'brand' ? 6 : g.k === 'cat' ? 6 : 99;
     const ex = S.expand[g.k];
     const shown = ex ? opts : opts.slice(0, lim);
-    h += `<div class="fs"><div class="hd">${g.t}${g.dev ? ' <span class="dev">DEV: NEEDED? LOW PRIO</span>' : ''}</div>`;
+    h += `<div class="fs"><div class="hd">${g.t}${g.dev ? ' <span class="dev">DEV: NEEDED? LOW PRIO</span>' : ''}${g.k === 'brand' ? '<button class="hl" data-go="#/brands">Open</button>' : ''}</div>`;
     if (g.one) h += `<button class="fi ${S.f[g.k].size ? '' : 'on'}" data-f="${g.k}" data-v="Any"><i class="rd"></i>Any<span class="num">${base.length}</span></button>`;
     h += shown.map(([v, n]) => `<button class="fi ${S.f[g.k].has(v) ? 'on' : ''}" data-f="${g.k}" data-v="${esc(v)}">${g.k === 'brand' ? `<span class="lg" style="background:${BRANDS[v].c}">${BRANDS[v].k}</span>` : g.one ? '<i class="rd"></i>' : '<i class="ck"></i>'}${g.k === 'brand' ? BRANDS[v].s : v}<span class="num">${n}</span></button>`).join('');
-    if (opts.length > lim) h += `<button class="more" data-exp="${g.k}">${ic(ex ? 'up' : 'down')}${ex ? 'Show less' : 'Show ' + (opts.length - lim) + ' more'}</button>`;
+    if (g.k === 'brand') h += `<button class="more" data-go="#/brands">${ic('store')}See all ${opts.length} brands</button>`;
+    else if (opts.length > lim) h += `<button class="more" data-exp="${g.k}">${ic(ex ? 'up' : 'down')}${ex ? 'Show less' : 'Show ' + (opts.length - lim) + ' more'}</button>`;
     h += `</div>`;
   }
-  return h + rangeGroups(brandLocked);
+  return h;
 }
 function rangeGroups(lock) {
   const inB = x => !lock || x.b === lock;
@@ -534,9 +570,8 @@ function liveRange() {
 }
 function renderSide(r) {
   const page = r.p === 'brands' ? 'brands' : 'feed';
-  $('side').innerHTML = `<h2>${page === 'brands' ? 'Brands' : 'Breakouts'}</h2>
-    <button class="nv ${page !== 'brands' ? 'on' : ''}" data-go="#/breakouts">${ic('fire')}Breakouts<span class="num">${DATA.length}</span></button>
-    <button class="nv ${page === 'brands' ? 'on' : ''}" data-go="#/brands">${ic('store')}Brands<span class="num">${Object.keys(BRANDS).length}</span></button>
+  $('app').classList.toggle('noside', r.p === 'plans');
+  $('side').innerHTML = `<h2>${page === 'brands' ? 'Brands' : 'Filters'}</h2>
     ${filterGroups(page, r.p === 'brand' ? r.a : null)}`;
   document.querySelectorAll('.rail .a').forEach((a, i) => a.classList.toggle('on', i === (r.p === 'saved' ? 3 : 1)));
   document.querySelectorAll('#bnav button').forEach((a, i) => a.classList.toggle('on', i === (r.p === 'saved' ? 3 : 1)));
@@ -564,10 +599,12 @@ function sortCtl(list, cur, attr) {
   let m = '';
   if (S.sortOpen === attr) {
     m = `<div class="menu">${list.map(([k, l]) => { const locked = S.free && attr === 'sort' && k !== 'score';
-      return `<button class="${k === cur ? 'on' : locked ? 'off' : ''}" data-${attr}="${k}" ${locked ? 'data-lock="sort"' : ''}>${l}${k === 'score' && attr === 'sort' ? ' <small style="color:var(--soft);font-weight:500">default</small>' : ''}${locked ? ic('lock') : ''}</button>`; }).join('')}
+      const nb = attr === 'sort' && k === 'added' && !S.newSeen ? `<span class="nb num">${DATA.filter(isNew).length} new</span>` : '';
+      return `<button class="${k === cur ? 'on' : locked ? 'off' : ''}" data-${attr}="${k}" ${locked ? 'data-lock="sort"' : ''}>${l}${k === 'score' && attr === 'sort' ? ' <small style="color:var(--soft);font-weight:500">default</small>' : ''}${nb}${locked ? ic('lock') : ''}</button>`; }).join('')}
       ${S.free && attr === 'sort' ? '<div class="ft">Other sorts are on Creator and Pro.</div>' : ''}</div>`;
   }
-  return `<div class="srt"><button data-sortopen="${attr}">${ic('sort')}<span class="sl-t">Sort</span> <b>${t}</b>${ic('down')}</button>${m}</div>`;
+  const dot = attr === 'sort' && !S.newSeen ? `<i class="dot" title="${DATA.filter(isNew).length} new since your last visit"></i>` : '';
+  return `<div class="srt"><button data-sortopen="${attr}">${ic('sort')}<span class="sl-t">Sort</span> <b>${t}</b>${ic('down')}</button>${dot}${m}</div>`;
 }
 const chipsBar = (extra = '') => { const ch = activeChips(); return `<div class="bar"><button class="chip fbtn ph-only" data-sheet="1">${ic('filt')}Filters${ch.length ? ' ' + ch.length : ''}</button>
   ${ch.map(([k, v, l]) => `<button class="chip on" data-rm="${k}" data-v="${esc(v)}">${esc(l)}${ic('x')}</button>`).join('')}
@@ -596,27 +633,24 @@ function results(list, brandPage) {
 }
 
 // ---------- views ----------
-function newNudge() {
-  const n = DATA.filter(isNew).length, on = S.f.new.has('Since your last visit');
-  return `<button class="nn ${on ? 'on' : ''}" data-f="new" data-v="Since your last visit"><i></i><b class="num">${n}</b> new since your last visit${on ? ' · showing' : ''}</button>`;
-}
 function vFeed() {
   const list = DATA.filter(x => matches(x)).sort(SORTF[S.sort]);
-  return `${seg('feed')}<div class="th1"><h1>Breakouts</h1><p><b class="num">${list.length}</b> breakouts, each at least 2x the creator's usual views</p>${newNudge()}</div>
+  return `<div class="th1"><h1>Breakouts</h1></div>
     ${chipsBar(sortCtl(SORTS, S.sort, 'sort'))}${results(list)}`;
 }
 function brandStats(k) { const l = DATA.filter(x => x.b === k); const v = l.map(x => x.views).sort((a, b) => a - b);
   return {n: l.length, views: v.reduce((a, b) => a + b, 0), median: v[Math.floor(v.length / 2)], added: Math.min(...l.map(x => x.added)), top: l.sort((a, b) => b.score - a.score).slice(0, 3)}; }
+const bType = (b, v) => v === 'Apps' ? b.t === 'App' : v === 'Products' ? b.t === 'Product' : !!b.tts;
 function vBrands() {
   let ks = Object.keys(BRANDS).filter(k => { const b = BRANDS[k];
-    if (S.f.btype.size && !S.f.btype.has(b.t === 'App' ? 'Apps' : 'Products')) return false;
+    if (S.f.btype.size && ![...S.f.btype].some(v => bType(b, v))) return false;
     if (S.f.cat.size && !S.f.cat.has(b.cat)) return false;
     if (S.q && !b.n.toLowerCase().includes(S.q.toLowerCase())) return false; return true; });
   const st = Object.fromEntries(Object.keys(BRANDS).map(k => [k, brandStats(k)]));
   const sf = {most:(a,b)=>st[b].n-st[a].n, views:(a,b)=>st[b].views-st[a].views, median:(a,b)=>st[b].median-st[a].median, added:(a,b)=>st[a].added-st[b].added}[S.bsort];
   ks.sort(sf);
   const ch = [...S.f.btype, ...S.f.cat];
-  return `${seg('brands')}<div class="th1"><h1>Brands</h1><p><b>${ks.length}</b> brands we track</p></div>
+  return `<button class="bk" data-go="#/breakouts">${ic('back')}Breakouts</button><div class="th1"><h1>Brands</h1><p><b>${ks.length}</b> brands we track</p></div>
     <div class="bar"><button class="chip fbtn ph-only" data-sheet="1">${ic('filt')}Filters${ch.length ? ' ' + ch.length : ''}</button>${ch.map(v => `<button class="chip on" data-rm="${S.f.btype.has(v) ? 'btype' : 'cat'}" data-v="${esc(v)}">${esc(v)}${ic('x')}</button>`).join('')}${sortCtl(BSORTS, S.bsort, 'bsort')}</div>
     ${ks.length ? `<div class="grid3">${ks.map((k, i) => { const b = BRANDS[k], s = st[k];
       return `<button class="bcd" data-go="#/brand/${k}"><div class="h"><span class="lg" style="background:${b.c}">${b.k}</span><div><b>${b.n}</b><small>#${i + 1} · ${b.cat} · ${b.t}</small></div></div>
@@ -661,13 +695,35 @@ function vDetail(idn) {
     </div></div>
     <div class="like"><h3>More like this</h3><div class="grid">${like.map(d => card(d)).join('')}</div></div>`;
 }
+const PLANS = [
+  {n:'Free', y:0, m:0, f:['30 breakouts to browse', 'Sorted by Breakout Score', 'First row of any filter or brand']},
+  {n:'Creator', y:29, m:36.25, f:['Every breakout and brand', 'Every sort and filter, including Recently added', 'Analyze any breakout', '50 scripts a month', 'Save breakouts to your Library']},
+  {n:'Pro', y:79, m:98.75, f:['Everything in Creator', '250 scripts a month']},
+];
+const WHY = {limit:["You've seen 30 free breakouts", 'There are more here, and new ones every day.'], sort:['Sort by anything on Creator and Pro', 'Free shows breakouts by Breakout Score. Recently added, most viewed, save rate and engagement come with a plan.'], gate:['See every breakout', 'Every brand and every filter, with Analyze and script.']};
+function vPlans() {
+  const [h, p] = WHY[S.payWhy] || ['Pick your plan', 'Every brand and every filter, with Analyze and script.'];
+  const top = DATA.slice().sort((a, b) => b.score - a.score).slice(0, 6);
+  return `<button class="bk" data-back="1">${ic('back')}Back</button>
+    <div class="pl-hd"><h1>${h}</h1><p>${p} <b class="num">${DATA.length}</b> breakouts across <b class="num">${Object.keys(BRANDS).length}</b> brands right now.</p></div>
+    <div class="pl-proof">${top.map(x => `<div style="background-image:url(img/${x.img}.jpg)"></div>`).join('')}</div>
+    <div class="pl-tg"><div><button class="${S.yearly ? 'on' : ''}" data-bill="y">Yearly<small>20% off</small></button><button class="${S.yearly ? '' : 'on'}" data-bill="m">Monthly</button></div></div>
+    <div class="pl-g">${PLANS.map(pl => { const pr = S.yearly ? pl.y : pl.m, cur = pl.n === 'Free' ? S.free : !S.free && pl.n === 'Pro';
+      return `<div class="pl-c ${pl.n === 'Creator' ? 'on' : ''}"><h3>${pl.n}</h3>
+        <div class="pr num">$${pr % 1 ? pr.toFixed(2) : pr}<small>/mo</small></div>
+        <div class="bl num">${pl.y ? (S.yearly ? '$' + pl.y * 12 + ' billed yearly' : 'billed monthly') : ''}</div>
+        <ul>${pl.f.map(t => `<li>${t}</li>`).join('')}</ul>
+        ${cur ? '<button class="btn o" disabled>Your plan</button>' : pl.n === 'Free' ? '<button class="btn o" data-back="1">Keep browsing free</button>' : `<button class="btn ${pl.n === 'Creator' ? 'p' : 'k'}" data-plan="${pl.n}">Get ${pl.n}</button>`}</div>`; }).join('')}</div>
+    ${S.free ? '<p class="pl-ft">Already a member? <button data-signin="1">Sign in</button></p>' : ''}
+    <span class="dvn">DEV: prices and script limits from the 30 Oct pricing. "Get" goes straight to checkout, so it's one click from the paywall.</span>`;
+}
 function vSaved() {
   const list = DATA.filter(x => S.saved.has(x.id));
   return `<div class="th1"><h1>Saved</h1><p>${list.length} saved breakouts</p></div>${list.length ? `<div class="grid">${list.map(x => card(x)).join('')}</div>` : `<div class="empty"><h2>Nothing saved yet</h2><p>Tap Save on any breakout.</p><button class="btn o" data-go="#/breakouts">Browse breakouts</button></div>`}`;
 }
 
 // ---------- render ----------
-const viewHtml = r => r.p === 'brands' ? vBrands() : r.p === 'brand' ? vBrand(r.a) : r.p === 'b' ? vDetail(r.a) : r.p === 'saved' ? vSaved() : vFeed();
+const viewHtml = r => r.p === 'plans' ? vPlans() : r.p === 'brands' ? vBrands() : r.p === 'brand' ? vBrand(r.a) : r.p === 'b' ? vDetail(r.a) : r.p === 'saved' ? vSaved() : vFeed();
 let lastRoute = '';
 function render() {
   const r = route();
@@ -719,17 +775,19 @@ document.addEventListener('click', e => {
   if (d.rm) { if (d.rm === 'q') { S.q = ''; $('q').value = ''; } else if (d.rm === 'rv') S.r.v = 0; else if (d.rm === 'rl') { S.r.lo = 0; S.r.hi = LT; } else S.f[d.rm].delete(d.v); S.shown = 10; S.lm = 0; return render(); }
   if (d.clear) { resetF(); return render(); }
   if (d.sortopen) { S.sortOpen = S.sortOpen === d.sortopen ? false : d.sortopen; return render(); }
-  if (d.lock) { S.sortOpen = false; render(); return openModal(payHtml('Sort by anything on Creator and Pro', 'Free shows breakouts by Breakout Score. Most viewed, save rate, engagement and newest on TikTok come with a plan.')); }
-  if (d.sort) { S.sort = d.sort; S.sortOpen = false; S.shown = 10; S.lm = 0; return render(); }
+  if (d.lock) { S.sortOpen = false; S.payWhy = 'sort'; return go('#/plans'); }
+  if (d.sort) { if (d.sort === 'added') S.newSeen = true; S.sort = d.sort; S.sortOpen = false; S.shown = 10; S.lm = 0; return render(); }
   if (d.bsort) { S.bsort = d.bsort; S.sortOpen = false; return render(); }
   if (d.more) {
-    if (S.free && S.lm >= 2) return openModal(payHtml("You've seen 30 free breakouts", 'There are more here, and new ones every day.'));
+    if (S.free && S.lm >= 2) { S.payWhy = 'limit'; return go('#/plans'); }
     S.shown += PAGE; S.lm++; return render();
   }
-  if (d.pay) return openModal(payHtml('See every breakout', 'Every brand and every filter, with Analyze and script.'));
+  if (d.pay) { S.payWhy = 'gate'; return go('#/plans'); }
+  if (d.bill) { S.yearly = d.bill === 'y'; return render(); }
+  if (d.plan) return toast('Goes to checkout for ' + d.plan + ', same as today');
   if (d.analyze) { if (S.free) return openModal(signupHtml); return toast('Opens Analyze and script, same flow as today'); }
   if (d.signup) return openModal(signupHtml);
-  if (d.signin) { closeAll(); S.free = false; render(); return toast('Signed in as a Pro member'); }
+  if (d.signin) { closeAll(); S.free = false; if (route().p === 'plans') { history.length > 1 ? history.back() : go('#/breakouts'); } else render(); return toast('Signed in as a Pro member'); }
   if (d.save) { if (S.free) return openModal(signupHtml); const n = +d.save; S.saved.has(n) ? S.saved.delete(n) : S.saved.add(n); render(); return toast(S.saved.has(n) ? 'Saved to your Library' : 'Removed from your Library'); }
   if (d.copy) { const x = DATA.find(y => y.id === +d.copy); navigator.clipboard?.writeText(slides(x).map((s, i) => (i + 1) + '. ' + s).join('\n')).catch(() => {}); return toast('Slide text copied'); }
   if (d.slide) { S.slide = Math.max(0, S.slide + +d.slide); return render(); }
