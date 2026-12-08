@@ -488,6 +488,7 @@ function results(list, brandPage) {
   }
   if (S.free && limited(brandPage)) {
     const first = list.slice(0, c), rest = list.slice(c, c * 3);
+    if (rest.length % c) rest.push(...DATA.filter(x => !list.includes(x)).slice(0, c - rest.length % c)); // blurred filler keeps the row full
     const what = brandPage ? `all ${list.length} ${BRANDS[brandPage].s} breakouts` : `all ${list.length} matches`;
     return `<div class="grid">${first.map(x => card(x)).join('')}</div>
       ${rest.length ? `<div class="lock-wrap"><div class="grid blur">${rest.map(x => card(x)).join('')}</div>
