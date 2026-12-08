@@ -364,7 +364,7 @@ for (const [k, b] of Object.entries(BRANDS)) {
     const car = rnd() < .42;
     const fol = Math.round(1 + rnd() * rnd() * 120) * 1000 + Math.round(rnd() * 900) * 1;
     const mult = 2 + Math.round(rnd() * rnd() * 60);
-    const usual = Math.max(800, Math.round(fol * (.3 + rnd() * .9)));
+    const usual = Math.max(800, Math.round(fol * (.3 + rnd() * .9))) * (id % 11 === 5 ? 12 : 1);
     const views = usual * mult;
     const added = Math.floor(rnd() * rnd() * 40);
     const posted = added + 2 + Math.floor(rnd() * 20);
@@ -372,7 +372,7 @@ for (const [k, b] of Object.entries(BRANDS)) {
       who:'@' + pick(['glow','study','softfocus','snacks','lingo','cleanlabel','design','nurse','maya','itsjen','dani','sam','kai','liv']) + pick(['withnia','.ugc','.kai','withsam','.lou','.liv','withkat','.glow','beautyy','.does.ugc','.creates','films']),
       fol, usual, views, mult, score: Math.min(99, 40 + Math.round(mult * .9 + rnd() * 12)),
       save: +(1 + rnd() * 6).toFixed(1), eng: +(3 + rnd() * 12).toFixed(1), added, posted,
-      hook: pick(HOOKT), style: car ? 'Photo carousel' : pick(STYLES.slice(1)), dur: 9 + Math.floor(rnd() * 40)});
+      hook: pick(HOOKT), style: car ? 'Photo carousel' : pick(STYLES.slice(1)), dur: 6 + Math.floor(rnd() ** 2 * 100)});
   }
 }
 const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
@@ -389,7 +389,8 @@ const FGROUPS = [
   {k:'brand', t:'Brand', opts:Object.keys(BRANDS).map(k => [k, x => x.b === k])},
   {k:'hook', t:'Hook type', dev:1, opts:HOOKT.map(h => [h, x => x.hook === h])},
   {k:'style', t:'Style', opts:STYLES.map(s => [s, x => x.style === s])},
-  {k:'views', t:'Views', opts:[['100K+', x => x.views >= 1e5], ['1M+', x => x.views >= 1e6], ['5M+', x => x.views >= 5e6]]},
+  {k:'views', t:'Views', one:1, opts:[['100K+', x => x.views >= 1e5], ['1M+', x => x.views >= 1e6], ['10M+', x => x.views >= 1e7]]},
+  {k:'len', t:'Length', one:1, opts:[['Up to 15s', x => !x.car && x.dur <= 15], ['15–30s', x => !x.car && x.dur > 15 && x.dur <= 30], ['30–60s', x => !x.car && x.dur > 30 && x.dur <= 60], ['60s+', x => !x.car && x.dur > 60]]},
 ];
 const SORTS = [['score','Breakout Score'],['views','Most viewed'],['save','Best save rate'],['eng','Most engagement'],['posted','Newest on TikTok']];
 const SORTF = {added:(a,b)=>a.added-b.added||b.score-a.score, score:(a,b)=>b.score-a.score, views:(a,b)=>b.views-a.views, save:(a,b)=>b.save-a.save, eng:(a,b)=>b.eng-a.eng, posted:(a,b)=>a.posted-b.posted};
@@ -415,7 +416,7 @@ function matches(x, skip) {
   return true;
 }
 const limited = brandPage => brandPage || S.q || FGROUPS.some(g => !g.open && S.f[g.k].size);
-const activeChips = () => { const out = []; FGROUPS.forEach(g => S.f[g.k].forEach(v => out.push([g.k, v, g.k === 'brand' ? BRANDS[v].s : g.k === 'new' ? (v === 'This week' ? 'Added this week' : 'New since last visit') : v]))); if (S.q) out.push(['q', S.q, '"' + S.q + '"']); return out; };
+const activeChips = () => { const out = []; FGROUPS.forEach(g => S.f[g.k].forEach(v => out.push([g.k, v, g.k === 'brand' ? BRANDS[v].s : g.k === 'new' ? (v === 'This week' ? 'Added this week' : 'New since last visit') : g.k === 'views' ? v + ' views' : v]))); if (S.q) out.push(['q', S.q, '"' + S.q + '"']); return out; };
 
 // ---------- sidebar ----------
 function filterGroups(page, brandLocked) {
@@ -438,7 +439,8 @@ function filterGroups(page, brandLocked) {
     const ex = S.expand[g.k];
     const shown = ex ? opts : opts.slice(0, lim);
     h += `<div class="fs"><div class="hd">${g.t}${g.dev ? ' <span class="dev">DEV: NEEDED? LOW PRIO</span>' : ''}</div>`;
-    h += shown.map(([v, n]) => `<button class="fi ${S.f[g.k].has(v) ? 'on' : ''}" data-f="${g.k}" data-v="${esc(v)}">${g.k === 'brand' ? `<span class="lg" style="background:${BRANDS[v].c}">${BRANDS[v].k}</span>` : '<i class="ck"></i>'}${g.k === 'brand' ? BRANDS[v].s : v}<span class="num">${n}</span></button>`).join('');
+    if (g.one) h += `<button class="fi ${S.f[g.k].size ? '' : 'on'}" data-f="${g.k}" data-v="Any"><i class="rd"></i>Any<span class="num">${base.length}</span></button>`;
+    h += shown.map(([v, n]) => `<button class="fi ${S.f[g.k].has(v) ? 'on' : ''}" data-f="${g.k}" data-v="${esc(v)}">${g.k === 'brand' ? `<span class="lg" style="background:${BRANDS[v].c}">${BRANDS[v].k}</span>` : g.one ? '<i class="rd"></i>' : '<i class="ck"></i>'}${g.k === 'brand' ? BRANDS[v].s : v}<span class="num">${n}</span></button>`).join('');
     if (opts.length > lim) h += `<button class="more" data-exp="${g.k}">${ic(ex ? 'up' : 'down')}${ex ? 'Show less' : 'Show ' + (opts.length - lim) + ' more'}</button>`;
     h += `</div>`;
   }
@@ -610,7 +612,7 @@ document.addEventListener('click', e => {
   if (d.toast) { closeAll(); return toast(d.toast); }
   if (d.go) { closeAll(); if (d.go.startsWith('#/brand') || d.go === '#/brands' || d.go === '#/breakouts') { S.shown = 10; S.lm = 0; } if (d.go === '#/breakouts' && route().p === 'brand') S.f.brand = new Set(); return go(d.go); }
   if (d.back) { history.length > 1 ? history.back() : go('#/breakouts'); return; }
-  if (d.f) { const s = S.f[d.f]; s.has(d.v) ? s.delete(d.v) : s.add(d.v); S.shown = 10; S.lm = 0;
+  if (d.f) { const s = S.f[d.f]; if (FGROUPS.find(g => g.k === d.f)?.one) { s.clear(); if (d.v !== 'Any') s.add(d.v); } else s.has(d.v) ? s.delete(d.v) : s.add(d.v); S.shown = 10; S.lm = 0;
     if (['b','saved'].includes(route().p)) { go('#/breakouts'); return; } return render(); }
   if (d.exp) { S.expand[d.exp] = !S.expand[d.exp]; return render(); }
   if (d.rm) { if (d.rm === 'q') { S.q = ''; $('q').value = ''; } else S.f[d.rm].delete(d.v); S.shown = 10; S.lm = 0; return render(); }
