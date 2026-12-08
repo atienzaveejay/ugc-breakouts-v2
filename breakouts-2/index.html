@@ -136,6 +136,33 @@ button.bo:hover{box-shadow:0 0 0 3px var(--coral)}
 .bo .ft b{display:block;font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bo .ft small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lg{border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;letter-spacing:-.02em;flex:none}
+.lc{position:relative;background:#fff;border:1.5px solid var(--hair);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;min-width:0}
+.lc:hover{box-shadow:0 0 0 2px var(--coral)}
+.lc-vid{aspect-ratio:4/5;background:#d9d2cc center/cover;position:relative}
+.lc-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#2b2523;border:2.5px solid #fff;display:grid;place-items:center}
+.lc-play .ic{width:17px;height:17px;fill:#fff;stroke:none;margin-left:2px}
+.lc-dur{position:absolute;right:8px;bottom:8px;background:rgba(23,19,18,.72);color:#fff;border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:4px}
+.lc-dur .ic{width:12px;height:12px}
+.lc-bk{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:11px;background:rgba(60,52,48,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center}
+.lc-bk .ic{width:17px;height:17px}.lc-bk.on{background:var(--red)}.lc-bk.on .ic{fill:#fff}
+.lc-new{position:absolute;left:8px;top:8px;background:#fff;color:var(--teal);font-weight:800;font-size:10.5px;letter-spacing:.04em;padding:3px 7px;border-radius:6px}
+.lc-stats{display:flex;padding:10px 0 9px 12px}
+.lc-sc{display:flex;flex-direction:column;gap:1px;padding-right:10px}
+.lc-sc b{color:var(--teal);font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.lc-sc small{color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.08em}
+.lc-sc em{font-style:normal;font-size:11.5px;font-weight:650;margin-top:3px;white-space:nowrap}
+.lc-st{border-left:1.5px solid var(--hair);padding:0 10px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.lc-st b{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700}
+.lc-st b .ic{width:13px;height:13px;color:var(--mid);flex:none}
+.lc-st small{font-size:9.5px;letter-spacing:.06em;color:var(--mid);font-weight:700}
+.lc-body{border-top:1.5px solid var(--hair);padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lc-br{display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px;min-width:0}
+.lc-br .lg{width:20px;height:20px;font-size:8px;border-radius:5px;flex:none}
+.lc-br b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-meta{margin:0;color:var(--mid);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lc-meta b{color:var(--ink);font-weight:600}
+.lc-hook{margin:0;font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lc-cta{margin-top:auto;min-height:36px;border-radius:11px;background:var(--teal-soft);border:1.5px solid #A9D6D6;color:var(--teal);font-weight:750;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+.lc-cta .ic{width:14px;height:14px}
 .lock-wrap{position:relative;margin-top:14px}
 .blur{filter:blur(7px);opacity:.75;pointer-events:none;user-select:none}
 .gate{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:5;background:#fff;border-radius:14px;box-shadow:0 14px 44px rgba(42,35,33,.22);padding:20px 22px;text-align:center;width:min(440px,92%)}
@@ -269,6 +296,8 @@ button.bo:hover{box-shadow:0 0 0 3px var(--coral)}
   .view{padding:14px 14px 40px}
   .th1 h1{font-size:24px}
   .grid,.like .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lc{border-radius:14px}.lc-sc b{font-size:23px}.lc-sc em{font-size:10.5px}.lc-st b{font-size:13px}.lc-st b .ic{display:none}.lc-stats{padding:8px 0 8px 10px}.lc-st{padding:0 8px}
+  .lc-body{padding:9px 10px 10px}.lc-hook{font-size:13px}.lc-play{width:38px;height:38px}.lc-cta{font-size:12px;min-height:34px}
   .grid3{grid-template-columns:minmax(0,1fr)}
   .bo .hk{font-size:13.5px}
   .bo .ft .lg{width:24px;height:24px;font-size:9.5px}
@@ -513,11 +542,18 @@ function renderSide(r) {
 }
 
 // ---------- cards ----------
-const card = x => { const b = BRANDS[x.b]; return `<button class="bo" style="background-image:url(img/${x.img}.jpg)" data-go="#/b/${x.id}">
-  <span class="tl num">${ic('eye')}${fmt(x.views)}</span><span class="mx num">${x.mult}x</span>
-  ${x.car ? `<span class="car">${ic('car')}${x.car}</span>` : ''}${isNew(x) ? '<span class="new">NEW</span>' : ''}
-  <span class="hk">${esc(x.q)}</span>
-  <span class="ft"><span class="lg" style="background:${b.c}">${b.k}</span><div><b>${b.s}</b><small>${x.who} · ${fmt(x.fol)}</small></div></span></button>`; };
+// live Breakouts card (r4c on ugcbreakouts.com), scaled for 5 across
+const mmss = d => Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0');
+const card = x => { const b = BRANDS[x.b]; return `<article class="lc" data-go="#/b/${x.id}">
+  <div class="lc-vid" style="background-image:url(img/${x.img}.jpg)">${isNew(x) ? '<span class="lc-new">NEW</span>' : ''}
+    ${x.car ? `<span class="lc-dur">${ic('car')}${x.car} slides</span>` : `<span class="lc-play">${ic('play')}</span><span class="lc-dur">${mmss(x.dur)}</span>`}
+    <button class="lc-bk ${S.saved.has(x.id) ? 'on' : ''}" data-save="${x.id}" aria-label="Save">${ic('save')}</button></div>
+  <div class="lc-stats"><div class="lc-sc"><b class="num">${x.score}</b><small>SCORE</small><em>${x.mult}x their usual</em></div>
+    <div class="lc-st"><b class="num">${ic('eye')}${fmt(x.views)}</b><small>VIEWS</small></div></div>
+  <div class="lc-body"><p class="lc-br"><span class="lg" style="background:${b.c}">${b.k}</span><b>${b.s}</b></p>
+    <p class="lc-meta"><b>${x.who}</b> · ${fmt(x.fol)} followers</p>
+    <p class="lc-hook">“${esc(x.q)}”</p>
+    <button class="lc-cta" data-analyze="${x.id}">${ic('search')}Analyze video</button></div></article>`; };
 
 function sortCtl(list, cur, attr) {
   const t = list.find(s => s[0] === cur)[1];
