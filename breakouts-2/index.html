@@ -107,6 +107,9 @@ button.bo:hover{box-shadow:0 0 0 3px var(--coral)}
 .bo .tl{position:absolute;left:8px;top:8px;z-index:2;display:flex;align-items:center;gap:4px;color:#fff;font-weight:800;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .bo .tl .ic{width:15px;height:15px}
 .bo .mx{position:absolute;right:8px;top:8px;z-index:2;background:var(--coral);color:#fff;font-weight:800;font-size:12.5px;padding:2px 7px;border-radius:5px}
+.th1 .nn{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:6px 12px;border-radius:99px;border:1.5px solid var(--teal);color:var(--teal);font-size:13px;font-weight:600;background:#fff}
+.th1 .nn i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.th1 .nn.on{background:var(--teal);color:#fff}.th1 .nn.on i{background:#fff}
 .bo .new{position:absolute;right:8px;top:34px;z-index:2;background:#fff;color:var(--teal);font-weight:800;font-size:10.5px;padding:2px 6px;border-radius:4px}
 .bo .car{position:absolute;left:8px;top:32px;z-index:2;background:rgba(23,19,18,.72);color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;display:flex;align-items:center;gap:3px}
 .bo .car .ic{width:12px;height:12px}
@@ -376,7 +379,10 @@ const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, 
 const ago = d => d === 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
 
 // ---------- state ----------
+const LAST = 2; // prototype: last visit was 2 days ago
+const isNew = x => x.added < LAST;
 const FGROUPS = [
+  {k:'new', t:'Added', opts:[['Since your last visit', isNew], ['This week', x => x.added < 7]]},
   {k:'type', t:'Post type', open:1, opts:[['Videos', x => !x.car], ['Carousels', x => !!x.car]]},
   {k:'btype', t:'Brand type', open:1, opts:[['Apps', x => BRANDS[x.b].t === 'App'], ['Products', x => BRANDS[x.b].t === 'Product']]},
   {k:'cat', t:'Category', open:1, opts:[...new Set(Object.values(BRANDS).map(b => b.cat))].map(c => [c, x => BRANDS[x.b].cat === c])},
@@ -385,10 +391,10 @@ const FGROUPS = [
   {k:'style', t:'Style', opts:STYLES.map(s => [s, x => x.style === s])},
   {k:'views', t:'Views', opts:[['100K+', x => x.views >= 1e5], ['1M+', x => x.views >= 1e6], ['5M+', x => x.views >= 5e6]]},
 ];
-const SORTS = [['added','Recently added'],['score','Breakout Score'],['views','Most viewed'],['save','Best save rate'],['eng','Most engagement'],['posted','Newest on TikTok']];
+const SORTS = [['score','Breakout Score'],['views','Most viewed'],['save','Best save rate'],['eng','Most engagement'],['posted','Newest on TikTok']];
 const SORTF = {added:(a,b)=>a.added-b.added||b.score-a.score, score:(a,b)=>b.score-a.score, views:(a,b)=>b.views-a.views, save:(a,b)=>b.save-a.save, eng:(a,b)=>b.eng-a.eng, posted:(a,b)=>a.posted-b.posted};
 const BSORTS = [['most','Most breakouts'],['views','Most viewed'],['median','Highest median views'],['added','Recently added']];
-const S = {free:false, f:{}, q:'', sort:'added', bsort:'most', shown:10, lm:0, saved:new Set(), sortOpen:false, expand:{}, slide:0};
+const S = {free:false, f:{}, q:'', sort:'score', bsort:'most', shown:10, lm:0, saved:new Set(), sortOpen:false, expand:{}, slide:0};
 const resetF = () => { S.f = {}; FGROUPS.forEach(g => S.f[g.k] = new Set()); S.q = ''; $('q').value = ''; S.shown = 10; S.lm = 0; };
 resetF();
 const PAGE = 10;
@@ -409,7 +415,7 @@ function matches(x, skip) {
   return true;
 }
 const limited = brandPage => brandPage || S.q || FGROUPS.some(g => !g.open && S.f[g.k].size);
-const activeChips = () => { const out = []; FGROUPS.forEach(g => S.f[g.k].forEach(v => out.push([g.k, v, g.k === 'brand' ? BRANDS[v].s : v]))); if (S.q) out.push(['q', S.q, '"' + S.q + '"']); return out; };
+const activeChips = () => { const out = []; FGROUPS.forEach(g => S.f[g.k].forEach(v => out.push([g.k, v, g.k === 'brand' ? BRANDS[v].s : g.k === 'new' ? (v === 'This week' ? 'Added this week' : 'New since last visit') : v]))); if (S.q) out.push(['q', S.q, '"' + S.q + '"']); return out; };
 
 // ---------- sidebar ----------
 function filterGroups(page, brandLocked) {
@@ -449,9 +455,9 @@ function renderSide(r) {
 }
 
 // ---------- cards ----------
-const card = (x, newTag) => { const b = BRANDS[x.b]; return `<button class="bo" style="background-image:url(img/${x.img}.jpg)" data-go="#/b/${x.id}">
+const card = x => { const b = BRANDS[x.b]; return `<button class="bo" style="background-image:url(img/${x.img}.jpg)" data-go="#/b/${x.id}">
   <span class="tl num">${ic('eye')}${fmt(x.views)}</span><span class="mx num">${x.mult}x</span>
-  ${x.car ? `<span class="car">${ic('car')}${x.car}</span>` : ''}${newTag && x.added <= 1 ? '<span class="new">NEW</span>' : ''}
+  ${x.car ? `<span class="car">${ic('car')}${x.car}</span>` : ''}${isNew(x) ? '<span class="new">NEW</span>' : ''}
   <span class="hk">${esc(x.q)}</span>
   <span class="ft"><span class="lg" style="background:${b.c}">${b.k}</span><div><b>${b.s}</b><small>${x.who} · ${fmt(x.fol)}</small></div></span></button>`; };
 
@@ -487,13 +493,17 @@ function results(list, brandPage) {
   const shown = list.slice(0, S.shown);
   let lm = '';
   if (list.length > S.shown) lm = `<div class="lm"><button class="btn o" data-more="1">Load more</button>${S.free ? `<small>Free: page ${S.lm + 1} of 3</small>` : `<small>${S.shown} of ${list.length}</small>`}</div>`;
-  return `<div class="grid">${shown.map(x => card(x, S.sort === 'added')).join('')}</div>${lm}`;
+  return `<div class="grid">${shown.map(x => card(x)).join('')}</div>${lm}`;
 }
 
 // ---------- views ----------
+function newNudge() {
+  const n = DATA.filter(isNew).length, on = S.f.new.has('Since your last visit');
+  return `<button class="nn ${on ? 'on' : ''}" data-f="new" data-v="Since your last visit"><i></i><b class="num">${n}</b> new since your last visit${on ? ' · showing' : ''}</button>`;
+}
 function vFeed() {
   const list = DATA.filter(x => matches(x)).sort(SORTF[S.sort]);
-  return `${seg('feed')}<div class="th1"><h1>Breakouts</h1><p><b class="num">${list.length}</b> breakouts, each at least 2x the creator's usual views</p></div>
+  return `${seg('feed')}<div class="th1"><h1>Breakouts</h1><p><b class="num">${list.length}</b> breakouts, each at least 2x the creator's usual views</p>${newNudge()}</div>
     ${chipsBar(sortCtl(SORTS, S.sort, 'sort'))}${results(list)}`;
 }
 function brandStats(k) { const l = DATA.filter(x => x.b === k); const v = l.map(x => x.views).sort((a, b) => a - b);
@@ -606,7 +616,7 @@ document.addEventListener('click', e => {
   if (d.rm) { if (d.rm === 'q') { S.q = ''; $('q').value = ''; } else S.f[d.rm].delete(d.v); S.shown = 10; S.lm = 0; return render(); }
   if (d.clear) { resetF(); return render(); }
   if (d.sortopen) { S.sortOpen = S.sortOpen === d.sortopen ? false : d.sortopen; return render(); }
-  if (d.lock) { S.sortOpen = false; render(); return openModal(payHtml('Sort by anything on Creator and Pro', 'Free shows breakouts by Breakout Score. Recently added, most viewed, save rate and engagement come with a plan.')); }
+  if (d.lock) { S.sortOpen = false; render(); return openModal(payHtml('Sort by anything on Creator and Pro', 'Free shows breakouts by Breakout Score. Most viewed, save rate, engagement and newest on TikTok come with a plan.')); }
   if (d.sort) { S.sort = d.sort; S.sortOpen = false; S.shown = 10; S.lm = 0; return render(); }
   if (d.bsort) { S.bsort = d.bsort; S.sortOpen = false; return render(); }
   if (d.more) {
@@ -625,9 +635,9 @@ document.addEventListener('click', e => {
 $('sheetGo').onclick = () => closeAll();
 $('sheetClear').onclick = () => { resetF(); render(); };
 $('q').addEventListener('input', e => { S.q = e.target.value.trim(); S.shown = 10; S.lm = 0; if (route().p === 'b' || route().p === 'saved') location.hash = '#/breakouts'; else render(); });
-$('asPro').onclick = () => { S.free = false; S.sort = 'added'; S.shown = 10; S.lm = 0; render(); toast('Viewing as a Pro member'); };
+$('asPro').onclick = () => { S.free = false; S.sort = 'score'; S.shown = 10; S.lm = 0; render(); toast('Viewing as a Pro member'); };
 $('asFree').onclick = () => { S.free = true; S.sort = 'score'; S.shown = 10; S.lm = 0; render(); toast('Viewing as a free visitor with no email'); };
-$('reset').onclick = () => { resetF(); S.saved.clear(); S.expand = {}; S.free = false; S.sort = 'added'; S.bsort = 'most'; closeAll(); go('#/breakouts'); };
+$('reset').onclick = () => { resetF(); S.saved.clear(); S.expand = {}; S.free = false; S.sort = 'score'; S.bsort = 'most'; closeAll(); go('#/breakouts'); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); if (S.sortOpen) { S.sortOpen = false; render(); } } });
 addEventListener('hashchange', render);
 let lastCols = cols(); addEventListener('resize', () => { if (cols() !== lastCols) { lastCols = cols(); render(); } });
