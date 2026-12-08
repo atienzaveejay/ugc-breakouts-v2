@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UGCB Breakouts 2.0: clickable prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F2EE; --side:#FBF8F5; --ink:#171312; --mid:#6F6560; --soft:#9A908A; --hair:#E8E0D9; --line:#D6CDC5;
+  --coral:#FF4F5E; --red:#D8304A; --pink:#FFE4E6; --teal:#0B7B7F; --teal-soft:#E2F3F3; --gold:#F2C14E;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit}
+.num{font-variant-numeric:tabular-nums}
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* prototype bar */
+.pb{position:fixed;left:0;right:0;top:0;height:36px;z-index:50;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:12.5px}
+.pb b{font-weight:700}
+.pb .sp{color:#BDB3AC}
+.pb .tg{display:flex;background:#2E2725;border-radius:7px;padding:2px;margin-left:auto}
+.pb .tg button{height:26px;padding:0 10px;border-radius:5px;font-weight:700;font-size:12px;color:#BDB3AC}
+.pb .tg button.on{background:#fff;color:var(--ink)}
+.pb .rs{font-weight:700;color:#BDB3AC;font-size:12px}
+
+/* layout */
+.app{position:fixed;inset:36px 0 0 0;display:grid;grid-template-columns:64px 264px minmax(0,1fr)}
+.rail{background:#fff;border-right:1px solid var(--hair);display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:8px}
+.rail .a{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;color:var(--soft)}
+.rail .a.on{background:var(--pink);color:var(--red)}
+.rail .a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mk{width:34px;height:34px;border-radius:9px;background:var(--coral);display:grid;place-items:center;margin-bottom:12px;flex:none}
+.mk svg{width:19px;height:19px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.side{border-right:1px solid var(--hair);background:var(--side);overflow-y:auto;padding:18px 14px 40px}
+.side h2{margin:0 0 12px 8px;font-size:18px;letter-spacing:-.015em}
+.nv{display:flex;align-items:center;gap:9px;height:38px;width:100%;padding:0 10px;border-radius:8px;font-weight:600;font-size:14.5px;text-align:left}
+.nv .ic{width:17px;height:17px;color:var(--mid)}
+.nv span{margin-left:auto;color:var(--soft);font-size:13px}
+.nv.on{background:#fff;box-shadow:0 0 0 1px var(--hair)}
+.nv:hover{background:#fff}
+.fs{border-top:1px solid var(--hair);margin:10px 0 0;padding:10px 0 2px}
+.fs .hd{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--soft);margin:0 10px 4px;white-space:nowrap}
+.fi{display:flex;align-items:center;gap:9px;height:32px;width:100%;padding:0 10px;border-radius:7px;font-size:14px;text-align:left}
+.fi:hover{background:#F1EBE5}
+.fi>span:last-child{margin-left:auto;color:var(--soft);font-size:12.5px}
+.fi.on{background:var(--pink);color:var(--red);font-weight:700}
+.fi.on>span:last-child{color:var(--red)}
+.fi .ck{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center}
+.fi.on .ck{background:var(--red);border-color:var(--red)}
+.fi.on .ck::after{content:"";width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.fi .rd{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.fi.on .rd{border:5px solid var(--red)}
+.fi .lg{width:20px;height:20px;font-size:8.5px;border-radius:5px}
+.more{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;font-size:13.5px;color:var(--mid);font-weight:600}
+.more .ic{width:14px;height:14px}
+.dev{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#7A5B00;background:#FFF1C7;border:1px dashed #E2B53A;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.main{overflow-y:auto;position:relative}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px 28px;border-bottom:1px solid var(--hair);background:var(--paper)}
+.logo{display:flex;align-items:center;gap:7px;font-weight:700;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.logo b{color:var(--coral);font-weight:700}
+.logo .mk{width:26px;height:26px;border-radius:7px;margin:0}
+.logo .mk svg{width:15px;height:15px}
+.srch{flex:1;max-width:620px;display:flex;align-items:center;gap:10px;height:42px;background:#fff;border:1px solid var(--hair);border-radius:10px;padding:0 14px;color:var(--soft)}
+.srch input{border:0;outline:0;flex:1;min-width:0;background:none;font-size:14.5px;color:var(--ink)}
+.srch:focus-within{border-color:var(--ink)}
+.acct{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pro{height:32px;padding:0 11px;border-radius:7px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.pro svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2}
+.av{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.signin{height:34px;padding:0 14px;border-radius:17px;background:#E7E0D9;font-weight:700;font-size:14px;display:inline-flex;align-items:center}
+.join{height:34px;padding:0 14px;border-radius:17px;background:var(--red);color:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center}
+.view{padding:20px 28px 60px}
+.th1{display:flex;align-items:flex-end;gap:16px;margin:0 0 12px;flex-wrap:wrap}
+.th1 h1{margin:0;font-size:28px;letter-spacing:-.025em;line-height:1.1}
+.th1 p{margin:0 0 3px;color:var(--mid);font-size:14px}
+.th1 p b{color:var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.chip{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--hair);background:#fff;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .ic{width:14px;height:14px}
+.clr{font-size:13px;font-weight:700;color:var(--mid)}
+.srt{margin-left:auto;position:relative}
+.srt>button{height:36px;border:1px solid var(--hair);background:#fff;border-radius:9px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:13.5px;font-weight:600;color:var(--mid)}
+.srt>button b{color:var(--ink)}
+.srt>button .ic{width:15px;height:15px}
+.menu{position:absolute;right:0;top:42px;z-index:20;background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 0 1px var(--hair);padding:6px;width:270px}
+.menu button{display:flex;align-items:center;gap:8px;height:38px;width:100%;padding:0 10px;border-radius:7px;font-size:14px;font-weight:600;text-align:left}
+.menu button:hover{background:#F6F1EC}
+.menu button.on{background:var(--pink);color:var(--red)}
+.menu button.off{color:var(--soft)}
+.menu button .ic{margin-left:auto;width:14px;height:14px}
+.menu .ft{border-top:1px solid var(--hair);margin-top:4px;padding:8px 10px 4px;font-size:12px;color:var(--mid)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.bo{position:relative;border-radius:10px;overflow:hidden;background:#ccc center/cover;aspect-ratio:9/15;display:block;width:100%;text-align:left}
+.bo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 58%,rgba(0,0,0,.72))}
+button.bo:hover{box-shadow:0 0 0 3px var(--coral)}
+.bo .tl{position:absolute;left:8px;top:8px;z-index:2;display:flex;align-items:center;gap:4px;color:#fff;font-weight:800;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.bo .tl .ic{width:15px;height:15px}
+.bo .mx{position:absolute;right:8px;top:8px;z-index:2;background:var(--coral);color:#fff;font-weight:800;font-size:12.5px;padding:2px 7px;border-radius:5px}
+.bo .new{position:absolute;right:8px;top:34px;z-index:2;background:#fff;color:var(--teal);font-weight:800;font-size:10.5px;padding:2px 6px;border-radius:4px}
+.bo .car{position:absolute;left:8px;top:32px;z-index:2;background:rgba(23,19,18,.72);color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;display:flex;align-items:center;gap:3px}
+.bo .car .ic{width:12px;height:12px}
+.bo .hk{position:absolute;left:10px;right:10px;top:30%;z-index:2;text-align:center;color:#fff;font-weight:800;font-size:15px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 1px #000}
+.bo .ft{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;display:flex;align-items:center;gap:7px;color:#fff;min-width:0}
+.bo .ft .lg{width:28px;height:28px;font-size:10.5px;border-radius:7px;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
+.bo .ft div{min-width:0}
+.bo .ft b{display:block;font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bo .ft small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg{border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;letter-spacing:-.02em;flex:none}
+.lock-wrap{position:relative;margin-top:14px}
+.blur{filter:blur(7px);opacity:.75;pointer-events:none;user-select:none}
+.gate{position:absolute;left:50%;top:40px;transform:translateX(-50%);z-index:5;background:#fff;border-radius:14px;box-shadow:0 14px 44px rgba(42,35,33,.22);padding:20px 22px;text-align:center;width:min(440px,92%)}
+.gate h3{margin:0 0 5px;font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.gate p{margin:0 0 14px;color:var(--mid);font-size:14px}
+.gate small{display:block;margin-top:10px;color:var(--mid);font-size:12.5px}
+.gate small button{font-weight:700;color:var(--ink)}
+.btn{height:46px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15px;width:100%}
+.btn.p{background:var(--red);color:#fff}
+.btn.p:hover{background:#C02640}
+.btn.o{background:#fff;border:1px solid var(--hair)}
+.btn.k{background:var(--ink);color:#fff}
+.lm{display:flex;flex-direction:column;align-items:center;gap:6px;margin:22px 0 0}
+.lm .btn{width:220px}
+.lm small{color:var(--mid);font-size:12.5px}
+.empty{text-align:center;padding:60px 20px}
+.empty h2{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.empty p{margin:0 0 18px;color:var(--mid)}
+.empty .btn{width:260px;margin:0 auto 10px}
+
+/* brands */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bcd{background:#fff;border:1px solid var(--hair);border-radius:12px;overflow:hidden;text-align:left;display:block;width:100%}
+.bcd:hover{box-shadow:0 0 0 2px var(--coral)}
+.bcd .h{display:flex;align-items:center;gap:11px;padding:14px 14px 10px}
+.bcd .h .lg{width:42px;height:42px;font-size:15px;border-radius:10px}
+.bcd .h b{display:block;font-size:16.5px;line-height:1.2}
+.bcd .h small{display:block;font-size:13px;color:var(--mid)}
+.bcd .t3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 14px}
+.bcd .t3 div{aspect-ratio:3/4;border-radius:6px;background:#ccc center/cover}
+.bcd .n3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair);margin-top:12px}
+.bcd .n3 div{padding:10px 14px;font-size:12.5px;color:var(--mid);line-height:1.2}
+.bcd .n3 div+div{border-left:1px solid var(--hair)}
+.bcd .n3 b{display:block;font-size:18px;color:var(--ink);letter-spacing:-.02em}
+.bhd{display:flex;align-items:center;gap:16px;margin:0 0 16px;flex-wrap:wrap}
+.bhd .lg{width:64px;height:64px;font-size:22px;border-radius:14px}
+.bhd h1{margin:0;font-size:28px;letter-spacing:-.025em;line-height:1.1}
+.bhd small{display:block;color:var(--mid);font-size:14px;margin-top:3px}
+.bhd .st{margin-left:auto;display:flex;gap:28px}
+.bhd .st div{font-size:12.5px;color:var(--mid);font-weight:600;line-height:1.2}
+.bhd .st b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.02em}
+.bk{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mid);margin:0 0 12px}
+.bk:hover{color:var(--ink)}
+
+/* detail */
+.dd{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:start}
+.dd .bo{aspect-ratio:9/16;border-radius:14px}
+.dd .bo .hk{font-size:22px;top:26%}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:3}
+.play .ic{width:24px;height:24px;fill:var(--ink);stroke:none;margin-left:3px}
+.dots{position:absolute;left:0;right:0;bottom:56px;z-index:3;display:flex;justify-content:center;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff}
+.arrow{position:absolute;top:50%;z-index:3;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.arrow.l{left:10px}.arrow.r{right:10px}
+.hook{margin:0;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.hook small{display:block;font-size:12px;font-weight:800;color:var(--red);letter-spacing:.04em;margin-bottom:4px}
+.by{font-size:14px;color:var(--mid);margin-top:8px}
+.by b{color:var(--ink)}
+.by button{font-weight:700;color:var(--teal)}
+.perf{display:flex;gap:32px;margin:18px 0 0;padding:14px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);flex-wrap:wrap}
+.perf div{font-size:12.5px;color:var(--mid);font-weight:600;line-height:1.2}
+.perf b{display:block;font-size:26px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.perf .r b{color:var(--red)}
+.qrow{font-size:13.5px;color:var(--mid);margin:10px 0 0}
+.qrow b{color:var(--ink)}
+.tags{display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:4px;background:var(--teal-soft);color:var(--teal)}
+.copy{display:flex;align-items:center;justify-content:space-between;margin:20px 0 0}
+.copy b{font-size:15px}
+.lnk{font-size:14px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:5px}
+.lnk .ic{width:15px;height:15px}
+.sl{list-style:none;margin:8px 0 0;padding:0}
+.sl li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--hair);font-size:14.5px;line-height:1.35}
+.sl li i{font-style:normal;font-weight:800;color:var(--soft)}
+.sl li.h{font-weight:800}
+.sl li.h i{color:var(--red)}
+.acts{display:flex;gap:10px;margin:22px 0 0;flex-wrap:wrap}
+.acts .btn{width:auto;padding:0 22px}
+.acts .btn.saved{border-color:var(--ink)}
+.like{margin-top:30px}
+.like h3{margin:0 0 12px;font-size:18px;letter-spacing:-.015em}
+.like .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* modal + sheet + toast */
+.scrim{position:fixed;inset:0;background:rgba(23,19,18,.45);z-index:60;display:none}
+.scrim.on{display:block}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:26px 26px 22px;width:min(600px,94vw);display:none}
+.modal.on{display:block}
+.modal h2{margin:0 0 6px;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.modal p{margin:0 0 16px;color:var(--mid);font-size:14.5px}
+.modal .lk{width:46px;height:46px;border-radius:12px;background:var(--ink);display:grid;place-items:center;margin:0 0 14px}
+.modal .lk .ic{stroke:#fff;width:22px;height:22px}
+.modal .x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:var(--mid)}
+.modal .x:hover{background:#F3EEE9}
+.modal .alt{text-align:center;font-size:13.5px;color:var(--mid);margin-top:12px}
+.modal .alt button{font-weight:700;color:var(--ink)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.plan{border:1.5px solid var(--hair);border-radius:11px;padding:12px 14px;text-align:left}
+.plan.on{border-color:var(--red);background:#FFF5F6}
+.plan b{display:block;font-size:15px}
+.plan ul{margin:6px 0 0;padding:0 0 0 16px;font-size:12.5px;color:var(--mid)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;width:100%;border-radius:9px;border:1px solid var(--hair);font-weight:700;font-size:15px;margin:0 0 10px}
+.gbtn i{width:20px;height:20px;border-radius:50%;background:conic-gradient(#EA4335 0 25%,#FBBC05 0 50%,#34A853 0 75%,#4285F4 0)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:80;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* phone-only bits */
+.ph-only,.seg.ph-only,.chip.ph-only{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#E9E2DB;border-radius:9px;padding:3px;margin:0 0 12px;font-weight:700;font-size:14.5px}
+.seg button{height:34px;border-radius:7px;color:var(--mid)}
+.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.fbtn{border-color:var(--ink)!important;font-weight:700}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:16px 16px 0 0;max-height:88vh;display:none;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sheet.on{display:flex}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--hair);margin:10px auto 6px;flex:none}
+.sheet .sh{display:flex;align-items:center;justify-content:space-between;padding:0 16px 6px;flex:none}
+.sheet .sh h2{margin:0;font-size:20px}
+.sheet .sh button{font-size:14px;font-weight:700;color:var(--mid)}
+.sheet .sb{overflow-y:auto;padding:0 6px 10px;flex:1}
+.sheet .dock{padding:10px 16px 18px;border-top:1px solid var(--hair);flex:none}
+.bnav{display:none}
+
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr);bottom:64px}
+  .rail,.side{display:none}
+  .seg.ph-only{display:grid}
+  .chip.ph-only{display:inline-flex}
+  .top{padding:10px 14px;flex-wrap:wrap;gap:10px}
+  .top .srch{order:3;flex-basis:100%;max-width:none}
+  .view{padding:14px 14px 40px}
+  .th1 h1{font-size:24px}
+  .grid,.like .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .bo .hk{font-size:13.5px}
+  .bo .ft .lg{width:24px;height:24px;font-size:9.5px}
+  .bo .ft b{font-size:12px}
+  .dd{grid-template-columns:minmax(0,1fr)}
+  .dd .bo{max-height:70vh;aspect-ratio:auto;height:560px}
+  .hook{font-size:22px}
+  .perf{gap:20px}.perf b{font-size:21px}
+  .bhd .st{margin-left:0;width:100%}
+  .srt{margin-left:auto}
+  .bnav{display:grid;position:fixed;left:0;right:0;bottom:0;height:64px;z-index:30;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair);background:#fff}
+  .bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--soft);position:relative}
+  .bnav button.on{color:var(--ink)}
+  .bnav button.on::before{content:"";position:absolute;top:-1px;left:50%;width:28px;margin-left:-14px;height:3px;background:var(--coral)}
+  .bnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .modal{top:auto;bottom:0;transform:translateX(-50%);border-radius:16px 16px 0 0;width:100vw}
+  .plans{grid-template-columns:1fr}
+  .pb .sp{display:none}
+}
+</style>
+</head>
+<body>
+<div class="pb"><b>Prototype</b><span class="sp">Sample data. Click anything.</span><span class="sp">View as:</span>
+  <div class="tg"><button id="asPro">Pro member</button><button id="asFree">Free, no email</button></div>
+  <button class="rs" id="reset">Reset</button></div>
+
+<div class="app">
+  <nav class="rail"><span class="mk"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-7"/></svg></span>
+    <button class="a" data-toast="Home stays as it is today"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg></button>
+    <button class="a on" data-go="#/breakouts"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 3s1-4 1-7z"/></svg></button>
+    <button class="a" data-toast="Script writer stays as it is today"><svg viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/></svg></button>
+    <button class="a" data-go="#/saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+  </nav>
+  <aside class="side" id="side"></aside>
+  <div class="main" id="main">
+    <div class="top"><div class="logo"><span class="mk"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-7"/></svg></span>UGC <b>Breakouts</b></div>
+      <label class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search hooks, brands or #hashtags" autocomplete="off"></label>
+      <div class="acct" id="acct"></div></div>
+    <div class="view" id="view"></div>
+  </div>
+</div>
+<nav class="bnav" id="bnav">
+  <button data-toast="Home stays as it is today"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</button>
+  <button class="on" data-go="#/breakouts"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 3s1-4 1-7z"/></svg>Breakouts</button>
+  <button data-toast="Script writer stays as it is today"><svg viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/></svg>Script</button>
+  <button data-go="#/saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Library</button>
+</nav>
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="sh"><h2>Filters</h2><button id="sheetClear">Clear all</button></div><div class="sb" id="sheetBody"></div><div class="dock"><button class="btn p" id="sheetGo">Show results</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- icons ----------
+const IC = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', back:'<path d="m15 18-6-6 6-6"/>', next:'<path d="m9 6 6 6-6 6"/>',
+  down:'<path d="m6 9 6 6 6-6"/>', up:'<path d="m6 15 6-6 6 6"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>', filt:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+  sort:'<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>', play:'<path d="M6 4l14 8-14 8z"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
+  car:'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M19 7v10M22 9v6"/>', spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 3s1-4 1-7z"/>',
+  store:'<path d="M4 9h16l-1-5H5zM5 9v11h14V9M9 20v-6h6v6"/>', save:'<path d="M6 3h12v18l-6-4-6 4z"/>'
+};
+const ic = k => `<svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg>`;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- sample data ----------
+const IMGS = ['oil','neon','flatlay','tripod','bands','brushes','fries','face','closet','palette'];
+const BRANDS = {
+  elf:{n:'e.l.f. Cosmetics', s:'e.l.f.', k:'e.l.f', c:'#171312', cat:'Beauty', t:'Product', h:'@elfcosmetics'},
+  boj:{n:'Beauty of Joseon', s:'Beauty of Joseon', k:'BoJ', c:'#8C6A4F', cat:'Skincare', t:'Product', h:'@beautyofjoseon'},
+  medi:{n:'Medicube', s:'Medicube', k:'M', c:'#3A3A3A', cat:'Skincare', t:'Product', h:'@medicube_global'},
+  tree:{n:'Tree Hut', s:'Tree Hut', k:'TH', c:'#7A4A2E', cat:'Body care', t:'Product', h:'@treehutshea'},
+  poppi:{n:'Poppi', s:'Poppi', k:'P', c:'#E8417A', cat:'Food & drink', t:'Product', h:'@drinkpoppi'},
+  yeti:{n:'Yeti', s:'Yeti', k:'Y', c:'#2B5C78', cat:'Home & lifestyle', t:'Product', h:'@yeti'},
+  rhode:{n:'Rhode', s:'Rhode', k:'r', c:'#B89A85', cat:'Beauty', t:'Product', h:'@rhode'},
+  notion:{n:'Notion', s:'Notion', k:'N', c:'#2F2F2F', cat:'AI & productivity', t:'App', h:'@notionhq'},
+  canva:{n:'Canva', s:'Canva', k:'C', c:'#00A4B4', cat:'Creative tools', t:'App', h:'@canva'},
+  capcut:{n:'CapCut', s:'CapCut', k:'Cc', c:'#111111', cat:'Creative tools', t:'App', h:'@capcut'},
+  duo:{n:'Duolingo', s:'Duolingo', k:'D', c:'#58A700', cat:'Education', t:'App', h:'@duolingo'},
+  yuka:{n:'Yuka', s:'Yuka', k:'Yu', c:'#E8742E', cat:'Health & fitness', t:'App', h:'@yukaapp'},
+  life:{n:'Life360', s:'Life360', k:'L', c:'#6B4EE6', cat:'Family', t:'App', h:'@life360'},
+  spotify:{n:'Spotify', s:'Spotify', k:'S', c:'#1DB954', cat:'Music', t:'App', h:'@spotify'},
+};
+const HOOKS = {
+  Product:[
+    'I tested the viral {b} for a full work day','Drugstore dupes that beat my $60 kit','Half my face has {b}. Guess which half',
+    'Things I stopped buying after turning 30','Ranking every {b} so you don’t have to','POV: your {b} order finally came',
+    'I didn’t believe the hype until day 3','My whole routine costs less than one luxury cream','What $40 at Target actually gets you',
+    'The one thing I repurchase every month','Nobody talks about this part of {b}','5 products I would buy again tomorrow'],
+  App:[
+    'POV: you finally understand {b}','My 2027 planner is free and it lives in {b}','Day 412 of {b} and I still use it daily',
+    'I scanned everything in my pantry. Big mistake','5 apps I use every single day','Apps on my phone that feel illegal to know',
+    'I stopped paying for 3 apps because of {b}','How I edit a week of videos in one night','The setting nobody turns on in {b}',
+    'Apps I recommend to every new creator','{b} did this in 10 seconds','I let {b} plan my whole week'],
+};
+const HOOKT = ['Showcase','Listicle','Review','Tutorial','Relatable meme','Before and after','Skit','Results'];
+const STYLES = ['Photo carousel','Talking head','Text overlay','Screen recording','Voiceover + B-roll','Trending audio'];
+const SLIDE_LINES = ['Here is why it works','Step 1: the setup I use','The part that surprised me','What it costs vs the original','How long it actually lasted','Who it is for','The one thing I would change','Final verdict'];
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const DATA = []; let id = 0;
+for (const [k, b] of Object.entries(BRANDS)) {
+  const n = 5 + Math.floor(rnd() * 5);
+  const pool = HOOKS[b.t].slice();
+  for (let i = 0; i < n; i++) {
+    const q = pool.splice(Math.floor(rnd() * pool.length), 1)[0].replace('{b}', b.s);
+    const car = rnd() < .42;
+    const fol = Math.round(1 + rnd() * rnd() * 120) * 1000 + Math.round(rnd() * 900) * 1;
+    const mult = 2 + Math.round(rnd() * rnd() * 60);
+    const usual = Math.max(800, Math.round(fol * (.3 + rnd() * .9)));
+    const views = usual * mult;
+    const added = Math.floor(rnd() * rnd() * 40);
+    const posted = added + 2 + Math.floor(rnd() * 20);
+    DATA.push({id:++id, b:k, q, car: car ? 4 + Math.floor(rnd() * 5) : 0, img: IMGS[(id * 3 + i) % IMGS.length],
+      who:'@' + pick(['glow','study','softfocus','snacks','lingo','cleanlabel','design','nurse','maya','itsjen','dani','sam','kai','liv']) + pick(['withnia','.ugc','.kai','withsam','.lou','.liv','withkat','.glow','beautyy','.does.ugc','.creates','films']),
+      fol, usual, views, mult, score: Math.min(99, 40 + Math.round(mult * .9 + rnd() * 12)),
+      save: +(1 + rnd() * 6).toFixed(1), eng: +(3 + rnd() * 12).toFixed(1), added, posted,
+      hook: pick(HOOKT), style: car ? 'Photo carousel' : pick(STYLES.slice(1)), dur: 9 + Math.floor(rnd() * 40)});
+  }
+}
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
+const ago = d => d === 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
+
+// ---------- state ----------
+const FGROUPS = [
+  {k:'type', t:'Post type', open:1, opts:[['Videos', x => !x.car], ['Carousels', x => !!x.car]]},
+  {k:'btype', t:'Brand type', open:1, opts:[['Apps', x => BRANDS[x.b].t === 'App'], ['Products', x => BRANDS[x.b].t === 'Product']]},
+  {k:'cat', t:'Category', open:1, opts:[...new Set(Object.values(BRANDS).map(b => b.cat))].map(c => [c, x => BRANDS[x.b].cat === c])},
+  {k:'brand', t:'Brand', opts:Object.keys(BRANDS).map(k => [k, x => x.b === k])},
+  {k:'hook', t:'Hook type', dev:1, opts:HOOKT.map(h => [h, x => x.hook === h])},
+  {k:'style', t:'Style', opts:STYLES.map(s => [s, x => x.style === s])},
+  {k:'views', t:'Views', opts:[['100K+', x => x.views >= 1e5], ['1M+', x => x.views >= 1e6], ['5M+', x => x.views >= 5e6]]},
+];
+const SORTS = [['added','Recently added'],['score','Breakout Score'],['views','Most viewed'],['save','Best save rate'],['eng','Most engagement'],['posted','Newest on TikTok']];
+const SORTF = {added:(a,b)=>a.added-b.added||b.score-a.score, score:(a,b)=>b.score-a.score, views:(a,b)=>b.views-a.views, save:(a,b)=>b.save-a.save, eng:(a,b)=>b.eng-a.eng, posted:(a,b)=>a.posted-b.posted};
+const BSORTS = [['most','Most breakouts'],['views','Most viewed'],['median','Highest median views'],['added','Recently added']];
+const S = {free:false, f:{}, q:'', sort:'added', bsort:'most', shown:10, lm:0, saved:new Set(), sortOpen:false, expand:{}, slide:0};
+const resetF = () => { S.f = {}; FGROUPS.forEach(g => S.f[g.k] = new Set()); S.q = ''; $('q').value = ''; S.shown = 10; S.lm = 0; };
+resetF();
+const PAGE = 10;
+const cols = () => matchMedia('(max-width:900px)').matches ? 2 : 5;
+
+// ---------- routing ----------
+const route = () => { const h = location.hash.replace(/^#\/?/, '').split('/'); return {p: h[0] || 'breakouts', a: h[1]}; };
+const go = h => { if (location.hash === h) render(); else location.hash = h; };
+
+// ---------- filtering ----------
+function matches(x, skip) {
+  for (const g of FGROUPS) {
+    if (g.k === skip) continue;
+    const sel = S.f[g.k]; if (!sel.size) continue;
+    if (!g.opts.some(([v, fn]) => sel.has(v) && fn(x))) return false;
+  }
+  if (S.q) { const q = S.q.toLowerCase(); const b = BRANDS[x.b]; if (!(x.q.toLowerCase().includes(q) || b.n.toLowerCase().includes(q) || x.who.includes(q))) return false; }
+  return true;
+}
+const limited = brandPage => brandPage || S.q || FGROUPS.some(g => !g.open && S.f[g.k].size);
+const activeChips = () => { const out = []; FGROUPS.forEach(g => S.f[g.k].forEach(v => out.push([g.k, v, g.k === 'brand' ? BRANDS[v].s : v]))); if (S.q) out.push(['q', S.q, '"' + S.q + '"']); return out; };
+
+// ---------- sidebar ----------
+function filterGroups(page, brandLocked) {
+  let h = '';
+  if (page === 'brands') {
+    h += `<div class="fs"><div class="hd">Sort by</div>${BSORTS.map(([k, t]) => `<button class="fi ${S.bsort === k ? 'on' : ''}" data-bsort="${k}"><i class="rd"></i>${t}<span></span></button>`).join('')}</div>`;
+    for (const gk of ['btype', 'cat']) {
+      const g = FGROUPS.find(x => x.k === gk);
+      h += `<div class="fs"><div class="hd">${g.t}</div>${g.opts.map(([v]) => { const n = Object.values(BRANDS).filter(b => gk === 'btype' ? (v === 'Apps' ? b.t === 'App' : b.t === 'Product') : b.cat === v).length;
+        return `<button class="fi ${S.f[gk].has(v) ? 'on' : ''}" data-f="${gk}" data-v="${esc(v)}"><i class="ck"></i>${v}<span class="num">${n}</span></button>`; }).join('')}</div>`;
+    }
+    return h;
+  }
+  for (const g of FGROUPS) {
+    if (g.k === 'brand' && brandLocked) continue;
+    const base = DATA.filter(x => matches(x, g.k) && (!brandLocked || x.b === brandLocked));
+    let opts = g.opts.map(([v, fn]) => [v, base.filter(fn).length]);
+    if (g.k === 'brand') opts.sort((a, b) => b[1] - a[1]);
+    const lim = g.k === 'brand' ? 6 : g.k === 'cat' ? 6 : 99;
+    const ex = S.expand[g.k];
+    const shown = ex ? opts : opts.slice(0, lim);
+    h += `<div class="fs"><div class="hd">${g.t}${g.dev ? ' <span class="dev">DEV: NEEDED? LOW PRIO</span>' : ''}</div>`;
+    h += shown.map(([v, n]) => `<button class="fi ${S.f[g.k].has(v) ? 'on' : ''}" data-f="${g.k}" data-v="${esc(v)}">${g.k === 'brand' ? `<span class="lg" style="background:${BRANDS[v].c}">${BRANDS[v].k}</span>` : '<i class="ck"></i>'}${g.k === 'brand' ? BRANDS[v].s : v}<span class="num">${n}</span></button>`).join('');
+    if (opts.length > lim) h += `<button class="more" data-exp="${g.k}">${ic(ex ? 'up' : 'down')}${ex ? 'Show less' : 'Show ' + (opts.length - lim) + ' more'}</button>`;
+    h += `</div>`;
+  }
+  return h;
+}
+function renderSide(r) {
+  const page = r.p === 'brands' ? 'brands' : 'feed';
+  $('side').innerHTML = `<h2>${page === 'brands' ? 'Brands' : 'Breakouts'}</h2>
+    <button class="nv ${page !== 'brands' ? 'on' : ''}" data-go="#/breakouts">${ic('fire')}Breakouts<span class="num">${DATA.length}</span></button>
+    <button class="nv ${page === 'brands' ? 'on' : ''}" data-go="#/brands">${ic('store')}Brands<span class="num">${Object.keys(BRANDS).length}</span></button>
+    ${filterGroups(page, r.p === 'brand' ? r.a : null)}`;
+  document.querySelectorAll('.rail .a').forEach((a, i) => a.classList.toggle('on', i === (r.p === 'saved' ? 3 : 1)));
+  document.querySelectorAll('#bnav button').forEach((a, i) => a.classList.toggle('on', i === (r.p === 'saved' ? 3 : 1)));
+}
+
+// ---------- cards ----------
+const card = (x, newTag) => { const b = BRANDS[x.b]; return `<button class="bo" style="background-image:url(img/${x.img}.jpg)" data-go="#/b/${x.id}">
+  <span class="tl num">${ic('eye')}${fmt(x.views)}</span><span class="mx num">${x.mult}x</span>
+  ${x.car ? `<span class="car">${ic('car')}${x.car}</span>` : ''}${newTag && x.added <= 1 ? '<span class="new">NEW</span>' : ''}
+  <span class="hk">${esc(x.q)}</span>
+  <span class="ft"><span class="lg" style="background:${b.c}">${b.k}</span><div><b>${b.s}</b><small>${x.who} · ${fmt(x.fol)}</small></div></span></button>`; };
+
+function sortCtl(list, cur, attr) {
+  const t = list.find(s => s[0] === cur)[1];
+  let m = '';
+  if (S.sortOpen === attr) {
+    m = `<div class="menu">${list.map(([k, l]) => { const locked = S.free && attr === 'sort' && k !== 'score';
+      return `<button class="${k === cur ? 'on' : locked ? 'off' : ''}" data-${attr}="${k}" ${locked ? 'data-lock="sort"' : ''}>${l}${k === 'score' && attr === 'sort' ? ' <small style="color:var(--soft);font-weight:500">default</small>' : ''}${locked ? ic('lock') : ''}</button>`; }).join('')}
+      ${S.free && attr === 'sort' ? '<div class="ft">Other sorts are on Creator and Pro.</div>' : ''}</div>`;
+  }
+  return `<div class="srt"><button data-sortopen="${attr}">${ic('sort')}<span class="sl-t">Sort</span> <b>${t}</b>${ic('down')}</button>${m}</div>`;
+}
+const chipsBar = (extra = '') => { const ch = activeChips(); return `<div class="bar"><button class="chip fbtn ph-only" data-sheet="1">${ic('filt')}Filters${ch.length ? ' ' + ch.length : ''}</button>
+  ${ch.map(([k, v, l]) => `<button class="chip on" data-rm="${k}" data-v="${esc(v)}">${esc(l)}${ic('x')}</button>`).join('')}
+  ${ch.length ? '<button class="clr" data-clear="1">Clear all</button>' : ''}${extra}</div>`; };
+const seg = p => `<div class="seg ph-only"><button class="${p !== 'brands' ? 'on' : ''}" data-go="#/breakouts">Breakouts</button><button class="${p === 'brands' ? 'on' : ''}" data-go="#/brands">Brands</button></div>`;
+
+function results(list, brandPage) {
+  const c = cols();
+  if (!list.length) {
+    const ch = activeChips();
+    return `<div class="empty"><h2>No breakouts match ${ch.length > 1 ? 'all ' + ch.length + ' filters' : 'this'}</h2><p>Try removing one.</p>
+      ${ch.length ? `<button class="btn p" data-rm="${ch[ch.length - 1][0]}" data-v="${esc(ch[ch.length - 1][1])}">Remove "${esc(ch[ch.length - 1][2])}"</button>` : ''}<button class="btn o" data-clear="1">Clear all filters</button></div>`;
+  }
+  if (S.free && limited(brandPage)) {
+    const first = list.slice(0, c), rest = list.slice(c, c * 3);
+    const what = brandPage ? `all ${list.length} ${BRANDS[brandPage].s} breakouts` : `all ${list.length} matches`;
+    return `<div class="grid">${first.map(x => card(x)).join('')}</div>
+      ${rest.length ? `<div class="lock-wrap"><div class="grid blur">${rest.map(x => card(x)).join('')}</div>
+      <div class="gate"><h3>See ${what}</h3><p>Every brand, every breakout, with Analyze and script.</p><button class="btn p" data-pay="1">See plans · Creator $29/mo billed yearly</button><small>Already a member? <button data-signin="1">Sign in</button></small></div></div>` : ''}`;
+  }
+  const shown = list.slice(0, S.shown);
+  let lm = '';
+  if (list.length > S.shown) lm = `<div class="lm"><button class="btn o" data-more="1">Load more</button>${S.free ? `<small>Free: page ${S.lm + 1} of 3</small>` : `<small>${S.shown} of ${list.length}</small>`}</div>`;
+  return `<div class="grid">${shown.map(x => card(x, S.sort === 'added')).join('')}</div>${lm}`;
+}
+
+// ---------- views ----------
+function vFeed() {
+  const list = DATA.filter(x => matches(x)).sort(SORTF[S.sort]);
+  return `${seg('feed')}<div class="th1"><h1>Breakouts</h1><p><b class="num">${list.length}</b> breakouts, each at least 2x the creator's usual views</p></div>
+    ${chipsBar(sortCtl(SORTS, S.sort, 'sort'))}${results(list)}`;
+}
+function brandStats(k) { const l = DATA.filter(x => x.b === k); const v = l.map(x => x.views).sort((a, b) => a - b);
+  return {n: l.length, views: v.reduce((a, b) => a + b, 0), median: v[Math.floor(v.length / 2)], added: Math.min(...l.map(x => x.added)), top: l.sort((a, b) => b.score - a.score).slice(0, 3)}; }
+function vBrands() {
+  let ks = Object.keys(BRANDS).filter(k => { const b = BRANDS[k];
+    if (S.f.btype.size && !S.f.btype.has(b.t === 'App' ? 'Apps' : 'Products')) return false;
+    if (S.f.cat.size && !S.f.cat.has(b.cat)) return false;
+    if (S.q && !b.n.toLowerCase().includes(S.q.toLowerCase())) return false; return true; });
+  const st = Object.fromEntries(Object.keys(BRANDS).map(k => [k, brandStats(k)]));
+  const sf = {most:(a,b)=>st[b].n-st[a].n, views:(a,b)=>st[b].views-st[a].views, median:(a,b)=>st[b].median-st[a].median, added:(a,b)=>st[a].added-st[b].added}[S.bsort];
+  ks.sort(sf);
+  const ch = [...S.f.btype, ...S.f.cat];
+  return `${seg('brands')}<div class="th1"><h1>Brands</h1><p><b>${ks.length}</b> brands we track</p></div>
+    <div class="bar"><button class="chip fbtn ph-only" data-sheet="1">${ic('filt')}Filters${ch.length ? ' ' + ch.length : ''}</button>${ch.map(v => `<button class="chip on" data-rm="${S.f.btype.has(v) ? 'btype' : 'cat'}" data-v="${esc(v)}">${esc(v)}${ic('x')}</button>`).join('')}${sortCtl(BSORTS, S.bsort, 'bsort')}</div>
+    ${ks.length ? `<div class="grid3">${ks.map((k, i) => { const b = BRANDS[k], s = st[k];
+      return `<button class="bcd" data-go="#/brand/${k}"><div class="h"><span class="lg" style="background:${b.c}">${b.k}</span><div><b>${b.n}</b><small>#${i + 1} · ${b.cat} · ${b.t}</small></div></div>
+      <div class="t3">${s.top.map(x => `<div style="background-image:url(img/${x.img}.jpg)"></div>`).join('')}</div>
+      <div class="n3 num"><div><b>${s.n}</b>breakouts</div><div><b>${fmt(s.views)}</b>views</div><div><b>${fmt(s.median)}</b>median views</div></div></button>`; }).join('')}</div>`
+      : `<div class="empty"><h2>No brands match</h2><button class="btn o" data-clear="1">Clear filters</button></div>`}`;
+}
+function vBrand(k) {
+  const b = BRANDS[k]; if (!b) return vFeed();
+  const s = brandStats(k);
+  const list = DATA.filter(x => x.b === k && matches(x, 'brand')).sort(SORTF[S.sort]);
+  return `<button class="bk" data-go="#/brands">${ic('back')}Brands</button>
+    <div class="bhd"><span class="lg" style="background:${b.c}">${b.k}</span><div><h1>${b.n}</h1><small>${b.cat} · ${b.t} · ${b.h}</small></div>
+    <div class="st num"><div><b>${s.n}</b>breakouts</div><div><b>${fmt(s.views)}</b>views</div><div><b>${fmt(s.median)}</b>median views</div></div></div>
+    ${chipsBar(sortCtl(SORTS, S.sort, 'sort'))}${results(list, k)}`;
+}
+function slides(x) { const lines = [x.q]; for (let i = 1; i < x.car; i++) lines.push(SLIDE_LINES[(x.id + i) % SLIDE_LINES.length]); return lines; }
+function vDetail(idn) {
+  const x = DATA.find(d => d.id === +idn); if (!x) return vFeed();
+  const b = BRANDS[x.b];
+  const sl = x.car ? slides(x) : null;
+  const n = S.slide % (x.car || 1);
+  const likes = Math.round(x.views * x.eng / 100 * .8), saves = Math.round(x.views * x.save / 100), shares = Math.round(x.views * .006), comments = Math.round(x.views * .0015);
+  const like = DATA.filter(d => d.id !== x.id && (d.hook === x.hook || d.b === x.b)).sort((a, c) => c.score - a.score).slice(0, cols() === 2 ? 4 : 5);
+  return `<button class="bk" data-back="1">${ic('back')}Back</button><div class="dd">
+    <div class="bo" style="background-image:url(img/${x.car ? IMGS[(IMGS.indexOf(x.img) + n) % IMGS.length] : x.img}.jpg);cursor:default">
+      <span class="tl num">${ic('eye')}${fmt(x.views)}</span><span class="mx num">${x.mult}x</span>
+      ${x.car ? `<span class="car">${ic('car')}${n + 1}/${x.car}</span>` : ''}
+      <span class="hk">${esc(x.car ? sl[n] : x.q)}</span>
+      ${x.car ? `${n > 0 ? `<button class="arrow l" data-slide="-1">${ic('back')}</button>` : ''}${n < x.car - 1 ? `<button class="arrow r" data-slide="1">${ic('next')}</button>` : ''}<span class="dots">${sl.map((_, i) => `<i class="${i === n ? 'on' : ''}"></i>`).join('')}</span>`
+        : `<button class="play" data-toast="Plays the TikTok video here">${ic('play')}</button>`}
+      <span class="ft"><span class="lg" style="background:${b.c}">${b.k}</span><div><b>${b.s}</b><small>${x.who} · ${fmt(x.fol)}</small></div></span></div>
+    <div><p class="hook"><small>HOOK</small>“${esc(x.q)}”</p>
+      <div class="by"><b>${x.who}</b> · ${fmt(x.fol)} followers · <button data-go="#/brand/${x.b}">${b.n}</button> · ${b.t} · posted ${ago(x.posted)} · added ${ago(x.added)}</div>
+      <div class="perf num"><div><b>${fmt(x.views)}</b>views</div><div><b>${x.mult}x</b>their usual ${fmt(x.usual)}</div><div class="r"><b>${x.score}</b>Breakout Score</div><div><b>${x.save}%</b>save rate</div></div>
+      <div class="qrow num"><b>${fmt(likes)}</b> likes · <b>${fmt(saves)}</b> saves · <b>${fmt(shares)}</b> shares · <b>${fmt(comments)}</b> comments</div>
+      <div class="tags"><span class="tag">${x.car ? 'Carousel' : 'Video, 0:' + String(x.dur).padStart(2, '0')}</span><span class="tag">${x.hook}</span><span class="tag">${x.style}</span><span class="tag">${b.cat}</span></div>
+      ${x.car ? `<div class="copy"><b>Slide text</b><button class="lnk" data-copy="${x.id}">${ic('copy')}Copy all</button></div>
+        <ul class="sl">${sl.map((t, i) => `<li class="${i === 0 ? 'h' : ''}"><i>${i + 1}</i>${esc(t)}</li>`).join('')}</ul>` : ''}
+      <div class="acts"><button class="btn p" data-analyze="1">${ic('spark')}Analyze and script</button>
+        <button class="btn o ${S.saved.has(x.id) ? 'saved' : ''}" data-save="${x.id}">${ic('save')}${S.saved.has(x.id) ? 'Saved' : 'Save'}</button></div>
+    </div></div>
+    <div class="like"><h3>More like this</h3><div class="grid">${like.map(d => card(d)).join('')}</div></div>`;
+}
+function vSaved() {
+  const list = DATA.filter(x => S.saved.has(x.id));
+  return `<div class="th1"><h1>Saved</h1><p>${list.length} saved breakouts</p></div>${list.length ? `<div class="grid">${list.map(x => card(x)).join('')}</div>` : `<div class="empty"><h2>Nothing saved yet</h2><p>Tap Save on any breakout.</p><button class="btn o" data-go="#/breakouts">Browse breakouts</button></div>`}`;
+}
+
+// ---------- render ----------
+let lastRoute = '';
+function render() {
+  const r = route();
+  const key = r.p + '/' + (r.a || '');
+  if (key !== lastRoute) { if (r.p !== 'b') $('main').scrollTop = 0; else $('main').scrollTop = 0; if (r.p === 'b') S.slide = 0; S.sortOpen = false; lastRoute = key; }
+  if (S.free && S.sort !== 'score') S.sort = 'score';
+  $('acct').innerHTML = S.free ? '<button class="signin" data-signin="1">Sign in</button><button class="join" data-signup="1">Start free</button>'
+    : '<span class="pro"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6L12 16.8 6.6 19.7l1.1-6L3.2 9.4l6.1-.8z"/></svg>Pro</span><span class="av">M</span>';
+  $('asPro').classList.toggle('on', !S.free); $('asFree').classList.toggle('on', S.free);
+  renderSide(r);
+  $('view').innerHTML = r.p === 'brands' ? vBrands() : r.p === 'brand' ? vBrand(r.a) : r.p === 'b' ? vDetail(r.a) : r.p === 'saved' ? vSaved() : vFeed();
+  if ($('sheet').classList.contains('on')) $('sheetBody').innerHTML = filterGroups(r.p === 'brands' ? 'brands' : 'feed', r.p === 'brand' ? r.a : null);
+  updateSheetBtn();
+}
+function updateSheetBtn() {
+  const r = route();
+  const n = r.p === 'brands' ? Object.keys(BRANDS).length : DATA.filter(x => matches(x) && (r.p !== 'brand' || x.b === r.a)).length;
+  $('sheetGo').textContent = r.p === 'brands' ? 'Show brands' : `Show ${n} breakouts`;
+}
+
+// ---------- modals ----------
+function openModal(html) { $('modal').innerHTML = `<button class="x" data-close="1">${ic('x')}</button>` + html; $('modal').classList.add('on'); $('scrim').classList.add('on'); }
+function closeAll() { $('modal').classList.remove('on'); $('sheet').classList.remove('on'); $('scrim').classList.remove('on'); }
+const payHtml = (title, sub) => `<div class="lk">${ic('lock')}</div><h2>${title}</h2><p>${sub}</p>
+  <div class="plans"><div class="plan on"><b>Creator</b><ul><li>Every breakout and brand</li><li>Every sort and filter</li><li>Analyze and script</li></ul></div>
+  <div class="plan"><b>Pro</b><ul><li>Everything in Creator</li><li>More scripts each month</li></ul></div></div>
+  <button class="btn p" data-toast="Goes to today's plans page">See plans · Creator $29/mo billed yearly</button><div class="alt">Already a member? <button data-signin="1">Sign in</button></div>`;
+const signupHtml = `<h2>Create a free account to analyze this breakout</h2><p>We'll show you why it worked and write your version.</p>
+  <button class="gbtn" data-toast="Google sign-up, same as today"><i></i>Continue with Google</button><button class="btn k" data-toast="Email sign-up, same as today">Continue with email</button>
+  <div class="alt">Already a member? <button data-signin="1">Sign in</button></div>`;
+let tt; function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2200); }
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-go],[data-close]');
+  if (e.target.id === 'scrim') { closeAll(); return; }
+  if (!t) { if (S.sortOpen && !e.target.closest('.menu')) { S.sortOpen = false; render(); } return; }
+  const d = t.dataset;
+  if (d.close) return closeAll();
+  if (d.toast) { closeAll(); return toast(d.toast); }
+  if (d.go) { closeAll(); if (d.go.startsWith('#/brand') || d.go === '#/brands' || d.go === '#/breakouts') { S.shown = 10; S.lm = 0; } if (d.go === '#/breakouts' && route().p === 'brand') S.f.brand = new Set(); return go(d.go); }
+  if (d.back) { history.length > 1 ? history.back() : go('#/breakouts'); return; }
+  if (d.f) { const s = S.f[d.f]; s.has(d.v) ? s.delete(d.v) : s.add(d.v); S.shown = 10; S.lm = 0;
+    if (['b','saved'].includes(route().p)) { go('#/breakouts'); return; } return render(); }
+  if (d.exp) { S.expand[d.exp] = !S.expand[d.exp]; return render(); }
+  if (d.rm) { if (d.rm === 'q') { S.q = ''; $('q').value = ''; } else S.f[d.rm].delete(d.v); S.shown = 10; S.lm = 0; return render(); }
+  if (d.clear) { resetF(); return render(); }
+  if (d.sortopen) { S.sortOpen = S.sortOpen === d.sortopen ? false : d.sortopen; return render(); }
+  if (d.lock) { S.sortOpen = false; render(); return openModal(payHtml('Sort by anything on Creator and Pro', 'Free shows breakouts by Breakout Score. Recently added, most viewed, save rate and engagement come with a plan.')); }
+  if (d.sort) { S.sort = d.sort; S.sortOpen = false; S.shown = 10; S.lm = 0; return render(); }
+  if (d.bsort) { S.bsort = d.bsort; S.sortOpen = false; return render(); }
+  if (d.more) {
+    if (S.free && S.lm >= 2) return openModal(payHtml("You've seen 30 free breakouts", 'There are more here, and new ones every day.'));
+    S.shown += PAGE; S.lm++; return render();
+  }
+  if (d.pay) return openModal(payHtml('See every breakout', 'Every brand and every filter, with Analyze and script.'));
+  if (d.analyze) { if (S.free) return openModal(signupHtml); return toast('Opens Analyze and script, same flow as today'); }
+  if (d.signup) return openModal(signupHtml);
+  if (d.signin) { closeAll(); S.free = false; render(); return toast('Signed in as a Pro member'); }
+  if (d.save) { if (S.free) return openModal(signupHtml); const n = +d.save; S.saved.has(n) ? S.saved.delete(n) : S.saved.add(n); render(); return toast(S.saved.has(n) ? 'Saved to your Library' : 'Removed from your Library'); }
+  if (d.copy) { const x = DATA.find(y => y.id === +d.copy); navigator.clipboard?.writeText(slides(x).map((s, i) => (i + 1) + '. ' + s).join('\n')).catch(() => {}); return toast('Slide text copied'); }
+  if (d.slide) { S.slide = Math.max(0, S.slide + +d.slide); return render(); }
+  if (d.sheet) { $('sheetBody').innerHTML = filterGroups(route().p === 'brands' ? 'brands' : 'feed', route().p === 'brand' ? route().a : null); updateSheetBtn(); $('sheet').classList.add('on'); $('scrim').classList.add('on'); return; }
+});
+$('sheetGo').onclick = () => closeAll();
+$('sheetClear').onclick = () => { resetF(); render(); };
+$('q').addEventListener('input', e => { S.q = e.target.value.trim(); S.shown = 10; S.lm = 0; if (route().p === 'b' || route().p === 'saved') location.hash = '#/breakouts'; else render(); });
+$('asPro').onclick = () => { S.free = false; S.sort = 'added'; S.shown = 10; S.lm = 0; render(); toast('Viewing as a Pro member'); };
+$('asFree').onclick = () => { S.free = true; S.sort = 'score'; S.shown = 10; S.lm = 0; render(); toast('Viewing as a free visitor with no email'); };
+$('reset').onclick = () => { resetF(); S.saved.clear(); S.expand = {}; S.free = false; S.sort = 'added'; S.bsort = 'most'; closeAll(); go('#/breakouts'); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); if (S.sortOpen) { S.sortOpen = false; render(); } } });
+addEventListener('hashchange', render);
+let lastCols = cols(); addEventListener('resize', () => { if (cols() !== lastCols) { lastCols = cols(); render(); } });
+if (new URLSearchParams(location.search).has('free')) { S.free = true; S.sort = 'score'; }
+render();
+</script>
+</body>
+</html>
