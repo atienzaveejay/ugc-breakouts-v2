@@ -60,6 +60,21 @@ input{font:inherit}
 .fi .rd{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line);flex:none}
 .fi.on .rd{border:5px solid var(--red)}
 .fi .lg{width:20px;height:20px;font-size:8.5px;border-radius:5px}
+.rgp{padding-left:10px;padding-right:10px}.rgp .hd{margin-left:0}
+.hist{display:flex;align-items:flex-end;gap:2px;height:30px;margin:6px 1px 0}
+.hist i{flex:1;background:var(--line);border-radius:2px 2px 0 0}
+.hist i.in{background:var(--coral);opacity:.75}
+.rg{position:relative;height:18px}
+.rg .tk,.rg .fl{position:absolute;top:8px;height:2px;border-radius:2px}
+.rg .tk{left:0;right:0;background:var(--line)}.rg .fl{background:var(--red)}
+.rg input{position:absolute;left:-8px;width:calc(100% + 16px);top:0;height:18px;margin:0;-webkit-appearance:none;appearance:none;background:none;pointer-events:none}
+.rg input::-webkit-slider-runnable-track{background:none;height:18px}
+.rg input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:16px;margin-top:1px;border-radius:50%;background:#fff;border:2px solid var(--red);box-shadow:0 1px 3px rgba(0,0,0,.18);cursor:grab}
+.rg input::-moz-range-thumb{pointer-events:auto;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--red)}
+.rl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin:4px 0 8px}.rl b{color:var(--ink);font-weight:600}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.pre button{height:26px;padding:0 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;font-weight:600;color:var(--mid);background:#fff}
+.pre button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .more{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;font-size:13.5px;color:var(--mid);font-weight:600}
 .more .ic{width:14px;height:14px}
 .dev{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#7A5B00;background:#FFF1C7;border:1px dashed #E2B53A;border-radius:4px;padding:1px 6px;white-space:nowrap}
@@ -390,14 +405,23 @@ const FGROUPS = [
   {k:'brand', t:'Brand', opts:Object.keys(BRANDS).map(k => [k, x => x.b === k])},
   {k:'hook', t:'Hook type', dev:1, opts:HOOKT.map(h => [h, x => x.hook === h])},
   {k:'style', t:'Style', opts:STYLES.map(s => [s, x => x.style === s])},
-  {k:'views', t:'Views', one:1, opts:[['100K+', x => x.views >= 1e5], ['1M+', x => x.views >= 1e6], ['10M+', x => x.views >= 1e7]]},
-  {k:'len', t:'Length', one:1, opts:[['Up to 15s', x => !x.car && x.dur <= 15], ['15–30s', x => !x.car && x.dur > 15 && x.dur <= 30], ['30–60s', x => !x.car && x.dur > 30 && x.dur <= 60], ['60s+', x => !x.car && x.dur > 60]]},
 ];
+const VST = [0, 1e3, 2e3, 5e3, 1e4, 2e4, 5e4, 1e5, 2e5, 5e5, 1e6, 2e6, 5e6, 1e7, 2e7, 5e7], VMX = VST.length - 1;
+const LST = [0, 5, 10, 15, 20, 30, 45, 60, 75, 90, 120], LT = LST.length - 1;
+const VPRE = [['100K+', 7], ['1M+', 10], ['10M+', 13]], LPRE = [['Up to 15s', 0, 3], ['15–30s', 3, 5], ['30–60s', 5, 7], ['60s+', 7, LT]];
+const lenOn = () => S.r.lo > 0 || S.r.hi < LT;
+const vLabel = () => S.r.v ? fmt(VST[S.r.v]) + '+ views' : 'Any';
+const lLabel = () => !lenOn() ? 'Any' : S.r.lo === 0 ? 'Up to ' + LST[S.r.hi] + 's' : S.r.hi === LT ? LST[S.r.lo] + 's+' : LST[S.r.lo] + '–' + LST[S.r.hi] + 's';
+function matchR(x, skip) {
+  if (skip !== 'views' && x.views < VST[S.r.v]) return false;
+  if (skip !== 'len' && lenOn() && (x.car || x.dur < LST[S.r.lo] || (S.r.hi < LT && x.dur > LST[S.r.hi]))) return false;
+  return true;
+}
 const SORTS = [['score','Breakout Score'],['views','Most viewed'],['save','Best save rate'],['eng','Most engagement'],['posted','Newest on TikTok']];
 const SORTF = {added:(a,b)=>a.added-b.added||b.score-a.score, score:(a,b)=>b.score-a.score, views:(a,b)=>b.views-a.views, save:(a,b)=>b.save-a.save, eng:(a,b)=>b.eng-a.eng, posted:(a,b)=>a.posted-b.posted};
 const BSORTS = [['most','Most breakouts'],['views','Most viewed'],['median','Highest median views'],['added','Recently added']];
 const S = {free:false, f:{}, q:'', sort:'score', bsort:'most', shown:10, lm:0, saved:new Set(), sortOpen:false, expand:{}, slide:0};
-const resetF = () => { S.f = {}; FGROUPS.forEach(g => S.f[g.k] = new Set()); S.q = ''; $('q').value = ''; S.shown = 10; S.lm = 0; };
+const resetF = () => { S.r = {v: 0, lo: 0, hi: LT}; S.f = {}; FGROUPS.forEach(g => S.f[g.k] = new Set()); S.q = ''; $('q').value = ''; S.shown = 10; S.lm = 0; };
 resetF();
 const PAGE = 10;
 const cols = () => matchMedia('(max-width:900px)').matches ? 2 : 5;
@@ -413,11 +437,12 @@ function matches(x, skip) {
     const sel = S.f[g.k]; if (!sel.size) continue;
     if (!g.opts.some(([v, fn]) => sel.has(v) && fn(x))) return false;
   }
+  if (!matchR(x, skip)) return false;
   if (S.q) { const q = S.q.toLowerCase(); const b = BRANDS[x.b]; if (!(x.q.toLowerCase().includes(q) || b.n.toLowerCase().includes(q) || x.who.includes(q))) return false; }
   return true;
 }
-const limited = brandPage => brandPage || S.q || FGROUPS.some(g => !g.open && S.f[g.k].size);
-const activeChips = () => { const out = []; FGROUPS.forEach(g => S.f[g.k].forEach(v => out.push([g.k, v, g.k === 'brand' ? BRANDS[v].s : g.k === 'new' ? (v === 'This week' ? 'Added this week' : 'New since last visit') : g.k === 'views' ? v + ' views' : v]))); if (S.q) out.push(['q', S.q, '"' + S.q + '"']); return out; };
+const limited = brandPage => brandPage || S.q || S.r.v > 0 || lenOn() || FGROUPS.some(g => !g.open && S.f[g.k].size);
+const activeChips = () => { const out = []; FGROUPS.forEach(g => S.f[g.k].forEach(v => out.push([g.k, v, g.k === 'brand' ? BRANDS[v].s : g.k === 'new' ? (v === 'This week' ? 'Added this week' : 'New since last visit') : g.k === 'views' ? v + ' views' : v]))); if (S.r.v) out.push(['rv', '', vLabel()]); if (lenOn()) out.push(['rl', '', lLabel()]); if (S.q) out.push(['q', S.q, '"' + S.q + '"']); return out; };
 
 // ---------- sidebar ----------
 function filterGroups(page, brandLocked) {
@@ -445,7 +470,37 @@ function filterGroups(page, brandLocked) {
     if (opts.length > lim) h += `<button class="more" data-exp="${g.k}">${ic(ex ? 'up' : 'down')}${ex ? 'Show less' : 'Show ' + (opts.length - lim) + ' more'}</button>`;
     h += `</div>`;
   }
-  return h;
+  return h + rangeGroups(brandLocked);
+}
+function rangeGroups(lock) {
+  const inB = x => !lock || x.b === lock;
+  const vb = DATA.filter(x => inB(x) && matches(x, 'views')), lb = DATA.filter(x => inB(x) && !x.car && matches(x, 'len'));
+  const vbins = VST.map((t, i) => vb.filter(x => x.views >= t && (i === VMX || x.views < VST[i + 1])).length);
+  const lbins = LST.slice(0, LT).map((t, i) => lb.filter(x => x.dur >= t && (i === LT - 1 || x.dur < LST[i + 1])).length);
+  const hist = (bins, on) => { const m = Math.max(1, ...bins); return `<div class="hist">${bins.map((n, i) => `<i class="${on(i) ? 'in' : ''}" style="height:${Math.max(6, n / m * 100)}%"></i>`).join('')}</div>`; };
+  const n = DATA.filter(x => inB(x) && matches(x)).length;
+  return `<div class="fs rgp" data-k="v"><div class="hd">Views</div>${hist(vbins, i => i >= S.r.v)}
+    <div class="rg"><span class="tk"></span><span class="fl" style="left:${S.r.v / VMX * 100}%;right:0"></span><input type="range" min="0" max="${VMX}" value="${S.r.v}" data-rng="v" aria-label="Minimum views"></div>
+    <div class="rl"><b>${vLabel()}</b><span class="num">${n} breakouts</span></div>
+    <div class="pre">${VPRE.map(([t, i]) => `<button class="${S.r.v === i ? 'on' : ''}" data-rp="v:${i}">${t}</button>`).join('')}</div></div>
+  <div class="fs rgp" data-k="l"><div class="hd">Length</div>${hist(lbins, i => i >= S.r.lo && i < S.r.hi)}
+    <div class="rg"><span class="tk"></span><span class="fl" style="left:${S.r.lo / LT * 100}%;right:${100 - S.r.hi / LT * 100}%"></span><input type="range" min="0" max="${LT}" value="${S.r.lo}" data-rng="lo" aria-label="Shortest"><input type="range" min="0" max="${LT}" value="${S.r.hi}" data-rng="hi" aria-label="Longest"></div>
+    <div class="rl"><b>${lLabel()}</b><span class="num">videos only</span></div>
+    <div class="pre">${LPRE.map(([t, a, b]) => `<button class="${S.r.lo === a && S.r.hi === b ? 'on' : ''}" data-rp="l:${a}:${b}">${t}</button>`).join('')}</div></div>`;
+}
+function liveRange() {
+  const r = route();
+  $('view').innerHTML = viewHtml(r);
+  const n = DATA.filter(x => (r.p !== 'brand' || x.b === r.a) && matches(x)).length;
+  document.querySelectorAll('.rgp').forEach(g => {
+    const v = g.dataset.k === 'v';
+    g.querySelector('.rl b').textContent = v ? vLabel() : lLabel();
+    if (v) g.querySelector('.rl span').textContent = n + ' breakouts';
+    const fl = g.querySelector('.fl'); fl.style.left = (v ? S.r.v / VMX : S.r.lo / LT) * 100 + '%'; fl.style.right = v ? '0' : (100 - S.r.hi / LT * 100) + '%';
+    g.querySelectorAll('.hist i').forEach((b, i) => b.classList.toggle('in', v ? i >= S.r.v : i >= S.r.lo && i < S.r.hi));
+    g.querySelectorAll('.pre button').forEach(b => { const [k, a, c] = b.dataset.rp.split(':'); b.classList.toggle('on', k === 'v' ? S.r.v === +a : S.r.lo === +a && S.r.hi === +c); });
+  });
+  updateSheetBtn();
 }
 function renderSide(r) {
   const page = r.p === 'brands' ? 'brands' : 'feed';
@@ -572,6 +627,7 @@ function vSaved() {
 }
 
 // ---------- render ----------
+const viewHtml = r => r.p === 'brands' ? vBrands() : r.p === 'brand' ? vBrand(r.a) : r.p === 'b' ? vDetail(r.a) : r.p === 'saved' ? vSaved() : vFeed();
 let lastRoute = '';
 function render() {
   const r = route();
@@ -582,7 +638,7 @@ function render() {
     : '<span class="pro"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6L12 16.8 6.6 19.7l1.1-6L3.2 9.4l6.1-.8z"/></svg>Pro</span><span class="av">M</span>';
   $('asPro').classList.toggle('on', !S.free); $('asFree').classList.toggle('on', S.free);
   renderSide(r);
-  $('view').innerHTML = r.p === 'brands' ? vBrands() : r.p === 'brand' ? vBrand(r.a) : r.p === 'b' ? vDetail(r.a) : r.p === 'saved' ? vSaved() : vFeed();
+  $('view').innerHTML = viewHtml(r);
   if ($('sheet').classList.contains('on')) $('sheetBody').innerHTML = filterGroups(r.p === 'brands' ? 'brands' : 'feed', r.p === 'brand' ? r.a : null);
   updateSheetBtn();
 }
@@ -616,8 +672,11 @@ document.addEventListener('click', e => {
   if (d.back) { history.length > 1 ? history.back() : go('#/breakouts'); return; }
   if (d.f) { const s = S.f[d.f]; if (FGROUPS.find(g => g.k === d.f)?.one) { s.clear(); if (d.v !== 'Any') s.add(d.v); } else s.has(d.v) ? s.delete(d.v) : s.add(d.v); S.shown = 10; S.lm = 0;
     if (['b','saved'].includes(route().p)) { go('#/breakouts'); return; } return render(); }
+  if (d.rp) { const [k, a, c] = d.rp.split(':').map((v, i) => i ? +v : v);
+    if (k === 'v') S.r.v = S.r.v === a ? 0 : a; else if (S.r.lo === a && S.r.hi === c) { S.r.lo = 0; S.r.hi = LT; } else { S.r.lo = a; S.r.hi = c; }
+    S.shown = 10; S.lm = 0; if (['b','saved'].includes(route().p)) { go('#/breakouts'); return; } return render(); }
   if (d.exp) { S.expand[d.exp] = !S.expand[d.exp]; return render(); }
-  if (d.rm) { if (d.rm === 'q') { S.q = ''; $('q').value = ''; } else S.f[d.rm].delete(d.v); S.shown = 10; S.lm = 0; return render(); }
+  if (d.rm) { if (d.rm === 'q') { S.q = ''; $('q').value = ''; } else if (d.rm === 'rv') S.r.v = 0; else if (d.rm === 'rl') { S.r.lo = 0; S.r.hi = LT; } else S.f[d.rm].delete(d.v); S.shown = 10; S.lm = 0; return render(); }
   if (d.clear) { resetF(); return render(); }
   if (d.sortopen) { S.sortOpen = S.sortOpen === d.sortopen ? false : d.sortopen; return render(); }
   if (d.lock) { S.sortOpen = false; render(); return openModal(payHtml('Sort by anything on Creator and Pro', 'Free shows breakouts by Breakout Score. Most viewed, save rate, engagement and newest on TikTok come with a plan.')); }
@@ -643,6 +702,10 @@ $('asPro').onclick = () => { S.free = false; S.sort = 'score'; S.shown = 10; S.l
 $('asFree').onclick = () => { S.free = true; S.sort = 'score'; S.shown = 10; S.lm = 0; render(); toast('Viewing as a free visitor with no email'); };
 $('reset').onclick = () => { resetF(); S.saved.clear(); S.expand = {}; S.free = false; S.sort = 'score'; S.bsort = 'most'; closeAll(); go('#/breakouts'); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); if (S.sortOpen) { S.sortOpen = false; render(); } } });
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.rng; if (!k) return; const v = +e.target.value;
+  if (k === 'v') S.r.v = v; else if (k === 'lo') { S.r.lo = Math.min(v, S.r.hi - 1); e.target.value = S.r.lo; } else { S.r.hi = Math.max(v, S.r.lo + 1); e.target.value = S.r.hi; }
+  S.shown = 10; S.lm = 0; liveRange(); });
+document.addEventListener('change', e => { if (!(e.target.dataset && e.target.dataset.rng)) return; if (['b','saved'].includes(route().p)) go('#/breakouts'); else render(); });
 addEventListener('hashchange', render);
 let lastCols = cols(); addEventListener('resize', () => { if (cols() !== lastCols) { lastCols = cols(); render(); } });
 if (new URLSearchParams(location.search).has('free')) { S.free = true; S.sort = 'score'; }
