@@ -281,31 +281,6 @@ button.bo:hover{box-shadow:0 0 0 3px var(--coral)}
 .menu .nb{margin-left:auto;font-size:11.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:99px;padding:2px 7px}
 .menu .nb+.ic{margin-left:6px}
 .fs .hd .hl{margin-left:auto;font-size:12px;font-weight:700;color:var(--teal)}
-/* plans page */
-.pl-hd{text-align:center;max-width:640px;margin:8px auto 22px}
-.pl-hd h1{margin:0 0 8px;font-size:32px;letter-spacing:-.03em;line-height:1.1}
-.pl-hd p{margin:0;color:var(--mid);font-size:15.5px}
-.pl-proof{display:flex;justify-content:center;gap:8px;margin:0 auto 22px}
-.pl-proof div{width:64px;aspect-ratio:4/5;border-radius:8px;background-size:cover;background-position:center}
-.pl-tg{display:flex;justify-content:center;margin:0 0 22px}
-.pl-tg div{display:inline-grid;grid-template-columns:1fr 1fr;background:#E9E2DB;border-radius:99px;padding:3px;font-weight:700;font-size:14px}
-.pl-tg button{height:34px;padding:0 18px;border-radius:99px;color:var(--mid)}
-.pl-tg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.pl-tg small{color:var(--teal);font-weight:700;margin-left:4px}
-.pl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:960px;margin:0 auto}
-.pl-c{background:#fff;border:1.5px solid var(--hair);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column}
-.pl-c.on{border-color:var(--red);box-shadow:0 10px 30px rgba(220,45,75,.12)}
-.pl-c h3{margin:0 0 4px;font-size:18px}
-.pl-c .pr{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:6px 0 0}
-.pl-c .pr small{font-size:14px;font-weight:600;color:var(--mid);letter-spacing:0}
-.pl-c .bl{font-size:12.5px;color:var(--mid);min-height:18px;margin:2px 0 14px}
-.pl-c ul{list-style:none;margin:0 0 18px;padding:0;font-size:14px;flex:1}
-.pl-c li{display:flex;gap:8px;padding:5px 0}
-.pl-c li::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
-.pl-c .btn{margin-top:auto}
-.pl-ft{text-align:center;margin:18px 0 0;color:var(--mid);font-size:13.5px}
-.pl-ft button{color:var(--ink);font-weight:700;text-decoration:underline}
-.dvn{display:block;max-width:960px;margin:16px auto 0;font-size:12px;color:var(--soft);text-align:center}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-radius:16px 16px 0 0;max-height:88vh;display:none;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
 .sheet.on{display:flex}
 .sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--hair);margin:10px auto 6px;flex:none}
@@ -324,8 +299,6 @@ button.bo:hover{box-shadow:0 0 0 3px var(--coral)}
   .chip.fbtn{height:42px;padding:0 18px;border-radius:21px;font-size:15.5px;background:var(--ink);color:#fff;gap:8px}
   .chip.fbtn .ic{width:17px;height:17px}
   .srt>button{height:42px}
-  .pl-g{grid-template-columns:minmax(0,1fr)}
-  .pl-hd h1{font-size:26px}
   .top{padding:10px 14px;flex-wrap:wrap;gap:10px}
   .top .srch{order:3;flex-basis:100%;max-width:none}
   .view{padding:14px 14px 40px}
@@ -411,13 +384,19 @@ const BRANDS = {
   poppi:{n:'Poppi', s:'Poppi', k:'P', c:'#E8417A', cat:'Food & drink', t:'Product', tts:1, h:'@drinkpoppi'},
   yeti:{n:'Yeti', s:'Yeti', k:'Y', c:'#2B5C78', cat:'Home & lifestyle', t:'Product', h:'@yeti'},
   rhode:{n:'Rhode', s:'Rhode', k:'r', c:'#B89A85', cat:'Beauty', t:'Product', h:'@rhode'},
-  notion:{n:'Notion', s:'Notion', k:'N', c:'#2F2F2F', cat:'AI & productivity', t:'App', h:'@notionhq'},
+  notion:{n:'Notion', s:'Notion', k:'N', c:'#2F2F2F', cat:'Tech/AI', t:'App', h:'@notionhq'},
   canva:{n:'Canva', s:'Canva', k:'C', c:'#00A4B4', cat:'Creative tools', t:'App', h:'@canva'},
   capcut:{n:'CapCut', s:'CapCut', k:'Cc', c:'#111111', cat:'Creative tools', t:'App', h:'@capcut'},
   duo:{n:'Duolingo', s:'Duolingo', k:'D', c:'#58A700', cat:'Education', t:'App', h:'@duolingo'},
   yuka:{n:'Yuka', s:'Yuka', k:'Yu', c:'#E8742E', cat:'Health & fitness', t:'App', h:'@yukaapp'},
   life:{n:'Life360', s:'Life360', k:'L', c:'#6B4EE6', cat:'Family', t:'App', h:'@life360'},
   spotify:{n:'Spotify', s:'Spotify', k:'S', c:'#1DB954', cat:'Music', t:'App', h:'@spotify'},
+  hex:{n:'HexClad', s:'HexClad', k:'H', c:'#1E1E1E', cat:'Cooking', t:'Product', h:'@hexclad', tts:1},
+  frida:{n:'Frida Baby', s:'Frida Baby', k:'F', c:'#F29C38', cat:'Moms', t:'Product', h:'@fridababy'},
+  away:{n:'Away', s:'Away', k:'A', c:'#3F5A73', cat:'Travel', t:'Product', h:'@away'},
+  quince:{n:'Quince', s:'Quince', k:'Q', c:'#8A7B6A', cat:'Fashion', t:'Product', h:'@quince'},
+  ancestry:{n:'Ancestry', s:'Ancestry', k:'An', c:'#4D7A2C', cat:'Gen X', t:'App', h:'@ancestry'},
+  chewy:{n:'Chewy', s:'Chewy', k:'Ch', c:'#1C49C2', cat:'Pets', t:'Product', h:'@chewy'},
 };
 const HOOKS = {
   Product:[
@@ -467,8 +446,8 @@ const FGROUPS = [
   {k:'btype', t:'Subject type', open:1, opts:[['Apps', x => BRANDS[x.b].t === 'App'], ['Products', x => BRANDS[x.b].t === 'Product'], ['TikTok Shop', x => !!BRANDS[x.b].tts]]},
   {k:'cat', t:'Category', open:1, opts:[...new Set(Object.values(BRANDS).map(b => b.cat))].map(c => [c, x => BRANDS[x.b].cat === c])},
   {k:'brand', t:'Brand', opts:Object.keys(BRANDS).map(k => [k, x => x.b === k])},
-  {k:'hook', t:'Hook type', dev:1, opts:HOOKT.map(h => [h, x => x.hook === h])},
-  {k:'style', t:'Style', opts:STYLES.map(s => [s, x => x.style === s])},
+  {k:'hook', t:'Hook type', dev:'DEV: ADD MORE HOOK TYPES', opts:HOOKT.map(h => [h, x => x.hook === h])},
+  {k:'style', t:'Style', dev:'DEV: ADD MORE STYLES', opts:STYLES.map(s => [s, x => x.style === s])},
 ];
 const VST = [0, 1e3, 2e3, 5e3, 1e4, 2e4, 5e4, 1e5, 2e5, 5e5, 1e6, 2e6, 5e6, 1e7, 2e7, 5e7], VMX = VST.length - 1;
 const LST = [0, 5, 10, 15, 20, 30, 45, 60, 75, 90, 120], LT = LST.length - 1;
@@ -520,7 +499,7 @@ function filterGroups(page, brandLocked) {
     }
     return h;
   }
-  for (const g of [...FGROUPS.filter(g => g.k !== 'brand'), 'ranges', FGROUPS.find(g => g.k === 'brand')]) {
+  for (const g of [...FGROUPS, 'ranges']) {
     if (g === 'ranges') { h += rangeGroups(brandLocked); continue; }
     if (g.k === 'brand' && brandLocked) continue;
     const base = DATA.filter(x => matches(x, g.k) && (!brandLocked || x.b === brandLocked));
@@ -529,7 +508,7 @@ function filterGroups(page, brandLocked) {
     const lim = g.k === 'brand' ? 6 : g.k === 'cat' ? 6 : 99;
     const ex = S.expand[g.k];
     const shown = ex ? opts : opts.slice(0, lim);
-    h += `<div class="fs"><div class="hd">${g.t}${g.dev ? ' <span class="dev">DEV: NEEDED? LOW PRIO</span>' : ''}${g.k === 'brand' ? '<button class="hl" data-go="#/brands">Open</button>' : ''}</div>`;
+    h += `<div class="fs"><div class="hd">${g.t}${g.dev ? ` <span class="dev">${g.dev}</span>` : ''}${g.k === 'brand' ? '<button class="hl" data-go="#/brands">Open</button>' : ''}</div>`;
     if (g.one) h += `<button class="fi ${S.f[g.k].size ? '' : 'on'}" data-f="${g.k}" data-v="Any"><i class="rd"></i>Any<span class="num">${base.length}</span></button>`;
     h += shown.map(([v, n]) => `<button class="fi ${S.f[g.k].has(v) ? 'on' : ''}" data-f="${g.k}" data-v="${esc(v)}">${g.k === 'brand' ? `<span class="lg" style="background:${BRANDS[v].c}">${BRANDS[v].k}</span>` : g.one ? '<i class="rd"></i>' : '<i class="ck"></i>'}${g.k === 'brand' ? BRANDS[v].s : v}<span class="num">${n}</span></button>`).join('');
     if (g.k === 'brand') h += `<button class="more" data-go="#/brands">${ic('store')}See all ${opts.length} brands</button>`;
@@ -570,7 +549,6 @@ function liveRange() {
 }
 function renderSide(r) {
   const page = r.p === 'brands' ? 'brands' : 'feed';
-  $('app').classList.toggle('noside', r.p === 'plans');
   $('side').innerHTML = `<h2>${page === 'brands' ? 'Brands' : 'Filters'}</h2>
     ${filterGroups(page, r.p === 'brand' ? r.a : null)}`;
   document.querySelectorAll('.rail .a').forEach((a, i) => a.classList.toggle('on', i === (r.p === 'saved' ? 3 : 1)));
@@ -628,7 +606,7 @@ function results(list, brandPage) {
   }
   const shown = list.slice(0, S.shown);
   let lm = '';
-  if (list.length > S.shown) lm = `<div class="lm"><button class="btn o" data-more="1">Load more</button>${S.free ? `<small>Free: page ${S.lm + 1} of 3</small>` : `<small>${S.shown} of ${list.length}</small>`}</div>`;
+  if (list.length > S.shown) lm = `<div class="lm"><button class="btn o" data-more="1">Load more</button>${S.free ? `<small>Free: page ${S.lm + 1} of 2</small>` : `<small>${S.shown} of ${list.length}</small>`}</div>`;
   return `<div class="grid">${shown.map(x => card(x)).join('')}</div>${lm}`;
 }
 
@@ -695,35 +673,13 @@ function vDetail(idn) {
     </div></div>
     <div class="like"><h3>More like this</h3><div class="grid">${like.map(d => card(d)).join('')}</div></div>`;
 }
-const PLANS = [
-  {n:'Free', y:0, m:0, f:['30 breakouts to browse', 'Sorted by Breakout Score', 'First row of any filter or brand']},
-  {n:'Creator', y:29, m:36.25, f:['Every breakout and brand', 'Every sort and filter, including Recently added', 'Analyze any breakout', '50 scripts a month', 'Save breakouts to your Library']},
-  {n:'Pro', y:79, m:98.75, f:['Everything in Creator', '250 scripts a month']},
-];
-const WHY = {limit:["You've seen 30 free breakouts", 'There are more here, and new ones every day.'], sort:['Sort by anything on Creator and Pro', 'Free shows breakouts by Breakout Score. Recently added, most viewed, save rate and engagement come with a plan.'], gate:['See every breakout', 'Every brand and every filter, with Analyze and script.']};
-function vPlans() {
-  const [h, p] = WHY[S.payWhy] || ['Pick your plan', 'Every brand and every filter, with Analyze and script.'];
-  const top = DATA.slice().sort((a, b) => b.score - a.score).slice(0, 6);
-  return `<button class="bk" data-back="1">${ic('back')}Back</button>
-    <div class="pl-hd"><h1>${h}</h1><p>${p} <b class="num">${DATA.length}</b> breakouts across <b class="num">${Object.keys(BRANDS).length}</b> brands right now.</p></div>
-    <div class="pl-proof">${top.map(x => `<div style="background-image:url(img/${x.img}.jpg)"></div>`).join('')}</div>
-    <div class="pl-tg"><div><button class="${S.yearly ? 'on' : ''}" data-bill="y">Yearly<small>20% off</small></button><button class="${S.yearly ? '' : 'on'}" data-bill="m">Monthly</button></div></div>
-    <div class="pl-g">${PLANS.map(pl => { const pr = S.yearly ? pl.y : pl.m, cur = pl.n === 'Free' ? S.free : !S.free && pl.n === 'Pro';
-      return `<div class="pl-c ${pl.n === 'Creator' ? 'on' : ''}"><h3>${pl.n}</h3>
-        <div class="pr num">$${pr % 1 ? pr.toFixed(2) : pr}<small>/mo</small></div>
-        <div class="bl num">${pl.y ? (S.yearly ? '$' + pl.y * 12 + ' billed yearly' : 'billed monthly') : ''}</div>
-        <ul>${pl.f.map(t => `<li>${t}</li>`).join('')}</ul>
-        ${cur ? '<button class="btn o" disabled>Your plan</button>' : pl.n === 'Free' ? '<button class="btn o" data-back="1">Keep browsing free</button>' : `<button class="btn ${pl.n === 'Creator' ? 'p' : 'k'}" data-plan="${pl.n}">Get ${pl.n}</button>`}</div>`; }).join('')}</div>
-    ${S.free ? '<p class="pl-ft">Already a member? <button data-signin="1">Sign in</button></p>' : ''}
-    <span class="dvn">DEV: prices and script limits from the 30 Oct pricing. "Get" goes straight to checkout, so it's one click from the paywall.</span>`;
-}
 function vSaved() {
   const list = DATA.filter(x => S.saved.has(x.id));
   return `<div class="th1"><h1>Saved</h1><p>${list.length} saved breakouts</p></div>${list.length ? `<div class="grid">${list.map(x => card(x)).join('')}</div>` : `<div class="empty"><h2>Nothing saved yet</h2><p>Tap Save on any breakout.</p><button class="btn o" data-go="#/breakouts">Browse breakouts</button></div>`}`;
 }
 
 // ---------- render ----------
-const viewHtml = r => r.p === 'plans' ? vPlans() : r.p === 'brands' ? vBrands() : r.p === 'brand' ? vBrand(r.a) : r.p === 'b' ? vDetail(r.a) : r.p === 'saved' ? vSaved() : vFeed();
+const viewHtml = r => r.p === 'brands' ? vBrands() : r.p === 'brand' ? vBrand(r.a) : r.p === 'b' ? vDetail(r.a) : r.p === 'saved' ? vSaved() : vFeed();
 let lastRoute = '';
 function render() {
   const r = route();
@@ -750,7 +706,8 @@ function closeAll() { $('modal').classList.remove('on'); $('sheet').classList.re
 const payHtml = (title, sub) => `<div class="lk">${ic('lock')}</div><h2>${title}</h2><p>${sub}</p>
   <div class="plans"><div class="plan on"><b>Creator</b><ul><li>Every breakout and brand</li><li>Every sort and filter</li><li>Analyze and script</li></ul></div>
   <div class="plan"><b>Pro</b><ul><li>Everything in Creator</li><li>More scripts each month</li></ul></div></div>
-  <button class="btn p" data-toast="Goes to today's plans page">See plans · Creator $29/mo billed yearly</button><div class="alt">Already a member? <button data-signin="1">Sign in</button></div>`;
+  <button class="btn p" data-toast="Goes to today's plans page">See plans · Creator $29/mo billed yearly</button><div class="alt">Already a member? <button data-signin="1">Sign in</button></div>
+  <span class="dev" style="display:block;margin-top:12px;text-align:center">DEV: use the paywall popup that's live today</span>`;
 const signupHtml = `<h2>Create a free account to analyze this breakout</h2><p>We'll show you why it worked and write your version.</p>
   <button class="gbtn" data-toast="Google sign-up, same as today"><i></i>Continue with Google</button><button class="btn k" data-toast="Email sign-up, same as today">Continue with email</button>
   <div class="alt">Already a member? <button data-signin="1">Sign in</button></div>`;
@@ -775,19 +732,17 @@ document.addEventListener('click', e => {
   if (d.rm) { if (d.rm === 'q') { S.q = ''; $('q').value = ''; } else if (d.rm === 'rv') S.r.v = 0; else if (d.rm === 'rl') { S.r.lo = 0; S.r.hi = LT; } else S.f[d.rm].delete(d.v); S.shown = 10; S.lm = 0; return render(); }
   if (d.clear) { resetF(); return render(); }
   if (d.sortopen) { S.sortOpen = S.sortOpen === d.sortopen ? false : d.sortopen; return render(); }
-  if (d.lock) { S.sortOpen = false; S.payWhy = 'sort'; return go('#/plans'); }
+  if (d.lock) { S.sortOpen = false; render(); return openModal(payHtml('Sort by anything on Creator and Pro', 'Free shows breakouts by Breakout Score. Recently added, most viewed, save rate and engagement come with a plan.')); }
   if (d.sort) { if (d.sort === 'added') S.newSeen = true; S.sort = d.sort; S.sortOpen = false; S.shown = 10; S.lm = 0; return render(); }
   if (d.bsort) { S.bsort = d.bsort; S.sortOpen = false; return render(); }
   if (d.more) {
-    if (S.free && S.lm >= 2) { S.payWhy = 'limit'; return go('#/plans'); }
+    if (S.free && S.lm >= 1) return openModal(payHtml("You've seen 20 free breakouts", 'There are more here, and new ones every day.'));
     S.shown += PAGE; S.lm++; return render();
   }
-  if (d.pay) { S.payWhy = 'gate'; return go('#/plans'); }
-  if (d.bill) { S.yearly = d.bill === 'y'; return render(); }
-  if (d.plan) return toast('Goes to checkout for ' + d.plan + ', same as today');
+  if (d.pay) return openModal(payHtml('See every breakout', 'Every brand and every filter, with Analyze and script.'));
   if (d.analyze) { if (S.free) return openModal(signupHtml); return toast('Opens Analyze and script, same flow as today'); }
   if (d.signup) return openModal(signupHtml);
-  if (d.signin) { closeAll(); S.free = false; if (route().p === 'plans') { history.length > 1 ? history.back() : go('#/breakouts'); } else render(); return toast('Signed in as a Pro member'); }
+  if (d.signin) { closeAll(); S.free = false; render(); return toast('Signed in as a Pro member'); }
   if (d.save) { if (S.free) return openModal(signupHtml); const n = +d.save; S.saved.has(n) ? S.saved.delete(n) : S.saved.add(n); render(); return toast(S.saved.has(n) ? 'Saved to your Library' : 'Removed from your Library'); }
   if (d.copy) { const x = DATA.find(y => y.id === +d.copy); navigator.clipboard?.writeText(slides(x).map((s, i) => (i + 1) + '. ' + s).join('\n')).catch(() => {}); return toast('Slide text copied'); }
   if (d.slide) { S.slide = Math.max(0, S.slide + +d.slide); return render(); }
