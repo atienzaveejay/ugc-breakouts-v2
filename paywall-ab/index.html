@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lv.sheet{z-index:3;background:var(--paper);position:absolute;left:0;right:0;bottom:0;max-height:92%;padding:10px 20px 24px;border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:14px;overflow:auto}
 .desk .lv.sheet{border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:860px;max-height:86%;padding:24px;left:50%;top:50%;bottom:auto;right:auto;transform:translate(-50%,-50%)}
 .desk .lv.sheet>:not(.tier){grid-column:1/-1}
-.desk .lv .bill,.desk .lv .go{justify-self:center;width:100%;max-width:420px}
+.desk .lv .bill,.desk .lv .lgo{justify-self:center;width:100%;max-width:420px}
 .desk .lv .bill{max-width:360px}
 .lv .grab{background:var(--hair);border-radius:3px;align-self:center;width:40px;height:5px;flex:none}
 .desk .lv .grab{display:none}
@@ -119,7 +119,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nw .vid small{font-size:13px;color:var(--mid)}
 .nw .vid small span{color:var(--red);background:var(--pink);border-radius:4px;padding:1px 6px;font-weight:700}
 /* quotes */
-.qs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}
+.qs{flex:none;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}
 .qs::-webkit-scrollbar{display:none}
 .q{flex:0 0 78%;scroll-snap-align:start;background:#fff;border-radius:8px;padding:12px 14px;box-shadow:0 0 0 1px var(--hair);display:flex;flex-direction:column;gap:10px;margin:0}
 .q blockquote{margin:0;font-size:14px;line-height:1.4;font-weight:500}
@@ -322,7 +322,7 @@ function today(el){
     const tiers=["pro","creator"].map(k=>{const p=PLANS[k];const per=st.y?p.y/12:p.m;const save=Math.round(p.m*12-p.y);
       return `<button class="tier${st.pick===k?" on":""}" data-k="${k}"><span class="top"><span class="rd"></span><b>${p.name}</b><span class="sp"></span>${p.pop?'<span class="popt">Most popular</span>':""}</span><span class="pr"><b>${fmt(per)}</b><span>/mo</span>${st.y?`<s>${fmt(p.m)}</s>`:""}</span><span class="bl">${st.y?`Billed ${fmt(p.y)} yearly · you save ${fmt(save)}`:"Billed monthly"}</span><ul>${p.f.map(f=>`<li>${ck}<span>${f}</span></li>`).join("")}</ul></button>`}).join("");
     const p=PLANS[st.pick];
-    s.innerHTML=`<span class="grab"></span>${vidRow()}<h2>Unlock every breakout</h2><p class="lede">Free opens 5 per search. Creator and Pro open all of them.</p><div class="bill${st.y?"":" m"}"><span class="kn"></span><button class="${st.y?"on":""}" data-y="1">Yearly <span class="svt">save up to 20%</span></button><button class="${st.y?"":"on"}" data-y="0">Monthly</button></div>${tiers}<a class="b b1 go" href="#today">Continue · ${p.name} · ${st.y?fmt(p.y)+"/yr":fmt(p.m)+"/mo"}</a><button class="b b3 go">Not now</button>`;
+    s.innerHTML=`<span class="grab"></span>${vidRow()}<h2>Unlock every breakout</h2><p class="lede">Free opens 5 per search. Creator and Pro open all of them.</p><div class="bill${st.y?"":" m"}"><span class="kn"></span><button class="${st.y?"on":""}" data-y="1">Yearly <span class="svt">save up to 20%</span></button><button class="${st.y?"":"on"}" data-y="0">Monthly</button></div>${tiers}<a class="b b1 lgo" href="#today">Continue · ${p.name} · ${st.y?fmt(p.y)+"/yr":fmt(p.m)+"/mo"}</a><button class="b b3 lgo">Not now</button>`;
   };
   s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});
   draw();
