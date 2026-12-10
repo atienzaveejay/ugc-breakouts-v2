@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UGCB paywall A/B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#ECE7E2; --page-ink:#2A2321; --page-mid:#6F6560; --page-line:#D6CDC5;
+  --paper:#F6F2EE; --card:#FFFFFF; --ink:#171312; --mid:#6F6560; --soft:#9A908A; --hair:#E8E0D9; --line:#D6CDC5; --track:#E4DCD5; --pill:#EAE3DD;
+  --coral:#FF4F5E; --red:#D8304A; --pink:#FFE4E6; --teal:#0B7B7F; --teal-d:#08666A; --teal-soft:#E2F3F3;
+  --sh:0 1px 2px rgba(23,19,18,.06),0 4px 10px rgba(23,19,18,.06),0 12px 28px rgba(23,19,18,.08);
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--page-ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ===== review page (same as visual-tightening) ===== */
+.wrap{max-width:1500px;margin:0 auto;padding:32px 16px 80px}
+.intro{max-width:760px;margin:0 0 8px}
+.intro h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+.intro p{margin:0 0 6px;color:var(--page-mid)}
+.intro p b{color:var(--page-ink)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.jump a{height:36px;padding:0 14px;border-radius:8px;background:#fff;color:var(--page-ink);font-weight:700;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;box-shadow:0 0 0 1px var(--page-line)}
+.rel{border-top:2px solid var(--page-ink);margin:48px 0 0;padding:20px 0 0}
+.rel>h2{margin:0 0 4px;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.rel>p{margin:0 0 8px;color:var(--page-mid);max-width:760px}
+.group{border-top:1px solid var(--page-line);margin:24px 0 0;padding:24px 0 8px}
+.group>h3{margin:0 0 4px;font-size:20px;letter-spacing:-.015em;line-height:1.2}
+.group>p{margin:0 0 16px;color:var(--page-mid);max-width:760px}
+.row{display:flex;flex-wrap:wrap;gap:28px 24px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lbl{margin:0;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.lbl i{font-style:normal;display:inline-grid;place-items:center;height:22px;padding:0 8px;border-radius:4px;background:var(--ink);color:#fff;font-size:12px}
+.lbl i.bf{background:#B5ABA4}
+.cap{margin:0;font-size:14px;color:var(--page-mid);line-height:1.45;max-width:390px}
+.dev{list-style:none;margin:20px 0 0;padding:16px 18px;background:#FFF8E1;border:1px dashed #E2B53A;border-radius:8px;max-width:1100px;counter-reset:d}
+.dev>b{display:block;font-size:13px;font-weight:800;color:#7A5B00;margin:0 0 8px}
+.dev li{counter-increment:d;position:relative;padding:0 0 0 28px;margin:0 0 7px;font-size:14px;line-height:1.5;color:#3D3426}
+.dev li::before{content:counter(d);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:4px;background:#F2D98A;color:#5C4500;font-size:12px;font-weight:800;display:grid;place-items:center}
+.dev code{font-size:12.5px;background:#fff;border-radius:3px;padding:1px 4px}
+.mt{width:100%;max-width:1100px;border-collapse:collapse;font-size:14px;margin:8px 0 0}
+.mt th{text-align:left;font-size:13px;color:var(--page-mid);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--page-line)}
+.mt td{padding:9px 10px;border-bottom:1px solid var(--page-line);vertical-align:top;background:#F7F3EF}
+.mt td:first-child{font-weight:700;width:26%}
+
+/* ===== device frames ===== */
+.phone{width:390px;max-width:100%;height:844px;border-radius:28px;overflow:hidden;position:relative;flex:none;background:var(--paper);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 4px 12px rgba(42,35,33,.06),0 12px 30px rgba(42,35,33,.08)}
+.desk{width:1100px;max-width:100%;height:760px;border-radius:12px;overflow:hidden;position:relative;background:var(--paper);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 4px 12px rgba(42,35,33,.06)}
+/* app behind the popup */
+.bg{position:absolute;inset:0;padding:56px 14px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-content:start;color:var(--ink)}
+.desk .bg{padding:72px 28px 0;grid-template-columns:repeat(5,1fr);gap:14px}
+.bg::before{content:"Breakouts";position:absolute;left:16px;top:14px;font-size:24px;font-weight:800;letter-spacing:-.025em}
+.desk .bg::before{left:28px;top:20px;font-size:28px}
+.bg i{display:block;aspect-ratio:4/5;border-radius:12px;background:#d9d2cc center/cover}
+.scrim{position:absolute;inset:0;background:rgba(23,19,18,.38);z-index:2}
+
+/* ===== TODAY: live popup, CSS copied from ugcbreakouts.com (app-GUOa1EYB.css) ===== */
+.lv{--coral:#ff4f5e;--coral-d:#d8304a;--teal:#0b7b7f;--paper:#f4f0ec;--ink:#171312;--mid:#766c67;--hair:#e4dcd5;--pill:#eae3dd;font-size:15px;line-height:1.4;color:var(--ink)}
+.lv.sheet{z-index:3;background:var(--paper);position:absolute;left:0;right:0;bottom:0;max-height:92%;padding:10px 20px 24px;border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.desk .lv.sheet{border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:860px;max-height:86%;padding:24px;left:50%;top:50%;bottom:auto;right:auto;transform:translate(-50%,-50%)}
+.desk .lv.sheet>:not(.tier){grid-column:1/-1}
+.desk .lv .bill,.desk .lv .go{justify-self:center;width:100%;max-width:420px}
+.desk .lv .bill{max-width:360px}
+.lv .grab{background:var(--hair);border-radius:3px;align-self:center;width:40px;height:5px;flex:none}
+.desk .lv .grab{display:none}
+.lv h2{letter-spacing:-.03em;margin:0;font-size:24px}
+.lv .lede{color:var(--mid);margin:-6px 0 0;font-size:14px}
+.lv .vid{align-items:center;gap:12px;display:flex}
+.lv .vid b{font-size:14.5px;display:block}
+.lv .vid small{color:var(--mid);font-size:13px}
+.lv .vid small span{color:var(--coral-d);background:#ffe6e8;border-radius:999px;padding:1px 7px;font-weight:700}
+.lv .th{background:#d9d2cc center/cover;border-radius:9px;flex:none;width:48px;height:62px;filter:blur(1px)}
+.lv .bill{background:var(--pill);border-radius:14px;grid-template-columns:1fr 1fr;padding:4px;display:grid;position:relative}
+.lv .bill .kn{background:#fff;border-radius:11px;width:calc(50% - 4px);transition:transform .3s;position:absolute;top:4px;bottom:4px;left:4px;box-shadow:0 1px 2px #1713120f,0 2px 8px #1713120d}
+.lv .bill.m .kn{transform:translate(100%)}
+.lv .bill button{height:42px;font:700 14.5px var(--sans);color:var(--mid);justify-content:center;align-items:center;gap:6px;display:flex;position:relative}
+.lv .bill button.on{color:var(--ink)}
+.lv .svt{color:var(--teal);font-size:12px;font-weight:700}
+.lv .tier{border:2px solid var(--hair);text-align:left;width:100%;background:#fff;border-radius:18px;flex-direction:column;gap:12px;padding:18px;display:flex;transition:border-color .2s,box-shadow .2s}
+.lv .tier.on{border-color:var(--ink);box-shadow:0 10px 30px #1713121f}
+.lv .tier .top{align-items:center;gap:10px;display:flex}
+.lv .tier .top b{letter-spacing:-.02em;font-size:18px}
+.lv .tier .sp{flex:1}
+.lv .tier .rd{border:2px solid var(--hair);border-radius:50%;flex:none;place-items:center;width:22px;height:22px;display:grid}
+.lv .tier.on .rd{background:var(--ink);border-color:var(--ink)}
+.lv .tier.on .rd:after{content:"";background:#fff;border-radius:50%;width:8px;height:8px}
+.lv .tier .popt{color:var(--teal);font-size:13px;font-weight:700}
+.lv .tier .pr{align-items:baseline;gap:4px;display:flex}
+.lv .tier .pr b{letter-spacing:-.05em;font-variant-numeric:tabular-nums;font-size:38px;font-weight:800;line-height:1}
+.lv .tier .pr span{color:var(--mid);font-weight:650}
+.lv .tier .pr s{color:#9a908b;margin-left:6px;font-size:15px;font-weight:600}
+.lv .tier .bl{color:var(--mid);margin-top:-6px;font-size:13px}
+.lv .tier ul{border-top:1px solid var(--hair);flex-direction:column;gap:8px;margin:0;padding:12px 0 0;font-size:14px;list-style:none;display:flex}
+.lv .tier li{grid-template-columns:18px minmax(0,1fr);gap:8px;display:grid}
+.lv .tier li svg{width:16px;height:16px;color:var(--teal);margin-top:2px}
+.lv .b{min-height:52px;font:700 16px/1.1 var(--sans);text-align:center;border-radius:14px;justify-content:center;align-items:center;padding:0 18px;display:flex;text-decoration:none;flex:none}
+.lv .b1{background:var(--coral-d);color:#fff;box-shadow:0 6px 16px #d8304a3d}
+.lv .b3{color:var(--mid);min-height:44px;font-size:15px;font-weight:600}
+
+/* ===== VARIANT A + B: tightened (visual-tightening tokens) ===== */
+.nw{color:var(--ink);font-size:15px;line-height:1.4}
+.nw.sheet{z-index:3;background:var(--paper);position:absolute;left:0;right:0;bottom:0;max-height:92%;padding:10px 20px 22px;border-radius:16px 16px 0 0;display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:var(--sh)}
+.nw .grab{background:var(--track);border-radius:3px;align-self:center;width:40px;height:5px;flex:none}
+.desk .nw .grab{display:none}
+.nw h2{margin:0;font-size:24px;line-height:1.1;letter-spacing:-.025em;font-weight:800}
+.nw .lede{margin:-8px 0 0;font-size:14px;color:var(--mid)}
+.nw .vid{display:flex;align-items:center;gap:12px}
+.nw .vid .th{width:44px;height:56px;border-radius:6px;background:#d9d2cc center/cover;flex:none;filter:blur(1px)}
+.nw .vid b{display:block;font-size:14.5px;font-weight:700}
+.nw .vid small{font-size:13px;color:var(--mid)}
+.nw .vid small span{color:var(--red);background:var(--pink);border-radius:4px;padding:1px 6px;font-weight:700}
+/* quotes */
+.qs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}
+.qs::-webkit-scrollbar{display:none}
+.q{flex:0 0 78%;scroll-snap-align:start;background:#fff;border-radius:8px;padding:12px 14px;box-shadow:0 0 0 1px var(--hair);display:flex;flex-direction:column;gap:10px;margin:0}
+.q blockquote{margin:0;font-size:14px;line-height:1.4;font-weight:500}
+.q figcaption{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mid);margin-top:auto}
+.q figcaption img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
+.q figcaption b{color:var(--ink);font-weight:700}
+.qn{margin:-6px 0 0;font-size:12px;color:var(--soft)}
+/* billing switch */
+.bill{background:var(--pill);border-radius:8px;display:grid;grid-template-columns:1fr 1fr;padding:3px;position:relative}
+.bill .kn{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:#fff;border-radius:6px;transition:transform .25s;box-shadow:0 1px 2px rgba(23,19,18,.06),0 2px 6px rgba(23,19,18,.06)}
+.bill.m .kn{transform:translateX(100%)}
+.bill button{position:relative;height:38px;font-weight:700;font-size:14px;color:var(--mid);display:flex;align-items:center;justify-content:center;gap:6px}
+.bill button.on{color:var(--ink)}
+.bill small{color:var(--teal);font-size:12px;font-weight:700}
+/* compact tiers side by side */
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tr{background:#fff;border-radius:8px;padding:12px;text-align:left;box-shadow:0 0 0 1px var(--hair);display:flex;flex-direction:column;gap:4px;transition:box-shadow .15s}
+.tr.on{box-shadow:0 0 0 2px var(--ink),var(--sh)}
+.tr .tn{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
+.tr .tn small{margin-left:auto;font-size:12px;color:var(--teal);font-weight:700}
+.tr .tp{display:flex;align-items:baseline;gap:3px}
+.tr .tp b{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.tr .tp span{font-size:14px;color:var(--mid);font-weight:600}
+.tr .tp s{font-size:13px;color:var(--soft);margin-left:4px}
+.tr .tb{font-size:12.5px;color:var(--mid);line-height:1.3}
+.feat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px}
+.feat li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.feat li svg{width:16px;height:16px;color:var(--teal);margin-top:2px;stroke-width:2.6}
+.go{height:50px;border-radius:8px;background:var(--red);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;width:100%;flex:none;box-shadow:0 1px 2px rgba(216,48,74,.2),0 4px 12px rgba(216,48,74,.22)}
+.gl{display:flex;align-items:center;justify-content:center;gap:6px;margin:-6px 0 0;font-size:13px;color:var(--mid);font-weight:500}
+.gl svg{width:15px;height:15px;color:var(--teal)}
+.later{height:40px;color:var(--mid);font-weight:600;font-size:15px;flex:none}
+/* faq */
+.faq{border-top:1px solid var(--hair)}
+.faq details{border-bottom:1px solid var(--hair)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;font-size:14.5px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:18px;font-weight:600;color:var(--soft)}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{margin:-4px 0 12px;font-size:14px;color:var(--mid)}
+.faq a{color:var(--teal)}
+
+/* desktop modal for A and B */
+.desk .nw.sheet{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);border-radius:12px;max-height:90%;padding:24px}
+.desk .va.sheet{width:820px;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;align-content:start}
+.desk .va .full{grid-column:1/-1}
+.desk .va .qs{margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:repeat(3,1fr)}
+.desk .va .q{flex:none}
+.nw .lefty,.nw .righty{display:flex;flex-direction:column;gap:14px}
+
+/* ===== VARIANT B: the locked result first ===== */
+.nw.vb.sheet{top:44px;max-height:none;border-radius:16px 16px 0 0}
+.lock{background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--hair);overflow:hidden;flex:none}
+.lock .lh{display:flex;gap:12px;align-items:center;padding:12px}
+.lock .lh .th{width:52px;height:66px;border-radius:6px;background:#d9d2cc center/cover;flex:none}
+.lock .lh b{display:block;font-size:14.5px}
+.lock .lh small{font-size:13px;color:var(--mid)}
+.lock .sc{margin-left:auto;text-align:right}
+.lock .sc b{font-size:30px;font-weight:800;color:var(--teal);letter-spacing:-.04em;line-height:1;filter:blur(6px)}
+.lock .sc small{display:block;font-size:12px;color:var(--teal);font-weight:600}
+.lock .tabs{display:flex;gap:18px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:0 12px;font-size:14px;font-weight:700;color:var(--mid)}
+.lock .tabs span{padding:9px 0;position:relative}
+.lock .tabs .on{color:var(--ink)}
+.lock .tabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink)}
+.lock .body{position:relative;padding:12px}
+.lock .body p{margin:0 0 8px;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.2;filter:blur(7px);user-select:none}
+.lock .body i{display:block;height:10px;border-radius:5px;background:var(--track);margin:8px 0 0}
+.lock .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.lock .pin svg{width:15px;height:15px}
+.one{background:#fff;border-radius:8px;padding:12px 14px;box-shadow:0 0 0 2px var(--ink),var(--sh);display:flex;flex-direction:column;gap:8px}
+.one .top{display:flex;align-items:baseline;gap:8px}
+.one .top b{font-size:16px}
+.one .top .tp{margin-left:auto;display:flex;align-items:baseline;gap:3px}
+.one .top .tp strong{font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.one .top .tp span{font-size:14px;color:var(--mid);font-weight:600}
+.one .tb{font-size:12.5px;color:var(--mid);margin-top:-4px}
+.swap{display:flex;justify-content:center;gap:14px;font-size:13.5px;font-weight:600;color:var(--teal)}
+.swap button{text-decoration:underline;text-underline-offset:3px}
+.q1{background:transparent;box-shadow:none;padding:0 2px;flex:none}
+.q1 blockquote{font-size:15px}
+.desk .vb.sheet{top:50%;width:900px;display:grid;grid-template-columns:1.1fr 1fr;gap:14px 28px;align-content:start}
+@media (max-width:430px){.wrap{padding:24px 0 60px}.intro,.rel>h2,.rel>p,.group>h3,.group>p,.lbl,.cap{padding-left:12px;padding-right:12px}.phone{border-radius:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<div class="wrap">
+  <div class="intro">
+    <h1>UGCB paywall A/B</h1>
+    <p>Veejay, 10 Dec 2026. For Ivan.</p>
+    <p>Today is the popup that's live now. A and B are the two paywalls to test, 50/50. Prices and plan lines are the live ones. Quotes are real cold email replies, same names and avatars as the sales page. Handles are example data. Yellow boxes are dev notes for Lester.</p>
+    <div class="jump"><a href="#today">Today</a><a href="#a">A: same popup, with quotes</a><a href="#b">B: the locked result first</a><a href="#test">The test</a></div>
+  </div>
+
+  <!-- ================= TODAY ================= -->
+  <section class="rel" id="today">
+    <h2>Today</h2>
+    <p>The live popup when a free user opens a locked breakout. Copy, prices and styles taken from ugcbreakouts.com.</p>
+    <div class="group">
+      <div class="row">
+        <div class="col"><p class="lbl"><i class="bf">Today</i>Phone, 390 px</p><div class="phone" data-tpl="today"></div><p class="cap">Pro is picked first. The sheet scrolls: Creator, the button and Not now sit below the fold.</p></div>
+        <div class="col" style="flex:1;min-width:300px"><p class="lbl"><i class="bf">Today</i>Desktop</p><div class="desk" data-tpl="today"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= A ================= -->
+  <section class="rel" id="a">
+    <h2>A: same popup, with quotes</h2>
+    <p>Same trigger, same words, same plans. Three creator quotes up top, the two plans side by side, a refund line under the button and three short questions.</p>
+    <div class="group">
+      <div class="row">
+        <div class="col"><p class="lbl"><i>A</i>Phone, 390 px</p><div class="phone" data-tpl="a"></div><p class="cap">Swipe the quotes. Tap a plan, then the billing switch, the button updates. Scroll inside the phone for the questions.</p></div>
+        <div class="col" style="flex:1;min-width:300px"><p class="lbl"><i>A</i>Desktop</p><div class="desk" data-tpl="a"></div></div>
+      </div>
+    </div>
+    <ol class="dev"><b>DEV notes, A</b>
+      <li>Same component and trigger as today's popup (<code>UnlockSheet</code>). Same title, lede, prices, plan lines and button text.</li>
+      <li>Quotes: 3 cards in a swipe row on phones (78% wide, scroll-snap), 3 across on desktop. Text 14 px weight 500, avatar 26 px. Copy and avatars from the sales page (<code>sales-page-v5/a.html</code>), word for word.</li>
+      <li>Plans side by side: name, price, billed line only. The picked plan's lines show once, under both cards. Picked card = 2 px ink ring plus the layered shadow.</li>
+      <li>Under the button: shield icon + "Full refund, no questions asked" (same line as the home page plans).</li>
+      <li>3 questions as <code>&lt;details&gt;</code>, closed by default. Answers from the home page FAQ and the Account page (Manage billing).</li>
+      <li>Radius 8 px on cards and buttons, 16 px on the sheet top. Shadow: <code>0 1px 2px rgba(23,19,18,.06), 0 4px 10px rgba(23,19,18,.06), 0 12px 28px rgba(23,19,18,.08)</code>.</li>
+      <li>Send <code>variant: "a"</code> on every paywall event (see The test).</li>
+    </ol>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="rel" id="b">
+    <h2>B: the locked result first</h2>
+    <p>Shows what they just tried to open, blurred, with one plan picked for them. For when a free user runs out of analyses.</p>
+    <div class="group">
+      <div class="row">
+        <div class="col"><p class="lbl"><i>B</i>Phone, 390 px</p><div class="phone" data-tpl="b"></div><p class="cap">Tap "See Pro" or "Pay monthly" to switch. Scroll inside the phone.</p></div>
+        <div class="col" style="flex:1;min-width:300px"><p class="lbl"><i>B</i>Desktop</p><div class="desk" data-tpl="b"></div></div>
+      </div>
+    </div>
+    <ol class="dev"><b>DEV notes, B</b>
+      <li>Near full-height sheet on phones (top 44 px), 900 px modal on desktop: locked result left, plan right.</li>
+      <li>Locked card = the video they tapped: thumbnail, @handle, Breakout Score blurred (<code>filter: blur(6px)</code>), then the analysis tabs (Hook, Why it worked, What to film) with the text blurred and a "Unlock the analysis" pin. Use placeholder text under the blur, never the real analysis in the page source.</li>
+      <li>Lede = today's message for the limit hit ("You used your 3 free analyses."). Same for searches and scripts; for scripts, the locked card shows the script hook and beats blurred instead.</li>
+      <li>One plan shown: Creator, yearly, picked. "See Pro" swaps the card to Pro, "Pay monthly" swaps the price. Same checkout links as today.</li>
+      <li>Two quotes about the analysis under the plan, no cards, small text.</li>
+      <li>Button: "Continue · Creator · $468/yr" (today's button pattern), refund line under it, then Not now.</li>
+      <li>Send <code>variant: "b"</code> on every paywall event.</li>
+    </ol>
+  </section>
+
+  <!-- ================= TEST ================= -->
+  <section class="rel" id="test">
+    <h2>The test</h2>
+    <p>Each free user gets A or B the first time they hit a paywall and keeps it. 50/50.</p>
+    <table class="mt">
+      <tr><th>Step</th><th>Event</th><th>When</th></tr>
+      <tr><td>1. Paywall view</td><td><code>paywall_view</code></td><td>Popup or plans page opens. With variant, reason (searches, analyses, scripts, videos) and source screen.</td></tr>
+      <tr><td>2. Checkout start</td><td><code>checkout_start</code></td><td>Continue button tapped. With variant, plan and billing.</td></tr>
+      <tr><td>3. Paid</td><td><code>paid</code></td><td>Payment succeeds (Stripe webhook). With variant, plan, billing, card trial or paid.</td></tr>
+      <tr><td>Also</td><td><code>paywall_close</code></td><td>Not now, the scrim or Esc.</td></tr>
+    </table>
+    <ol class="dev"><b>DEV notes, the test</b>
+      <li>Assign on the user record (<code>paywall_variant</code> = a or b, random 50/50) the first time any paywall opens. Never re-roll. Logged-out paywalls: store it in a cookie and copy it to the user on sign-up.</li>
+      <li>Both variants show on every paywall trigger (popup and the plans page), so one user sees one design all the way through.</li>
+      <li>Admin: a small table per variant: paywall views, checkout starts, paid, and the two rates (checkout start / view, paid / view).</li>
+      <li>Same prices, plans and checkout in both. Only the design changes.</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+const PLANS={
+  pro:{name:"Pro",pop:true,m:124,y:1188,f:["Everything in Creator","300 searches a month","250 scripts a month"]},
+  creator:{name:"Creator",pop:false,m:49,y:468,f:["Every breakout open to analyze","Top Breakouts across every topic","Your Library: save breakouts and searches","100 searches a month","50 scripts a month"]}
+};
+const fmt=n=>"$"+(Number.isInteger(n)?n.toLocaleString("en-US"):n.toFixed(2));
+const ck='<svg class="ic"><use href="#i-check"/></svg>';
+const BG=["face","palette","brushes","closet","flatlay","oil","face","palette","brushes","closet"];
+const bg=()=>'<div class="bg">'+BG.map(x=>`<i style="background-image:url(img/${x}.jpg)"></i>`).join("")+'</div><div class="scrim"></div>';
+const QA=[
+  {t:"I was especially impressed by the script writer. It matched my actual profile, tone of voice, and writing style almost perfectly.",n:"Erin L.",r:"UGC creator",a:"rv-erin.svg"},
+  {t:"Honestly this site is a life saver!! ... I always have trouble with hooks and what to say during my voiceovers so this is a game changer for me.",n:"Jordyn R.",r:"UGC creator · 10.2K followers",a:"rv-jordyn.svg"},
+  {t:"TikTok’s creator insights show which videos are doing well, but I love the added context to tell creators WHY a particular video is performing.",n:"Simone B.",r:"UGC creator",a:"rv-simone.svg"}
+];
+const QB=[
+  {t:"I especially love the feature that explains why a certain video worked. Very detailed and to the point.",n:"Dana C.",r:"UGC creator",a:"rv-dana.svg"},
+  {t:"I love the breakdowns it gives. It’s different than just regular analytics.",n:"Morgan T.",r:"UGC creator",a:"rv-morgan.svg"}
+];
+const quote=(q,cls="q")=>`<figure class="${cls}"><blockquote>“${q.t}”</blockquote><figcaption><img src="img/${q.a}" alt=""><span><b>${q.n}</b> · ${q.r}</span></figcaption></figure>`;
+const vidRow=(cls)=>`<div class="vid"><span class="th" style="background-image:url(img/face.jpg)"></span><div><b>@glowwithmaya</b><small>•••• views · <span>••x usual</span></small></div></div>`;
+
+/* TODAY: live UnlockSheet markup */
+function today(el){
+  const st={pick:"pro",y:true};
+  el.innerHTML=bg()+'<div class="lv sheet" role="dialog"></div>';
+  const s=el.querySelector(".sheet");
+  const draw=()=>{
+    const tiers=["pro","creator"].map(k=>{const p=PLANS[k];const per=st.y?p.y/12:p.m;const save=Math.round(p.m*12-p.y);
+      return `<button class="tier${st.pick===k?" on":""}" data-k="${k}"><span class="top"><span class="rd"></span><b>${p.name}</b><span class="sp"></span>${p.pop?'<span class="popt">Most popular</span>':""}</span><span class="pr"><b>${fmt(per)}</b><span>/mo</span>${st.y?`<s>${fmt(p.m)}</s>`:""}</span><span class="bl">${st.y?`Billed ${fmt(p.y)} yearly · you save ${fmt(save)}`:"Billed monthly"}</span><ul>${p.f.map(f=>`<li>${ck}<span>${f}</span></li>`).join("")}</ul></button>`}).join("");
+    const p=PLANS[st.pick];
+    s.innerHTML=`<span class="grab"></span>${vidRow()}<h2>Unlock every breakout</h2><p class="lede">Free opens 5 per search. Creator and Pro open all of them.</p><div class="bill${st.y?"":" m"}"><span class="kn"></span><button class="${st.y?"on":""}" data-y="1">Yearly <span class="svt">save up to 20%</span></button><button class="${st.y?"":"on"}" data-y="0">Monthly</button></div>${tiers}<a class="b b1 go" href="#today">Continue · ${p.name} · ${st.y?fmt(p.y)+"/yr":fmt(p.m)+"/mo"}</a><button class="b b3 go">Not now</button>`;
+  };
+  s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});
+  draw();
+}
+
+/* A: same popup, tightened, quotes + FAQ */
+function varA(el){
+  const st={pick:"pro",y:true};
+  el.innerHTML=bg()+'<div class="nw va sheet" role="dialog"></div>';
+  const s=el.querySelector(".sheet");
+  const faq=`<div class="faq"><details><summary>What if it’s not for me?</summary><p>For a full refund of your latest subscription payment, email <a href="#a">dev@igniteamz.com</a>. No questions asked.</p></details><details><summary>How many scripts do I get?</summary><p>Creator: 50 scripts a month. Pro: 250 scripts a month.</p></details><details><summary>How do I cancel?</summary><p>Account, then Manage billing.</p></details></div>`;
+  const draw=()=>{
+    const p=PLANS[st.pick];
+    const tiers=`<div class="tiers">${["pro","creator"].map(k=>{const q=PLANS[k];const per=st.y?q.y/12:q.m;return `<button class="tr${st.pick===k?" on":""}" data-k="${k}"><span class="tn">${q.name}${q.pop?"<small>Most popular</small>":""}</span><span class="tp"><b>${fmt(per)}</b><span>/mo</span>${st.y?`<s>${fmt(q.m)}</s>`:""}</span><span class="tb">${st.y?`Billed ${fmt(q.y)} yearly`:"Billed monthly"}</span></button>`}).join("")}</div>`;
+    const bill=`<div class="bill${st.y?"":" m"}"><span class="kn"></span><button class="${st.y?"on":""}" data-y="1">Yearly <small>save up to 20%</small></button><button class="${st.y?"":"on"}" data-y="0">Monthly</button></div>`;
+    const feat=`<ul class="feat">${p.f.map(f=>`<li>${ck}<span>${f}</span></li>`).join("")}</ul>`;
+    const cta=`<a class="go" href="#a" style="text-decoration:none">Continue · ${p.name} · ${st.y?fmt(p.y)+"/yr":fmt(p.m)+"/mo"}</a><p class="gl"><svg class="ic"><use href="#i-shield"/></svg>Full refund, no questions asked</p>`;
+    const head=`<span class="grab full"></span><div class="full" style="display:flex;flex-direction:column;gap:14px">${vidRow()}<h2>Unlock every breakout</h2><p class="lede">Free opens 5 per search. Creator and Pro open all of them.</p></div>`;
+    const qs=`<div class="qs full">${QA.map(q=>quote(q)).join("")}</div>`;
+    s.innerHTML=head+qs+`<div class="lefty">${bill}${tiers}${feat}</div><div class="righty">${cta}${faq}<button class="later">Not now</button></div>`;
+  };
+  s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});
+  draw();
+}
+
+/* B: locked result first, one plan */
+function varB(el){
+  const st={pick:"creator",y:true};
+  el.innerHTML=bg()+'<div class="nw vb sheet" role="dialog"></div>';
+  const s=el.querySelector(".sheet");
+  const lock=`<div class="lock"><div class="lh"><span class="th" style="background-image:url(img/face.jpg)"></span><div><b>@glowwithmaya</b><small>Skincare · 0:24</small></div><div class="sc"><b>94</b><small>Breakout Score</small></div></div><div class="tabs"><span class="on">Hook</span><span>Why it worked</span><span>What to film</span></div><div class="body"><p>The first line names the problem before the product shows up</p><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i><i style="width:60%"></i><span class="pin"><svg class="ic"><use href="#i-lock"/></svg>Unlock the analysis</span></div></div>`;
+  const draw=()=>{
+    const p=PLANS[st.pick];const other=st.pick==="creator"?"pro":"creator";const per=st.y?p.y/12:p.m;
+    const one=`<div class="one"><div class="top"><b>${p.name}</b><span class="tp"><strong>${fmt(per)}</strong><span>/mo</span></span></div><span class="tb">${st.y?`Billed ${fmt(p.y)} yearly`:"Billed monthly"}</span><ul class="feat">${p.f.slice(-3).map(f=>`<li>${ck}<span>${f}</span></li>`).join("")}</ul></div>`;
+    const swap=`<div class="swap"><button data-k="${other}">See ${PLANS[other].name}</button><button data-y="${st.y?0:1}">${st.y?"Pay monthly":"Pay yearly"}</button></div>`;
+    const cta=`<a class="go" href="#b" style="text-decoration:none">Continue · ${p.name} · ${st.y?fmt(p.y)+"/yr":fmt(p.m)+"/mo"}</a><p class="gl"><svg class="ic"><use href="#i-shield"/></svg>Full refund, no questions asked</p>`;
+    s.innerHTML=`<span class="grab"></span><div class="lefty"><h2>See why this one broke out</h2><p class="lede">You used your 3 free analyses.</p>${lock}</div><div class="righty">${one}${swap}${cta}${QB.map(q=>quote(q,"q q1")).join("")}<button class="later">Not now</button></div>`;
+  };
+  s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});
+  draw();
+}
+document.querySelectorAll("[data-tpl]").forEach(el=>({today,a:varA,b:varB})[el.dataset.tpl](el));
+</script>
+</body>
+</html>
