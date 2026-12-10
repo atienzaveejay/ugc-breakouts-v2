@@ -618,7 +618,7 @@ const SHOTS = [
 ];
 for (const s of SHOTS) {
   const el = document.createElement('div'); el.className = 'col shot';
-  el.innerHTML = `<p class="lbl"><i class="${s.b ? 'bf' : ''}">${s.b ? 'Before' : 'After'}</i>${s.t.replace(/^(Before|After)(: )?/, '')}${s.html ? '<button class="rp">Play again</button>' : ''}</p>
+  el.innerHTML = `<p class="lbl"><i class="${s.b ? 'bf' : ''}">${s.b ? 'Before' : 'After'}</i>${(t => t.charAt(0).toUpperCase() + t.slice(1))(s.t.replace(/^(Before|After)(: )?/, ''))}${s.html ? '<button class="rp">Play again</button>' : ''}</p>
     <div class="screen ${s.img ? 'img' : ''}" ${s.k ? `id="sc-${s.k}"` : ''}>${s.img ? `<img src="before/${s.img}" alt="">` : s.html + (s.zones ? zones : '')}</div><p class="cap">${s.d}</p>`;
   document.getElementById(s.g).appendChild(el);
   if (s.html) el.querySelector('.rp').onclick = () => { document.getElementById('sc-' + s.k).innerHTML = s.html + (s.zones ? zones : ''); };
