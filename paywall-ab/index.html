@@ -239,6 +239,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .desk .v2 .sc.r{padding:24px 24px 14px 14px}
 .desk .v2 .ft{grid-column:2;box-shadow:none;padding:0 24px 20px 14px}
 .desk .v2 .grab{display:none}
+.qr{display:grid;flex:none}
+.qr .q{grid-area:1/1;opacity:0;transition:opacity .6s;pointer-events:none;padding:12px 14px;gap:10px}
+.qr .q.on{opacity:1;pointer-events:auto}
+.qr .q blockquote{font-size:14px}
+.qr .q figcaption img{width:30px;height:30px}
+.qdots{display:flex;justify-content:center;gap:5px;margin:-6px 0 0}
+.qdots i{width:5px;height:5px;border-radius:50%;background:var(--line)}
+.qdots i.on{background:var(--ink)}
+
 .phone .nw.v2.vb.sheet{top:auto;max-height:92%}
 @media (max-width:430px){.wrap{padding:24px 0 60px}.intro,.rel>h2,.rel>p,.group>h3,.group>p,.lbl,.cap{padding-left:12px;padding-right:12px}.phone{border-radius:0}}
 </style>
@@ -272,7 +281,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <!-- ================= A ================= -->
   <section class="rel" id="a">
     <h2>A: proof first</h2>
-    <p>Headline names the limit they hit, then one short creator quote. Plan block and button are the same as B.</p>
+    <p>Headline names the limit they hit, then a creator quote that changes every 4 seconds. Plan block and button are the same as B.</p>
     <div class="group">
       <div class="row">
         <div class="col"><p class="lbl"><i>A</i>Phone, 390 px</p><div class="phone" data-tpl="a"></div><p class="cap">The button stays pinned at the bottom. Tap Pro or "Pay monthly instead" and it updates.</p></div>
@@ -300,7 +309,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <li>Creator yearly is picked by default (today picks Pro). Pro shows as a smaller row under it; tapping it swaps. "Pay monthly instead" is a text link, not a switch.</li>
       <li>Plan card: name, "Save 20%" badge (yearly only), price per month, one line of limits ("100 searches · 50 scripts a month"). Pro row: name and price only.</li>
       <li>Button: "Continue with [plan]", no price on the button. One line under it: "$468/yr · Cancel anytime · Full refund" (shield icon). Same checkout links as today.</li>
-      <li>Headline follows the limit hit: searches, analyses or scripts ("You've used your 3 free searches"). A shows the limit line + 1 short creator quote (sales page copy and avatar, word for word). B shows the locked card: thumbnail, @handle, Breakout Score blurred (<code>filter: blur(6px)</code>), Hook / Why it worked / What to film tabs with placeholder text blurred and an "Unlock the analysis" pin. Never put the real analysis in the page source. For scripts, the locked card shows the script hook and beats blurred.</li>
+      <li>Headline follows the limit hit: searches, analyses or scripts ("You've used your 3 free searches"). A shows the limit line + one quote card that fades to the next quote every 4 s (5 short quotes from the sales page, word for word, shuffled per user, small dots under it). Avatars are AI-generated photos of people who don't exist (img/av-*.jpg); swap in a creator's own photo if they OK it. B shows the locked card: thumbnail, @handle, Breakout Score blurred (<code>filter: blur(6px)</code>), Hook / Why it worked / What to film tabs with placeholder text blurred and an "Unlock the analysis" pin. Never put the real analysis in the page source. For scripts, the locked card shows the script hook and beats blurred.</li>
       <li>Send <code>variant: "a"</code> or <code>"b"</code> on every paywall event (see The test).</li>
     </ol>
   </section>
@@ -378,13 +387,22 @@ function foot(st,id){
 }
 function wire(s,st,draw){s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});draw();}
 
+const QR=[
+  {t:"I love the breakdowns it gives. It’s different than just regular analytics.",n:"Morgan T.",r:"UGC creator",a:"av-morgan.jpg"},
+  {t:"I especially love the feature that explains why a certain video worked. Very detailed and to the point.",n:"Dana C.",r:"UGC creator",a:"av-dana.jpg"},
+  {t:"Little tweaks can make a huge difference, and the analysis tool really helps point those out.",n:"Rachel P.",r:"Lifestyle and mom UGC creator",a:"av-rachel.jpg"},
+  {t:"I genuinely love how personalized the scripts are and how naturally they align with my content style.",n:"Tasha W.",r:"UGC creator · 45K followers",a:"av-tasha.jpg"},
+  {t:"I was especially impressed by the script writer. It matched my actual profile, tone of voice, and writing style almost perfectly.",n:"Erin L.",r:"UGC creator",a:"av-erin.jpg"}
+];
+const shuffled=()=>QR.map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function rotator(el){let i=0;setInterval(()=>{const qs=el.querySelectorAll(".qr .q"),ds=el.querySelectorAll(".qdots i");if(!qs.length)return;i=(i+1)%qs.length;qs.forEach((q,k)=>q.classList.toggle("on",k===i));ds.forEach((d,k)=>d.classList.toggle("on",k===i));},4000);}
 /* A: proof first */
 function varA(el){
-  const st={pick:"creator",y:true};
-  el.innerHTML=bg()+'<div class="nw v2 va sheet" role="dialog"></div>';
+  const st={pick:"creator",y:true};const QS=shuffled();
+  el.innerHTML=bg()+'<div class="nw v2 va sheet" role="dialog"></div>';rotator(el);
   const s=el.querySelector(".sheet");
   wire(s,st,()=>{
-    const head=`<span class="grab"></span><h2>You've used your 3 free searches</h2><div class="q2">${quote(QB[1])}</div>`;
+    const head=`<span class="grab"></span><h2>You've used your 3 free searches</h2><div class="qr">${QS.map((q,k)=>quote(q,"q"+(k===0?" on":""))).join("")}</div><div class="qdots">${QS.map((q,k)=>`<i class="${k===0?"on":""}"></i>`).join("")}</div>`;
     s.innerHTML=`<div class="sc">${head}</div><div class="sc r">${planBlock(st)}</div>${foot(st,"a")}`;
     if(!el.classList.contains("desk")){const sc=s.querySelectorAll(".sc");sc[0].insertAdjacentHTML("beforeend",sc[1].innerHTML);sc[1].remove();}
   });
