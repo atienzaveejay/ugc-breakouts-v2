@@ -201,6 +201,44 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .q1{background:transparent;box-shadow:none;padding:0 2px;flex:none}
 .q1 blockquote{font-size:15px}
 .desk .vb.sheet{top:50%;width:900px;display:grid;grid-template-columns:1.1fr 1fr;gap:14px 28px;align-content:start}
+
+/* ===== v2 (14 Dec): shared plan block, sticky CTA ===== */
+.nw.v2.sheet{padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column}
+.v2 .sc{flex:1;min-height:0;overflow:auto;padding:10px 20px 14px;display:flex;flex-direction:column;gap:14px}
+.v2 .ft{flex:none;padding:12px 20px 16px;background:var(--paper);box-shadow:0 -1px 0 var(--hair),0 -8px 20px rgba(23,19,18,.05);display:flex;flex-direction:column;gap:6px}
+.v2 .go{height:54px;font-size:17px;border-radius:10px}
+.v2 .fine{margin:0;text-align:center;font-size:12.5px;color:var(--mid);line-height:1.4}
+.v2 .fine svg{width:13px;height:13px;color:var(--teal);vertical-align:-2px;margin-right:3px}
+.v2 .later{height:34px;font-size:14.5px}
+.v2 h2{font-size:23px}
+.v2 .out{margin:-8px 0 0;font-size:14.5px;color:var(--ink)}
+.pk{background:#fff;border-radius:10px;padding:14px;box-shadow:0 0 0 2px var(--ink),var(--sh);display:flex;flex-direction:column;gap:8px;text-align:left;width:100%}
+.pk .top{display:flex;align-items:center;gap:8px}
+.pk .rd{width:20px;height:20px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.pk .rd::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.pk .top b{font-size:17px}
+.pk .badge{font-size:12px;font-weight:800;color:var(--teal-d);background:var(--teal-soft);border-radius:4px;padding:2px 7px}
+.pk .tp{margin-left:auto;display:flex;align-items:baseline;gap:3px}
+.pk .tp strong{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.pk .tp span{font-size:14px;color:var(--mid);font-weight:600}
+.pk .tb{font-size:13px;color:var(--mid);margin-top:-4px}
+.pk .feat{border-top:1px solid var(--hair);padding-top:10px}
+.alt{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:10px;padding:11px 14px;box-shadow:0 0 0 1px var(--hair);text-align:left;font-size:14px}
+.alt .rd0{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.alt b{font-size:15px}
+.alt small{color:var(--mid);font-size:13px}
+.alt .ap{margin-left:auto;font-weight:700;white-space:nowrap}
+.mlink{align-self:center;font-size:13.5px;font-weight:600;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.q2{display:flex;flex-direction:column;gap:8px}
+.q2 .q{flex:none;padding:10px 12px;gap:8px}
+.q2 .q blockquote{font-size:13.5px}
+.v2 .lock .body p{font-size:15px}
+.v2 .lock .body i{height:8px;margin:6px 0 0}
+.desk .nw.v2.sheet{width:860px;max-height:92%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding:0}
+.desk .v2 .sc{padding:24px 14px 14px 24px}
+.desk .v2 .sc.r{padding:24px 24px 14px 14px}
+.desk .v2 .ft{grid-column:2;box-shadow:none;padding:0 24px 20px 14px}
+.desk .v2 .grab{display:none}
 @media (max-width:430px){.wrap{padding:24px 0 60px}.intro,.rel>h2,.rel>p,.group>h3,.group>p,.lbl,.cap{padding-left:12px;padding-right:12px}.phone{border-radius:0}}
 </style>
 </head>
@@ -213,9 +251,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div class="wrap">
   <div class="intro">
     <h1>UGCB paywall A/B</h1>
-    <p>Veejay, 10 Dec 2026. For Ivan.</p>
-    <p>Today is the popup that's live now. A and B are the two paywalls to test, 50/50. Prices and plan lines are the live ones. Quotes are real cold email replies, same names and avatars as the sales page. Handles are example data. Yellow boxes are dev notes for Lester.</p>
-    <div class="jump"><a href="#today">Today</a><a href="#a">A: same popup, with quotes</a><a href="#b">B: the locked result first</a><a href="#test">The test</a></div>
+    <p>Veejay, 10 Dec 2026, redone 14 Dec from paywall research. For Ivan.</p>
+    <p>Today is the popup that's live now. A and B are the two paywalls to test, 50/50. They share the same plan block and button; only the top half differs, so the test reads clean. Prices and plan lines are the live ones. Quotes are real cold email replies, same names and avatars as the sales page. Handles are example data. Yellow boxes are dev notes for Lester.</p>
+    <div class="jump"><a href="#today">Today</a><a href="#a">A: proof first</a><a href="#b">B: your locked result first</a><a href="#test">The test</a></div>
   </div>
 
   <!-- ================= TODAY ================= -->
@@ -232,43 +270,37 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
   <!-- ================= A ================= -->
   <section class="rel" id="a">
-    <h2>A: same popup, with quotes</h2>
-    <p>Same trigger, same words, same plans. Three creator quotes up top, the two plans side by side, a refund line under the button and three short questions.</p>
+    <h2>A: proof first</h2>
+    <p>Headline names the limit they hit, one line on what they keep getting, then 2 real creator quotes. Plan block and button are the same as B.</p>
     <div class="group">
       <div class="row">
-        <div class="col"><p class="lbl"><i>A</i>Phone, 390 px</p><div class="phone" data-tpl="a"></div><p class="cap">Swipe the quotes. Tap a plan, then the billing switch, the button updates. Scroll inside the phone for the questions.</p></div>
+        <div class="col"><p class="lbl"><i>A</i>Phone, 390 px</p><div class="phone" data-tpl="a"></div><p class="cap">The button stays pinned at the bottom. Tap Pro or "Pay monthly instead" and it updates.</p></div>
         <div class="col" style="flex:1;min-width:300px"><p class="lbl"><i>A</i>Desktop</p><div class="desk" data-tpl="a"></div></div>
       </div>
     </div>
-    <ol class="dev"><b>DEV notes, A</b>
-      <li>Same component and trigger as today's popup (<code>UnlockSheet</code>). Same title, lede, prices, plan lines and button text.</li>
-      <li>Quotes: 3 cards in a swipe row on phones (78% wide, scroll-snap), 3 across on desktop. Text 14 px weight 500, avatar 26 px. Copy and avatars from the sales page (<code>sales-page-v5/a.html</code>), word for word.</li>
-      <li>Plans side by side: name, price, billed line only. The picked plan's lines show once, under both cards. Picked card = 2 px ink ring plus the layered shadow.</li>
-      <li>Under the button: shield icon + "Full refund, no questions asked" (same line as the home page plans).</li>
-      <li>3 questions as <code>&lt;details&gt;</code>, closed by default. Answers from the home page FAQ and the Account page (Manage billing).</li>
-      <li>Radius 8 px on cards and buttons, 16 px on the sheet top. Shadow: <code>0 1px 2px rgba(23,19,18,.06), 0 4px 10px rgba(23,19,18,.06), 0 12px 28px rgba(23,19,18,.08)</code>.</li>
-      <li>Send <code>variant: "a"</code> on every paywall event (see The test).</li>
-    </ol>
   </section>
 
   <!-- ================= B ================= -->
   <section class="rel" id="b">
-    <h2>B: the locked result first</h2>
-    <p>Shows what they just tried to open, blurred, with one plan picked for them. For when a free user runs out of analyses.</p>
+    <h2>B: your locked result first</h2>
+    <p>Shows the video they just tapped, with its Breakout Score and analysis blurred. Same plan block and button as A.</p>
     <div class="group">
       <div class="row">
-        <div class="col"><p class="lbl"><i>B</i>Phone, 390 px</p><div class="phone" data-tpl="b"></div><p class="cap">Tap "See Pro" or "Pay monthly" to switch. Scroll inside the phone.</p></div>
+        <div class="col"><p class="lbl"><i>B</i>Phone, 390 px</p><div class="phone" data-tpl="b"></div><p class="cap">Same controls as A. Scroll inside the phone; the button stays put.</p></div>
         <div class="col" style="flex:1;min-width:300px"><p class="lbl"><i>B</i>Desktop</p><div class="desk" data-tpl="b"></div></div>
       </div>
     </div>
-    <ol class="dev"><b>DEV notes, B</b>
-      <li>Near full-height sheet on phones (top 44 px), 900 px modal on desktop: locked result left, plan right.</li>
-      <li>Locked card = the video they tapped: thumbnail, @handle, Breakout Score blurred (<code>filter: blur(6px)</code>), then the analysis tabs (Hook, Why it worked, What to film) with the text blurred and a "Unlock the analysis" pin. Use placeholder text under the blur, never the real analysis in the page source.</li>
-      <li>Lede = today's message for the limit hit ("You used your 3 free analyses."). Same for searches and scripts; for scripts, the locked card shows the script hook and beats blurred instead.</li>
-      <li>One plan shown: Creator, yearly, picked. "See Pro" swaps the card to Pro, "Pay monthly" swaps the price. Same checkout links as today.</li>
-      <li>Two quotes about the analysis under the plan, no cards, small text.</li>
-      <li>Button: "Continue · Creator · $468/yr" (today's button pattern), refund line under it, then Not now.</li>
-      <li>Send <code>variant: "b"</code> on every paywall event.</li>
+  </section>
+
+  <section class="rel" id="shared">
+    <h2>Same in both</h2>
+    <ol class="dev"><b>DEV notes, A and B</b>
+      <li>Same component and trigger as today's popup (<code>UnlockSheet</code>). Phones: bottom sheet, content scrolls, the footer (button, price line, refund line, Not now) is pinned so the button is always on screen. Desktop: 860 px modal, top half left, plans right, footer under the plans.</li>
+      <li>Creator yearly is picked by default (today picks Pro). Pro shows as a smaller row under it; tapping it swaps. "Pay monthly instead" is a text link, not a switch.</li>
+      <li>Plan card: name, "Save 20%" badge (yearly only), price per month, "Billed $468 a year", then limits as outputs: searches and scripts a month from the live plans.</li>
+      <li>Button: "Continue with [plan]", no price on the button. Under it: "$468 billed yearly ($39/mo). Cancel anytime." and the shield + "Full refund, no questions asked" (same line as the home page plans). Same checkout links as today.</li>
+      <li>Headline follows the limit hit: searches, analyses or scripts ("You've used your 3 free searches"). A shows the limit line + one outcome line + 2 quotes (sales page copy and avatars, word for word). B shows the locked card: thumbnail, @handle, Breakout Score blurred (<code>filter: blur(6px)</code>), Hook / Why it worked / What to film tabs with placeholder text blurred and an "Unlock the analysis" pin. Never put the real analysis in the page source. For scripts, the locked card shows the script hook and beats blurred.</li>
+      <li>Send <code>variant: "a"</code> or <code>"b"</code> on every paywall event (see The test).</li>
     </ol>
   </section>
 
@@ -287,7 +319,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <li>Assign on the user record (<code>paywall_variant</code> = a or b, random 50/50) the first time any paywall opens. Never re-roll. Logged-out paywalls: store it in a cookie and copy it to the user on sign-up.</li>
       <li>Both variants show on every paywall trigger (popup and the plans page), so one user sees one design all the way through.</li>
       <li>Admin: a small table per variant: paywall views, checkout starts, paid, and the two rates (checkout start / view, paid / view).</li>
-      <li>Same prices, plans and checkout in both. Only the design changes.</li>
+      <li>Same prices, plans and checkout in both. Only the top half changes.</li>
+      <li>Read the result on checkout starts per paywall view (we won't reach 200 paid per variant soon). Run at least 14 days before calling it.</li>
     </ol>
   </section>
 </div>
@@ -328,41 +361,45 @@ function today(el){
   draw();
 }
 
-/* A: same popup, tightened, quotes + FAQ */
+/* v2 shared plan block: Creator yearly picked, Pro as a smaller anchor row, monthly as a link */
+const QA2=[QA[0],QA[1]];
+function planBlock(st){
+  const p=PLANS[st.pick],o=PLANS[st.pick==="creator"?"pro":"creator"];
+  const per=st.y?p.y/12:p.m, oper=st.y?o.y/12:o.m;
+  const lim=k=>k==="creator"?["100 searches a month","50 scripts a month","Every breakout open to analyze"]:["300 searches a month","250 scripts a month","Everything in Creator"];
+  return `<div class="pk"><div class="top"><span class="rd"></span><b>${p.name}</b>${st.y?'<span class="badge">Save 20%</span>':""}<span class="tp"><strong>${fmt(per)}</strong><span>/mo</span></span></div><span class="tb">${st.y?`Billed ${fmt(p.y)} a year`:"Billed monthly"}</span><ul class="feat">${lim(st.pick).map(f=>`<li>${ck}<span>${f}</span></li>`).join("")}</ul></div>`+
+  `<button class="alt" data-k="${st.pick==="creator"?"pro":"creator"}"><span class="rd0"></span><span><b>${o.name}</b><br><small>${st.pick==="creator"?"300 searches · 250 scripts a month":"100 searches · 50 scripts a month"}</small></span><span class="ap">${fmt(oper)}/mo</span></button>`+
+  `<button class="mlink" data-y="${st.y?0:1}">${st.y?"Pay monthly instead":"Pay yearly and save 20%"}</button>`;
+}
+function foot(st,id){
+  const p=PLANS[st.pick];
+  return `<div class="ft"><a class="go" href="#${id}" style="text-decoration:none">Continue with ${p.name}</a><p class="fine">${st.y?`${fmt(p.y)} billed yearly (${fmt(p.y/12)}/mo)`:`${fmt(p.m)} billed monthly`}. Cancel anytime.</p><p class="fine"><svg class="ic"><use href="#i-shield"/></svg>Full refund, no questions asked</p><button class="later">Not now</button></div>`;
+}
+function wire(s,st,draw){s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});draw();}
+
+/* A: proof first */
 function varA(el){
-  const st={pick:"pro",y:true};
-  el.innerHTML=bg()+'<div class="nw va sheet" role="dialog"></div>';
+  const st={pick:"creator",y:true};
+  el.innerHTML=bg()+'<div class="nw v2 va sheet" role="dialog"></div>';
   const s=el.querySelector(".sheet");
-  const faq=`<div class="faq"><details><summary>What if it’s not for me?</summary><p>For a full refund of your latest subscription payment, email <a href="#a">dev@igniteamz.com</a>. No questions asked.</p></details><details><summary>How many scripts do I get?</summary><p>Creator: 50 scripts a month. Pro: 250 scripts a month.</p></details><details><summary>How do I cancel?</summary><p>Account, then Manage billing.</p></details></div>`;
-  const draw=()=>{
-    const p=PLANS[st.pick];
-    const tiers=`<div class="tiers">${["pro","creator"].map(k=>{const q=PLANS[k];const per=st.y?q.y/12:q.m;return `<button class="tr${st.pick===k?" on":""}" data-k="${k}"><span class="tn">${q.name}${q.pop?"<small>Most popular</small>":""}</span><span class="tp"><b>${fmt(per)}</b><span>/mo</span>${st.y?`<s>${fmt(q.m)}</s>`:""}</span><span class="tb">${st.y?`Billed ${fmt(q.y)} yearly`:"Billed monthly"}</span></button>`}).join("")}</div>`;
-    const bill=`<div class="bill${st.y?"":" m"}"><span class="kn"></span><button class="${st.y?"on":""}" data-y="1">Yearly <small>save up to 20%</small></button><button class="${st.y?"":"on"}" data-y="0">Monthly</button></div>`;
-    const feat=`<ul class="feat">${p.f.map(f=>`<li>${ck}<span>${f}</span></li>`).join("")}</ul>`;
-    const cta=`<a class="go" href="#a" style="text-decoration:none">Continue · ${p.name} · ${st.y?fmt(p.y)+"/yr":fmt(p.m)+"/mo"}</a><p class="gl"><svg class="ic"><use href="#i-shield"/></svg>Full refund, no questions asked</p>`;
-    const head=`<span class="grab full"></span><div class="full" style="display:flex;flex-direction:column;gap:14px">${vidRow()}<h2>Unlock every breakout</h2><p class="lede">Free opens 5 per search. Creator and Pro open all of them.</p></div>`;
-    const qs=`<div class="qs full">${QA.map(q=>quote(q)).join("")}</div>`;
-    s.innerHTML=head+qs+`<div class="lefty">${bill}${tiers}${feat}</div><div class="righty">${cta}${faq}<button class="later">Not now</button></div>`;
-  };
-  s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});
-  draw();
+  wire(s,st,()=>{
+    const head=`<span class="grab"></span><h2>You've used your 3 free searches</h2><p class="out">Keep finding the videos breaking out in your niche, and why they worked.</p><div class="q2">${QA2.map(q=>quote(q)).join("")}</div>`;
+    s.innerHTML=`<div class="sc">${head}</div><div class="sc r">${planBlock(st)}</div>${foot(st,"a")}`;
+    if(!el.classList.contains("desk")){const sc=s.querySelectorAll(".sc");sc[0].insertAdjacentHTML("beforeend",sc[1].innerHTML);sc[1].remove();}
+  });
 }
 
-/* B: locked result first, one plan */
+/* B: your locked result first */
 function varB(el){
   const st={pick:"creator",y:true};
-  el.innerHTML=bg()+'<div class="nw vb sheet" role="dialog"></div>';
+  el.innerHTML=bg()+'<div class="nw v2 vb sheet" role="dialog"></div>';
   const s=el.querySelector(".sheet");
-  const lock=`<div class="lock"><div class="lh"><span class="th" style="background-image:url(img/face.jpg)"></span><div><b>@glowwithmaya</b><small>Skincare · 0:24</small></div><div class="sc"><b>94</b><small>Breakout Score</small></div></div><div class="tabs"><span class="on">Hook</span><span>Why it worked</span><span>What to film</span></div><div class="body"><p>The first line names the problem before the product shows up</p><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i><i style="width:60%"></i><span class="pin"><svg class="ic"><use href="#i-lock"/></svg>Unlock the analysis</span></div></div>`;
-  const draw=()=>{
-    const p=PLANS[st.pick];const other=st.pick==="creator"?"pro":"creator";const per=st.y?p.y/12:p.m;
-    const one=`<div class="one"><div class="top"><b>${p.name}</b><span class="tp"><strong>${fmt(per)}</strong><span>/mo</span></span></div><span class="tb">${st.y?`Billed ${fmt(p.y)} yearly`:"Billed monthly"}</span><ul class="feat">${p.f.slice(-3).map(f=>`<li>${ck}<span>${f}</span></li>`).join("")}</ul></div>`;
-    const swap=`<div class="swap"><button data-k="${other}">See ${PLANS[other].name}</button><button data-y="${st.y?0:1}">${st.y?"Pay monthly":"Pay yearly"}</button></div>`;
-    const cta=`<a class="go" href="#b" style="text-decoration:none">Continue · ${p.name} · ${st.y?fmt(p.y)+"/yr":fmt(p.m)+"/mo"}</a><p class="gl"><svg class="ic"><use href="#i-shield"/></svg>Full refund, no questions asked</p>`;
-    s.innerHTML=`<span class="grab"></span><div class="lefty"><h2>See why this one broke out</h2><p class="lede">You used your 3 free analyses.</p>${lock}</div><div class="righty">${one}${swap}${cta}${QB.map(q=>quote(q,"q q1")).join("")}<button class="later">Not now</button></div>`;
-  };
-  s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});
-  draw();
+  const lock=`<div class="lock"><div class="lh"><span class="th" style="background-image:url(img/face.jpg)"></span><div><b>@glowwithmaya</b><small>Skincare · 0:24</small></div><div class="sc0" style="margin-left:auto;text-align:right"><b style="display:block;font-size:30px;font-weight:800;color:var(--teal);letter-spacing:-.04em;line-height:1;filter:blur(6px)">94</b><small style="font-size:12px;color:var(--teal);font-weight:600">Breakout Score</small></div></div><div class="tabs"><span class="on">Hook</span><span>Why it worked</span><span>What to film</span></div><div class="body"><p>The first line names the problem before the product shows up</p><i style="width:92%"></i><i style="width:78%"></i><i style="width:60%"></i><span class="pin"><svg class="ic"><use href="#i-lock"/></svg>Unlock the analysis</span></div></div>`;
+  wire(s,st,()=>{
+    const head=`<span class="grab"></span><h2>See why this one broke out</h2><p class="out">You've used your 3 free analyses. This is the video you just opened.</p>${lock}`;
+    s.innerHTML=`<div class="sc">${head}</div><div class="sc r">${planBlock(st)}</div>${foot(st,"b")}`;
+    if(!el.classList.contains("desk")){const sc=s.querySelectorAll(".sc");sc[0].insertAdjacentHTML("beforeend",sc[1].innerHTML);sc[1].remove();}
+  });
 }
 document.querySelectorAll("[data-tpl]").forEach(el=>({today,a:varA,b:varB})[el.dataset.tpl](el));
 </script>
