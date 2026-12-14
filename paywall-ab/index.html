@@ -343,7 +343,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <li>One quote carousel per variant (A at the top, B under the plans as "What creators say"), never two. Then 5 closed questions (<code>&lt;details&gt;</code>), word for word from the sales page FAQ: refund, ChatGPT, niche, Breakout Score, what we see from TikTok. Same on both variants.</li>
       <li>The sheet scrolls; the footer stays pinned.</li>
       <li>Button: "Continue with [plan]", no price on the button. One line under it: "$468/yr · Cancel anytime · Full refund" (shield icon). Same checkout links as today.</li>
-      <li>A small red line names the limit hit: searches, analyses or scripts ("You've used your 3 free searches"). The headline under it says what they get: A "Know what to film next, script included", B "See why this one broke out, then film yours". A shows the limit line + the quote carousel: 7 real creator quotes, shuffled per user. No auto-scroll: users swipe (phone), drag (desktop) or tap the dots; scroll-snap one card at a time. Each quote has a small photo in a different creator setting (desk, mirror selfie, tripod, ring light, street): AI-made recreations of typical creator posts, not real people (img/ps-*.jpg). B shows the locked card: thumbnail, @handle, Breakout Score blurred (<code>filter: blur(6px)</code>), Hook / Why it worked / What to film tabs with placeholder text blurred and an "Unlock the analysis" pin. Never put the real analysis in the page source. For scripts, the locked card shows the script hook and beats blurred.</li>
+      <li>A small red line names the limit hit: searches, analyses or scripts ("You've used your 3 free searches"). The headline under it says what they get: A "Know what to film next, script included", B "See why this one broke out, then film yours". A shows the limit line + the quote carousel: 5 real creator quotes, shuffled per user. No auto-scroll: users swipe (phone), drag (desktop) or tap the dots; scroll-snap one card at a time. Each quote has a small photo. These are placeholders from our own team (img/ps-*.jpg), with made-up names on real quotes; swap in each creator's own photo and name once they OK it. B shows the locked card: thumbnail, @handle, Breakout Score blurred (<code>filter: blur(6px)</code>), Hook / Why it worked / What to film tabs with placeholder text blurred and an "Unlock the analysis" pin. Never put the real analysis in the page source. For scripts, the locked card shows the script hook and beats blurred.</li>
       <li>Send <code>variant: "a"</code> or <code>"b"</code> on every paywall event (see The test).</li>
     </ol>
   </section>
@@ -427,12 +427,10 @@ function foot(st,id){
 function wire(s,st,draw){s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});draw();}
 
 const QR=[
-  {t:"I love the breakdowns it gives. It’s different than just regular analytics.",n:"Morgan T.",r:"UGC creator",a:"ps-morgan.jpg"},
-  {t:"I especially love the feature that explains why a certain video worked. Very detailed and to the point.",n:"Dana C.",r:"UGC creator",a:"ps-dana.jpg"},
-  {t:"Little tweaks can make a huge difference, and the analysis tool really helps point those out.",n:"Rachel P.",r:"Lifestyle and mom UGC creator",a:"ps-rachel.jpg"},
+  {t:"I was especially impressed by the script writer. It matched my actual profile, tone of voice, and writing style almost perfectly.",n:"Eric L.",r:"UGC creator",a:"ps-erin.jpg"},
   {t:"I genuinely love how personalized the scripts are and how naturally they align with my content style.",n:"Tasha W.",r:"UGC creator · 45K followers",a:"ps-tasha.jpg"},
-  {t:"I was especially impressed by the script writer. It matched my actual profile, tone of voice, and writing style almost perfectly.",n:"Erin L.",r:"UGC creator",a:"ps-erin.jpg"},
-  {t:QA[1].t,n:"Jordyn R.",r:"UGC creator · 10.2K followers",a:"ps-jordyn.jpg"},
+  {t:QA[1].t,n:"Jordan R.",r:"UGC creator · 10.2K followers",a:"ps-jordyn.jpg"},
+  {t:"Little tweaks can make a huge difference, and the analysis tool really helps point those out.",n:"Rachel P.",r:"Lifestyle UGC creator",a:"ps-rachel.jpg"},
   {t:QA[2].t,n:"Simone B.",r:"UGC creator",a:"ps-simone.jpg"}
 ];
 const carousel=QS=>`<div class="qr">${QS.map(q=>quote(q)).join("")}</div><div class="qdots">${QS.map((q,k)=>`<button data-q="${k}" class="${k===0?"on":""}" aria-label="Quote ${k+1}"></button>`).join("")}</div>`;
