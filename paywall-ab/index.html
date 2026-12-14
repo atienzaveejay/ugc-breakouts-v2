@@ -168,6 +168,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .desk .va .full{grid-column:1/-1}
 .desk .va .qs{margin:0;padding:0;overflow:visible;display:grid;grid-template-columns:repeat(3,1fr)}
 .desk .va .q{flex:none}
+.desk .va .qr .q{flex:0 0 100%}
 .nw .lefty,.nw .righty{display:flex;flex-direction:column;gap:14px}
 
 /* ===== VARIANT B: the locked result first ===== */
@@ -243,19 +244,27 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .q2 .q blockquote{font-size:13.5px}
 .v2 .lock .body p{font-size:15px}
 .v2 .lock .body i{height:8px;margin:6px 0 0}
-.desk .nw.v2.sheet{width:860px;max-height:92%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding:0}
+.desk .nw.v2.sheet{width:860px;max-height:92%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;padding:0}
 .desk .v2 .sc{padding:24px 14px 14px 24px}
 .desk .v2 .sc.r{padding:24px 24px 14px 14px}
 .desk .v2 .ft{grid-column:2;box-shadow:none;padding:0 24px 20px 14px}
 .desk .v2 .grab{display:none}
-.qr{display:grid;flex:none}
-.qr .q{grid-area:1/1;opacity:0;transition:opacity .6s;pointer-events:none;padding:12px 14px;gap:10px}
-.qr .q.on{opacity:1;pointer-events:auto}
+.qr{display:flex;flex:none;min-width:0;width:100%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.qr::-webkit-scrollbar{display:none}
+.qr .q{flex:0 0 100%;scroll-snap-align:start;padding:12px 14px;gap:10px}
 .qr .q blockquote{font-size:14px}
-.qr .q figcaption img{width:30px;height:30px}
-.qdots{display:flex;justify-content:center;gap:5px;margin:-6px 0 0}
-.qdots i{width:5px;height:5px;border-radius:50%;background:var(--line)}
-.qdots i.on{background:var(--ink)}
+.qr .q figcaption img{width:40px;height:40px;border-radius:6px}
+.qdots{display:flex;justify-content:center;gap:2px;margin:-8px 0 0}
+.qdots button{width:15px;height:15px;display:grid;place-items:center}
+.qdots button::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
+.qdots button.on::after{background:var(--ink)}
+.lv.tl{display:flex;flex-direction:column;gap:12px}
+.lv .tier .day{font-size:13px;font-weight:700;color:var(--teal-d,#08666A);margin-top:-6px}
+.rvs{display:flex;flex-direction:column;gap:8px}
+.rvs h3{margin:4px 0 0;font-size:16px;letter-spacing:-.01em}
+.rvs .q{flex:none;padding:12px 14px;gap:8px}
+.rvs .q blockquote{font-size:14px}
+.rvs .ini{width:30px;height:30px;border-radius:50%;background:var(--pill);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--ink);flex:none}
 
 .phone .nw.v2.vb.sheet{top:auto;max-height:92%}
 @media (max-width:430px){.wrap{padding:24px 0 60px}.intro,.rel>h2,.rel>p,.group>h3,.group>p,.lbl,.cap{padding-left:12px;padding-right:12px}.phone{border-radius:0}}
@@ -270,7 +279,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div class="wrap">
   <div class="intro">
     <h1>UGCB paywall A/B</h1>
-    <p>Veejay, 10 Dec 2026, redone 14 Dec from paywall research. For Ivan.</p>
+    <p>Veejay, 10 Dec 2026, redone 14 Dec from paywall research and Ivan's notes on our 14 Dec call. For Ivan.</p>
     <p>Today is the popup that's live now. A and B are the two paywalls to test, 50/50. They share the same plan block and button; only the top half differs, so the test reads clean. Prices and plan lines are the live ones. Quotes are real cold email replies, same names and avatars as the sales page. Handles are example data. Yellow boxes are dev notes for Lester.</p>
     <div class="jump"><a href="#today">Today</a><a href="#a">A: proof first</a><a href="#b">B: your locked result first</a><a href="#video">vs Ivan's video</a><a href="#test">The test</a></div>
   </div>
@@ -290,10 +299,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <!-- ================= A ================= -->
   <section class="rel" id="a">
     <h2>A: proof first</h2>
-    <p>Small line names the limit they hit, the headline names what they get, then a creator quote that changes every 4 seconds. Plan block, FAQ and button are the same as B.</p>
+    <p>Small line names the limit they hit, the headline names what they get, then a creator quote that changes every 4 seconds. Plans, reviews, FAQ and button are the same as B.</p>
     <div class="group">
       <div class="row">
-        <div class="col"><p class="lbl"><i>A</i>Phone, 390 px</p><div class="phone" data-tpl="a"></div><p class="cap">The button stays pinned at the bottom. Tap Pro or "Pay monthly instead" and it updates.</p></div>
+        <div class="col"><p class="lbl"><i>A</i>Phone, 390 px</p><div class="phone" data-tpl="a"></div><p class="cap">Swipe the quote or tap the dots. Scroll inside the phone for the plans, reviews and FAQ; the button stays pinned.</p></div>
         <div class="col" style="flex:1;min-width:300px"><p class="lbl"><i>A</i>Desktop</p><div class="desk" data-tpl="a"></div></div>
       </div>
     </div>
@@ -302,7 +311,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <!-- ================= B ================= -->
   <section class="rel" id="b">
     <h2>B: your locked result first</h2>
-    <p>Shows the video they just tapped, with its Breakout Score and analysis blurred. Same plan block, FAQ and button as A.</p>
+    <p>Shows the video they just tapped, with its Breakout Score and analysis blurred. Same plans, reviews, FAQ and button as A.</p>
     <div class="group">
       <div class="row">
         <div class="col"><p class="lbl"><i>B</i>Phone, 390 px</p><div class="phone" data-tpl="b"></div><p class="cap">Same controls as A. Scroll inside the phone; the button stays put.</p></div>
@@ -317,9 +326,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <table class="mt">
       <tr><th>Step in the video</th><th>Here</th></tr>
       <tr><td>2/10 Outcome, not features</td><td>A: "Know what to film next, script included". B: "See why this one broke out, then film yours". The limit they hit is a small line above.</td></tr>
-      <tr><td>4/10 Price anchoring</td><td>Creator yearly picked with "Save 20%", Pro priced above it, monthly as a link. Price per day under the price: "That's $1.28 a day, less than a coffee".</td></tr>
-      <tr><td>6/10 Social proof</td><td>A: real creator quotes, rotating. B leads with the locked result instead; that's the one thing the test changes.</td></tr>
-      <tr><td>8/10 Answer doubts</td><td>Two closed questions under the plans: refund (word for word from the sales page FAQ) and "Why not just use ChatGPT?". Plus "Cancel anytime · Full refund" under the button.</td></tr>
+      <tr><td>4/10 Price anchoring</td><td>The live plan cards (Ivan: keep them the same), yearly with "save up to 20%" and the crossed-out monthly price. Price per day on each card: "That's $1.28 a day, less than a coffee".</td></tr>
+      <tr><td>6/10 Social proof</td><td>A: creator quote carousel at the top. Both: 2 more quotes under the plans.</td></tr>
+      <tr><td>8/10 Answer doubts</td><td>5 closed questions under the reviews, word for word from the sales page FAQ (refund, ChatGPT, niche, Breakout Score, what we see). Plus "Cancel anytime · Full refund" under the button.</td></tr>
       <tr><td>10/10 Big button, always there</td><td>Big red "Continue with Creator" pinned at the bottom, on screen the whole time.</td></tr>
       <tr><td>Left out</td><td>His trial reminder ("we'll remind you before it ends"): our normal paywall has no trial. His long scroll: ours pops up mid-task, so it stays short.</td></tr>
     </table>
@@ -329,11 +338,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <h2>Same in both</h2>
     <ol class="dev"><b>DEV notes, A and B</b>
       <li>Same component and trigger as today's popup (<code>UnlockSheet</code>). Phones: bottom sheet sized to its content, content scrolls, the footer (button, price line, refund line, Not now) is pinned so the button is always on screen. Desktop: 860 px modal, top half left, plans right, footer under the plans.</li>
-      <li>Creator yearly is picked by default (today picks Pro). Pro shows as a smaller row under it; tapping it swaps. "Pay monthly instead" is a text link, not a switch.</li>
-      <li>Plan card: name, "Save 20%" badge (yearly only), price per month, one line of limits ("100 searches · 50 scripts a month"), then the price per day in teal: yearly price / 365, or monthly x 12 / 365, to the cent ("That's $1.28 a day, less than a coffee"; Pro shows the per-day price only). Pro row: name and price only.</li>
-      <li>Under the plans, two closed questions (<code>&lt;details&gt;</code>): "What if it's not for me?" (the sales page FAQ refund answer) and "Why not just use ChatGPT?" (the sales page answer). Same text on both variants.</li>
+      <li>Plans: the live popup's plan block, unchanged: Yearly / Monthly switch, Pro and Creator cards with their full feature lists, Pro picked first. One line added on each card under "Billed ...": the price per day in teal (yearly price / 365, or monthly x 12 / 365, to the cent: "That's $1.28 a day, less than a coffee" on Creator).</li>
+      <li>Under the plans: "What creators say" with 2 more creator quotes (Jordyn R., Simone B.; initials, no photo), then 5 closed questions (<code>&lt;details&gt;</code>), word for word from the sales page FAQ: refund, ChatGPT, niche, Breakout Score, what we see from TikTok. Same on both variants.</li>
+      <li>The sheet scrolls; the footer stays pinned.</li>
       <li>Button: "Continue with [plan]", no price on the button. One line under it: "$468/yr · Cancel anytime · Full refund" (shield icon). Same checkout links as today.</li>
-      <li>A small red line names the limit hit: searches, analyses or scripts ("You've used your 3 free searches"). The headline under it says what they get: A "Know what to film next, script included", B "See why this one broke out, then film yours". A shows the limit line + one quote card that fades to the next quote every 4 s (5 short quotes from the sales page, word for word, shuffled per user, small dots under it). Avatars are AI-generated photos of people who don't exist (img/av-*.jpg); swap in a creator's own photo if they OK it. B shows the locked card: thumbnail, @handle, Breakout Score blurred (<code>filter: blur(6px)</code>), Hook / Why it worked / What to film tabs with placeholder text blurred and an "Unlock the analysis" pin. Never put the real analysis in the page source. For scripts, the locked card shows the script hook and beats blurred.</li>
+      <li>A small red line names the limit hit: searches, analyses or scripts ("You've used your 3 free searches"). The headline under it says what they get: A "Know what to film next, script included", B "See why this one broke out, then film yours". A shows the limit line + a quote carousel: 5 real creator quotes, shuffled per user, moves to the next every 4 s, and users can swipe it or tap the dots (auto-advance pauses 8 s after a touch). Each quote has a small photo in a different creator setting (desk, mirror selfie, tripod, ring light, street): AI-made recreations of typical creator posts, not real people (img/ps-*.jpg). B shows the locked card: thumbnail, @handle, Breakout Score blurred (<code>filter: blur(6px)</code>), Hook / Why it worked / What to film tabs with placeholder text blurred and an "Unlock the analysis" pin. Never put the real analysis in the page source. For scripts, the locked card shows the script hook and beats blurred.</li>
       <li>Send <code>variant: "a"</code> or <code>"b"</code> on every paywall event (see The test).</li>
     </ol>
   </section>
@@ -395,16 +404,22 @@ function today(el){
   draw();
 }
 
-/* v2 shared plan block: Creator yearly picked, Pro as a smaller anchor row, monthly as a link */
+/* shared plan block: live tiers + per-day line, then reviews, then FAQ */
 const QA2=[QA[0],QA[1]];
-const FAQ=`<div class="faq"><details><summary>What if it's not for me?</summary><p>Email dev@igniteamz.com for a full refund of your latest payment. No questions asked, issued within two business days.</p></details><details><summary>Why not just use ChatGPT?</summary><p>UGCB uses your profile, video data, breakouts and briefs. You don't start from scratch.</p></details></div>`;
+const FAQS=[
+  ["What if it's not for me?","For a full refund of your latest subscription payment, email dev@igniteamz.com. No questions asked. We'll issue your refund within two business days; bank processing may take longer."],
+  ["Why not just use ChatGPT?","UGCB uses your profile, video data, breakouts and briefs. You don't start from scratch."],
+  ["Will it work in my niche?","Try your niche first. Some will have fewer results."],
+  ["What is the Breakout Score?","A score from 0 to 100. It shows how much a video beat the average of what that account usually gets."],
+  ["What do you see from my TikTok?","Only what's public: your display name, profile picture, follower count, and your videos' views, likes, comments and shares. We don't ask for access to your account."]
+];
+const FAQ=`<div class="faq">${FAQS.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`;
+const RVS=[QA[1],QA[2]];
+const REVIEWS=`<div class="rvs"><h3>What creators say</h3>${RVS.map(q=>`<figure class="q"><blockquote>“${q.t}”</blockquote><figcaption><span class="ini">${q.n.split(" ").map(w=>w[0]).join("").replace(".","")}</span><span><b>${q.n}</b> · ${q.r}</span></figcaption></figure>`).join("")}</div>`;
 function planBlock(st){
-  const p=PLANS[st.pick],o=PLANS[st.pick==="creator"?"pro":"creator"];
-  const per=st.y?p.y/12:p.m, oper=st.y?o.y/12:o.m;
-  const lim=k=>k==="creator"?["100 searches a month","50 scripts a month","Every breakout open to analyze"]:["300 searches a month","250 scripts a month","Everything in Creator"];
-  return `<div class="pk"><div class="top"><span class="rd"></span><b>${p.name}</b>${st.y?'<span class="badge">Save 20%</span>':""}<span class="tp"><strong>${fmt(per)}</strong><span>/mo</span></span></div><span class="tb">${st.pick==="creator"?"100 searches · 50 scripts a month":"300 searches · 250 scripts a month"}</span><span class="day">That's ${fmt(Math.round((st.y?p.y:p.m*12)/365*100)/100)} a day${st.pick==="creator"?", less than a coffee":""}</span></div>`+
-  `<button class="alt" data-k="${st.pick==="creator"?"pro":"creator"}"><span class="rd0"></span><span><b>${o.name}</b></span><span class="ap">${fmt(oper)}/mo</span></button>`+
-  `<button class="mlink" data-y="${st.y?0:1}">${st.y?"Pay monthly instead":"Pay yearly and save 20%"}</button>`+FAQ;
+  const tiers=["pro","creator"].map(k=>{const p=PLANS[k];const per=st.y?p.y/12:p.m;const save=Math.round(p.m*12-p.y);const day=Math.round((st.y?p.y:p.m*12)/365*100)/100;
+    return `<button class="tier${st.pick===k?" on":""}" data-k="${k}"><span class="top"><span class="rd"></span><b>${p.name}</b><span class="sp"></span>${p.pop?'<span class="popt">Most popular</span>':""}</span><span class="pr"><b>${fmt(per)}</b><span>/mo</span>${st.y?`<s>${fmt(p.m)}</s>`:""}</span><span class="bl">${st.y?`Billed ${fmt(p.y)} yearly · you save ${fmt(save)}`:"Billed monthly"}</span><span class="day">That's ${fmt(day)} a day${k==="creator"?", less than a coffee":""}</span><ul>${p.f.map(f=>`<li>${ck}<span>${f}</span></li>`).join("")}</ul></button>`}).join("");
+  return `<div class="lv tl"><div class="bill${st.y?"":" m"}"><span class="kn"></span><button class="${st.y?"on":""}" data-y="1">Yearly <span class="svt">save up to 20%</span></button><button class="${st.y?"":"on"}" data-y="0">Monthly</button></div>${tiers}</div>`+REVIEWS+FAQ;
 }
 function foot(st,id){
   const p=PLANS[st.pick];
@@ -413,36 +428,45 @@ function foot(st,id){
 function wire(s,st,draw){s.addEventListener("click",e=>{const t=e.target.closest("[data-k],[data-y]");if(!t)return;e.preventDefault();if(t.dataset.k)st.pick=t.dataset.k;if(t.dataset.y)st.y=t.dataset.y==="1";draw();});draw();}
 
 const QR=[
-  {t:"I love the breakdowns it gives. It’s different than just regular analytics.",n:"Morgan T.",r:"UGC creator",a:"av-morgan.jpg"},
-  {t:"I especially love the feature that explains why a certain video worked. Very detailed and to the point.",n:"Dana C.",r:"UGC creator",a:"av-dana.jpg"},
-  {t:"Little tweaks can make a huge difference, and the analysis tool really helps point those out.",n:"Rachel P.",r:"Lifestyle and mom UGC creator",a:"av-rachel.jpg"},
-  {t:"I genuinely love how personalized the scripts are and how naturally they align with my content style.",n:"Tasha W.",r:"UGC creator · 45K followers",a:"av-tasha.jpg"},
-  {t:"I was especially impressed by the script writer. It matched my actual profile, tone of voice, and writing style almost perfectly.",n:"Erin L.",r:"UGC creator",a:"av-erin.jpg"}
+  {t:"I love the breakdowns it gives. It’s different than just regular analytics.",n:"Morgan T.",r:"UGC creator",a:"ps-morgan.jpg"},
+  {t:"I especially love the feature that explains why a certain video worked. Very detailed and to the point.",n:"Dana C.",r:"UGC creator",a:"ps-dana.jpg"},
+  {t:"Little tweaks can make a huge difference, and the analysis tool really helps point those out.",n:"Rachel P.",r:"Lifestyle and mom UGC creator",a:"ps-rachel.jpg"},
+  {t:"I genuinely love how personalized the scripts are and how naturally they align with my content style.",n:"Tasha W.",r:"UGC creator · 45K followers",a:"ps-tasha.jpg"},
+  {t:"I was especially impressed by the script writer. It matched my actual profile, tone of voice, and writing style almost perfectly.",n:"Erin L.",r:"UGC creator",a:"ps-erin.jpg"}
 ];
 const shuffled=()=>QR.map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-function rotator(el){let i=0;setInterval(()=>{const qs=el.querySelectorAll(".qr .q"),ds=el.querySelectorAll(".qdots i");if(!qs.length)return;i=(i+1)%qs.length;qs.forEach((q,k)=>q.classList.toggle("on",k===i));ds.forEach((d,k)=>d.classList.toggle("on",k===i));},4000);}
+function rotator(el){
+  let hold=0;const box=()=>el.querySelector(".qr");
+  const idx=()=>{const b=box();return b?Math.round(b.scrollLeft/(b.clientWidth+10)):0};
+  const dots=()=>{const i=idx();el.querySelectorAll(".qdots button").forEach((d,k)=>d.classList.toggle("on",k===i));};
+  const go=i=>{const b=box();if(b)b.scrollTo({left:i*(b.clientWidth+10),behavior:"smooth"});};
+  el.addEventListener("scroll",e=>{if(e.target.classList&&e.target.classList.contains("qr"))dots();},true);
+  el.addEventListener("pointerdown",e=>{if(e.target.closest(".qr,.qdots"))hold=Date.now();},true);
+  el.addEventListener("click",e=>{const d=e.target.closest(".qdots button");if(!d)return;e.stopPropagation();hold=Date.now();go(+d.dataset.q);},true);
+  setInterval(()=>{const b=box();if(!b||Date.now()-hold<8000)return;const n=b.querySelectorAll(".q").length;go((idx()+1)%n);},4000);
+}
 /* A: proof first */
 function varA(el){
-  const st={pick:"creator",y:true};const QS=shuffled();
+  const st={pick:"pro",y:true};const QS=shuffled();
   el.innerHTML=bg()+'<div class="nw v2 va sheet" role="dialog"></div>';rotator(el);
   const s=el.querySelector(".sheet");
   wire(s,st,()=>{
-    const head=`<span class="grab"></span><p class="kick">You've used your 3 free searches</p><h2>Know what to film next, script included</h2><div class="qr">${QS.map((q,k)=>quote(q,"q"+(k===0?" on":""))).join("")}</div><div class="qdots">${QS.map((q,k)=>`<i class="${k===0?"on":""}"></i>`).join("")}</div>`;
+    const head=`<span class="grab"></span><p class="kick">You've used your 3 free searches</p><h2>Know what to film next, script included</h2><div class="qr">${QS.map(q=>quote(q)).join("")}</div><div class="qdots">${QS.map((q,k)=>`<button data-q="${k}" class="${k===0?"on":""}" aria-label="Quote ${k+1}"></button>`).join("")}</div>`;
     s.innerHTML=`<div class="sc">${head}</div><div class="sc r">${planBlock(st)}</div>${foot(st,"a")}`;
-    if(!el.classList.contains("desk")){const sc=s.querySelectorAll(".sc");sc[0].insertAdjacentHTML("beforeend",sc[1].innerHTML);sc[1].remove();}
+    const sc=s.querySelectorAll(".sc");if(!el.classList.contains("desk")){sc[0].insertAdjacentHTML("beforeend",sc[1].innerHTML);sc[1].remove();}else{sc[1].querySelectorAll(".rvs,.faq").forEach(x=>sc[0].appendChild(x));}
   });
 }
 
 /* B: your locked result first */
 function varB(el){
-  const st={pick:"creator",y:true};
+  const st={pick:"pro",y:true};
   el.innerHTML=bg()+'<div class="nw v2 vb sheet" role="dialog"></div>';
   const s=el.querySelector(".sheet");
   const lock=`<div class="lock"><div class="lh"><span class="th" style="background-image:url(img/face.jpg)"></span><div><b>@glowwithmaya</b><small>Skincare</small></div><div class="sc0" style="margin-left:auto;text-align:right"><b style="display:block;font-size:30px;font-weight:800;color:var(--teal);letter-spacing:-.04em;line-height:1;filter:blur(6px)">94</b><small style="font-size:12px;color:var(--teal);font-weight:600">Breakout Score</small></div></div><div class="tabs"><span class="on">Hook</span><span>Why it worked</span><span>What to film</span></div><div class="body"><p>The first line names the problem before the product shows up</p><i style="width:85%"></i><i style="width:60%"></i><span class="pin"><svg class="ic"><use href="#i-lock"/></svg>Unlock the analysis</span></div></div>`;
   wire(s,st,()=>{
     const head=`<span class="grab"></span><p class="kick">You've used your 3 free searches</p><h2>See why this one broke out, then film yours</h2>${lock}`;
     s.innerHTML=`<div class="sc">${head}</div><div class="sc r">${planBlock(st)}</div>${foot(st,"b")}`;
-    if(!el.classList.contains("desk")){const sc=s.querySelectorAll(".sc");sc[0].insertAdjacentHTML("beforeend",sc[1].innerHTML);sc[1].remove();}
+    const sc=s.querySelectorAll(".sc");if(!el.classList.contains("desk")){sc[0].insertAdjacentHTML("beforeend",sc[1].innerHTML);sc[1].remove();}else{sc[1].querySelectorAll(".rvs,.faq").forEach(x=>sc[0].appendChild(x));}
   });
 }
 document.querySelectorAll("[data-tpl]").forEach(el=>({today,a:varA,b:varB})[el.dataset.tpl](el));
