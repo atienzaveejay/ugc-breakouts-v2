@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile 2.0, D3 in the live app's look (15 Dec)</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet">
+<style>
+/* Live app tokens, copied from ugcbreakouts.com (snaps 10-12 Dec) */
+:root{--coral-d:#d8304a;--coral-line:#f7c3c9;--coral-soft:#ffe6e8;--coral:#ff4f5e;--gold:#b8901a;--gold-soft:#fbf3dc;--hair:#e4dcd5;--ink:#171312;--mid:#766c67;--paper:#f4f0ec;--pill:#eae3dd;--teal-line:#b9dfe0;--teal-soft:#e4f4f4;--teal:#0b7b7f;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#dcd6d0;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.tn{font-variant-numeric:tabular-nums}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* page around the phone */
+.wrap{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:40px 24px 80px;flex-wrap:wrap}
+.notes{width:420px;font-size:14px}
+.notes h1{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:6px}
+.notes .sub{color:var(--mid);margin-bottom:18px}
+.notes h2{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);margin:22px 0 8px}
+.notes table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13px}
+.notes td{padding:9px 12px;border-top:1px solid var(--hair);vertical-align:top}
+.notes tr:first-child td{border-top:0}
+.notes td:first-child{color:var(--mid);width:38%}
+.notes ul{padding-left:18px}
+.notes li{margin-bottom:6px}
+.notes img{width:100%;border-radius:12px;display:block;margin-top:6px;border:1px solid var(--hair)}
+.notes .cap{font-size:12px;color:var(--mid);margin-top:6px}
+
+/* phone */
+.phone{width:390px;background:var(--paper);position:relative;overflow:hidden;border-radius:28px;box-shadow:0 30px 60px -30px rgba(23,19,18,.45)}
+.tb{display:flex;align-items:center;gap:8px;padding:14px 16px 10px}
+.ib{width:38px;height:38px;display:grid;place-items:center;color:var(--ink);border-radius:12px}
+.ib svg{width:22px;height:22px}
+.tb h1{flex:1;text-align:center;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.pb{display:flex;flex-direction:column;gap:18px;padding:4px 16px 24px}
+
+/* profile card = live .hm-prof + .hm-st */
+.prof{background:#fff;border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+.prof .who{display:flex;align-items:center;gap:12px;padding:14px}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--ink);background:linear-gradient(135deg,#ffd3d8,#cff1f2);flex:none}
+.who b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.who small{color:var(--mid);font-size:13px}
+.hm-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hair)}
+.hm-st>div{display:flex;flex-direction:column;gap:1px;padding:10px 14px 12px}
+.hm-st>div+div{border-left:1px solid var(--hair)}
+.hm-st b{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.45}
+.hm-st span{color:var(--mid);font-size:12px}
+
+/* segmented tabs = live .tabs */
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:4px;background:var(--pill);border-radius:14px}
+.tabs span{min-height:40px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--mid);border-radius:10px}
+.tabs span small{opacity:.75;margin-left:4px;font-weight:600}
+.tabs span.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -4px rgba(0,0,0,.2)}
+
+/* #1 hero card */
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.hero{background:#fff;border-radius:16px;padding:12px;display:grid;grid-template-columns:168px 1fr;gap:14px;box-shadow:0 1px 2px rgba(23,19,18,.06),0 2px 8px rgba(23,19,18,.05)}
+.hero .cv{border-radius:12px}
+.hero .cv .cap{--cs:18px}
+.hero .r{display:flex;flex-direction:column;justify-content:flex-end;padding:0 2px 2px 0}
+.hero .m{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--coral-d);margin-top:6px}
+.hero .u{font-size:14px;font-weight:700;margin-top:4px;line-height:1.25}
+.hero dl{margin-top:12px}
+.hero dl div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--hair);font-size:13px}
+.hero dt{color:var(--mid)}
+.hero dd{font-weight:700}
+
+/* tiles */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.t .cv{border-radius:10px}
+.g3 .cv .cap{--cs:11.5px}
+.g4 .cv .cap{--cs:9px}
+.t p{margin-top:6px;line-height:1.2}
+.t p b{font-size:19px;font-weight:800;letter-spacing:-.04em;color:var(--coral-d)}
+.g4 .t p b{font-size:16px}
+.t p small{display:block;font-size:12px;color:var(--mid)}
+/* rank chip replaces the white corner flag: same dark rounded look as the live bookmark button */
+.rk{position:absolute;left:6px;top:6px;z-index:4;min-width:22px;height:22px;padding:0 6px;border-radius:7px;background:rgba(23,19,18,.82);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.hero .rk{left:8px;top:8px;height:26px;min-width:26px;font-size:13px;border-radius:8px}
+
+/* section heads = live .tp-sech */
+.sech{display:flex;align-items:center;gap:10px}
+.sech h2{flex:1;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sech p{color:var(--mid);font-size:13px}
+.sec{display:flex;flex-direction:column;gap:10px}
+.selb{border:1.5px solid var(--hair);height:30px;color:var(--ink);background:#fff;border-radius:8px;display:inline-flex;align-items:center;padding:0 26px 0 10px;font-size:12.5px;font-weight:700;position:relative}
+.selb::after{content:"";position:absolute;right:10px;top:10px;width:5px;height:5px;border-right:1.5px solid var(--mid);border-bottom:1.5px solid var(--mid);transform:rotate(45deg)}
+
+/* what they share = live .tp-list */
+.tp-list{background:#fff;border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+.tp-li{display:flex;flex-direction:column;gap:3px;padding:12px 14px}
+.tp-li+.tp-li{border-top:1px solid var(--hair)}
+.tp-li small{color:var(--mid);font-size:12.5px}
+.tp-li b{font-size:15px;line-height:1.4}
+.tp-li em{font-style:normal;color:var(--mid);font-size:13px}
+
+/* live .tp-play */
+.tp-play{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:16px;background:var(--teal);color:#fff}
+.tp-play .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.tp-play b{font-size:16px}
+.tp-play small{opacity:.85;font-size:13px}
+.tp-play svg{width:18px;height:18px;fill:currentColor}
+
+/* live .tp-pn6 */
+.tp-pn6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+.tp-pn6 div{display:flex;flex-direction:column;gap:2px;padding:12px}
+.tp-pn6 div:nth-child(n+4){border-top:1px solid var(--hair)}
+.tp-pn6 div:not(:nth-child(3n+1)){border-left:1px solid var(--hair)}
+.tp-pn6 b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.tp-pn6 span{color:var(--mid);font-size:12.5px}
+.tp-fine{color:#9a908b;font-size:12px}
+
+/* live .tp-change */
+.tp-change{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px}
+.btn2{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--hair);background:#fff;font-weight:700;font-size:15px;color:var(--ink)}
+
+/* live bottom nav = .pnav */
+.pnav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);height:64px;padding:8px 10px 10px;border-top:1px solid var(--hair);background:rgba(255,255,255,.94)}
+.pnav-i{font:650 11px var(--sans);color:var(--mid);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}
+.pnav-i svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;width:22px;height:22px}
+
+/* drawn covers (same as v2; no photos) */
+.cv{position:relative;overflow:hidden;aspect-ratio:9/16;background:var(--c1);isolation:isolate}
+.cv::before{content:"";position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(90% 60% at var(--lx,30%) var(--ly,22%),rgba(255,255,255,.30),transparent 70%),
+ linear-gradient(180deg,transparent 45%,var(--c2) 100%)}
+.cv::after{content:"";position:absolute;inset:0;z-index:2;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cv .ob{position:absolute;z-index:0}
+.cv .cap{position:absolute;left:8%;right:8%;top:var(--ct,26%);z-index:1;text-align:center;font-weight:700;font-stretch:96%;line-height:1.12;letter-spacing:-.005em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);font-size:var(--cs,15px)}
+.cv .cap.box{text-shadow:none;color:#111}
+.cv .cap.box span{background:#fff;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.5}
+.cv .dur{position:absolute;right:6px;bottom:5px;z-index:3;font-size:10.5px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+/* simple objects so frames read as filmed scenes, not color swatches */
+.ob.bottle{width:22%;height:34%;left:39%;bottom:14%;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 40%,rgba(0,0,0,.12));border-radius:6px 6px 4px 4px}
+.ob.bottle::before{content:"";position:absolute;left:28%;right:28%;top:-22%;height:24%;background:rgba(20,18,16,.75);border-radius:3px 3px 0 0}
+.ob.bottle::after{content:"";position:absolute;left:14%;right:14%;top:34%;height:26%;background:rgba(255,255,255,.55)}
+.ob.cup{width:30%;height:30%;left:35%;bottom:12%;background:linear-gradient(90deg,rgba(255,255,255,.45),rgba(255,255,255,.15));border-radius:2px 2px 10px 10px}
+.ob.cup::before{content:"";position:absolute;left:-6%;right:-6%;top:-6%;height:8%;background:rgba(255,255,255,.6);border-radius:2px}
+.ob.mirror{width:62%;height:56%;left:19%;top:16%;border:3px solid rgba(255,255,255,.55);border-radius:48% 48% 4px 4px;background:rgba(255,255,255,.08)}
+.ob.shelf{left:0;right:0;height:3px;bottom:30%;background:rgba(255,255,255,.45)}
+.ob.jars{left:14%;right:14%;bottom:30%;height:14%;background:
+ linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 0 100%/18% 70% no-repeat,
+ linear-gradient(rgba(20,18,16,.45),rgba(20,18,16,.45)) 30% 100%/14% 100% no-repeat,
+ linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) 58% 100%/20% 55% no-repeat,
+ linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6)) 100% 100%/16% 85% no-repeat}
+.ob.box{width:56%;height:24%;left:22%;bottom:12%;background:rgba(255,255,255,.35);border-top:6px solid rgba(255,255,255,.55)}
+.ob.bag{width:58%;height:28%;left:21%;bottom:12%;background:rgba(0,0,0,.28);border-radius:14px 14px 6px 6px}
+.ob.bag::before{content:"";position:absolute;left:30%;right:30%;top:-26%;height:30%;border:3px solid rgba(0,0,0,.35);border-bottom:0;border-radius:12px 12px 0 0}
+.ob.face{width:44%;aspect-ratio:3/4;left:28%;top:30%;border-radius:46% 46% 42% 42%;background:rgba(255,255,255,.16)}
+.ob.face::after{content:"";position:absolute;left:-40%;right:-40%;top:92%;height:120%;border-radius:50% 50% 0 0;background:rgba(255,255,255,.12)}
+.ob.tube{width:12%;height:40%;left:44%;bottom:14%;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,.25));border-radius:4px 4px 2px 2px;transform:rotate(-14deg)}
+
+.flag{position:absolute;left:0;top:0;z-index:4;width:0;height:0;border-top:30px solid #fff;border-right:30px solid transparent}
+.flag b{position:absolute;left:4px;top:-29px;font-size:12px;font-weight:700;color:#141210}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="phone" id="s3">
+  <div class="tb">
+    <span class="ib"><svg viewBox="0 0 24 24"><path class="i" d="M15 5l-7 7 7 7"/></svg></span>
+    <h1>Your TikTok profile</h1>
+    <span class="ib"></span>
+  </div>
+  <div class="pb">
+    <div class="prof">
+      <div class="who"><div class="av">S</div><div><b>@sample.creator</b><small>18.4K followers · 62 videos read today</small></div></div>
+      <div class="hm-st">
+        <div><b class="tn">12K</b><span>usual views</span></div>
+        <div><b class="tn">1 in 8</b><span>broke out</span></div>
+        <div><b class="tn">6.8%</b><span>engagement</span></div>
+      </div>
+    </div>
+
+    <div class="tabs"><span class="on">Breakouts<small>8</small></span><span>All videos<small>62</small></span></div>
+
+    <div class="hero">
+      <div class="cv" data-v="0" data-rk="1"></div>
+      <div class="r">
+        <p class="lbl">Your biggest</p>
+        <p class="m tn">41x</p>
+        <p class="u">your usual views</p>
+        <dl>
+          <div><dt>Views</dt><dd class="tn">492K</dd></div>
+          <div><dt>Posted</dt><dd>5 weeks ago</dd></div>
+          <div><dt>Length</dt><dd class="tn">0:22</dd></div>
+          <div><dt>Score</dt><dd class="tn">88/100</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="g3" id="g3"></div>
+    <div class="g4" id="g4"></div>
+
+    <div class="sec">
+      <div class="sech"><h2>What your breakouts share</h2></div>
+      <p class="sech"><span class="tp-fine">Read from the 8 videos above.</span></p>
+      <div class="tp-list">
+        <div class="tp-li"><small>Hook</small><b>You open on the product in your hand</b></div>
+        <div class="tp-li"><small>Best length</small><b>15 to 30 seconds</b><em>Where your breakouts land.</em></div>
+        <div class="tp-li"><small>Best day</small><b>Tuesday</b><em>Tuesday videos get 2.1x your usual.</em></div>
+        <div class="tp-li"><small>Hashtag</small><b>#skincareroutine</b><em>On 5 of your 8 breakouts.</em></div>
+      </div>
+    </div>
+
+    <div class="tp-play"><div class="tx"><b>Play your story</b><small>Your profile in five cards, made to share</small></div><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></div>
+
+    <div class="sec">
+      <div class="sech"><h2>Your numbers</h2><span class="selb">Last 30 days</span></div>
+      <div class="tp-pn6">
+        <div><b class="tn">+1.2K</b><span>followers</span></div><div><b class="tn">9</b><span>videos</span></div><div><b class="tn">412K</b><span>views</span></div>
+        <div><b class="tn">38.6K</b><span>likes</span></div><div><b class="tn">2.1K</b><span>shares</span></div><div><b class="tn">4.9K</b><span>saves</span></div>
+      </div>
+      <p class="tp-fine">We count from the day you connected your TikTok, so longer time frames can look low at first.</p>
+    </div>
+
+    <div class="tp-change"><span class="btn2">Change my TikTok</span></div>
+  </div>
+  <nav class="pnav">
+    <span class="pnav-i"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</span>
+    <span class="pnav-i"><svg viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-2 1-3 1-3s.5 1.5 2 1.5c0-3-1-4.5 1-7z"/></svg>Breakouts</span>
+    <span class="pnav-i"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Script</span>
+    <span class="pnav-i"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg>Library</span>
+  </nav>
+</div>
+
+<div class="notes">
+  <h1>Profile 2.0: D3 in the live app's look</h1>
+  <p class="sub">Same layout as D3 (your videos first). The colors, font and pieces now come from ugcbreakouts.com.</p>
+
+  <h2>What changed from v2</h2>
+  <table>
+    <tr><td>Font</td><td>Plus Jakarta Sans, the app's font (was Archivo)</td></tr>
+    <tr><td>Background</td><td>Paper #f4f0ec with white cards (was plain white)</td></tr>
+    <tr><td>Multiples</td><td>App coral, darker shade #d8304a so the text passes contrast</td></tr>
+    <tr><td>Page title</td><td>"Your TikTok profile", same as the live page</td></tr>
+    <tr><td>Profile and 3 stats</td><td>The live Home profile card</td></tr>
+    <tr><td>Tabs</td><td>The live grey pill tabs from Library</td></tr>
+    <tr><td>Covers</td><td>Rounded like the live results; rank is a small dark chip, like the live save button</td></tr>
+    <tr><td>Play your story, Your numbers, Change my TikTok</td><td>The live profile pieces, as they are now</td></tr>
+    <tr><td>Bottom bar</td><td>The live 4-tab bar</td></tr>
+  </table>
+
+  <h2>Still open</h2>
+  <ul>
+    <li>"3x your usual" as the breakout line is a placeholder.</li>
+    <li>Needs a thumbnail and a multiple for every video (Lester).</li>
+    <li>Empty states: the live "No TikTok connected yet" card stays as is; "no breakouts yet" isn't designed.</li>
+  </ul>
+
+  <h2>Before (v2)</h2>
+  <img src="../v2/shots/d3-first-screen-390.png" alt="D3 in v2">
+  <p class="cap">Video covers are drawn shapes, not real thumbnails.</p>
+</div>
+
+</div>
+<script>
+var V=[
+ {m:"41x",v:"492K",d:"0:22",c1:"#9AA79B",c2:"#4F5D55",h:"the $14 serum I keep rebuying",ob:"bottle",lx:"70%"},
+ {m:"17x",v:"203K",d:"0:18",c1:"#C39C7C",c2:"#6E4B35",h:"my 5 minute morning routine",ob:"cup",box:1},
+ {m:"9.8x",v:"118K",d:"0:27",c1:"#7C7895",c2:"#36334A",h:"what I'd skip at Target",ob:"face"},
+ {m:"7.4x",v:"89K",d:"0:15",c1:"#C9A2A4",c2:"#7C4F55",h:"testing the viral lip oil",ob:"tube",box:1},
+ {m:"5.1x",v:"61K",d:"0:24",c1:"#D2CEC6",c2:"#8E877C",h:"day 14 of using this",ob:"mirror",box:1},
+ {m:"4.2x",v:"50K",d:"0:31",c1:"#6D7F92",c2:"#2E3B49",h:"bathroom shelf reset",ob:"jars"},
+ {m:"3.6x",v:"43K",d:"0:19",c1:"#B77158",c2:"#5E3324",h:"packing my gym bag",ob:"bag"},
+ {m:"3.1x",v:"37K",d:"0:26",c1:"#8C8F6A",c2:"#454733",h:"unboxing my restock",ob:"box"}
+];
+function cover(el,i){var x=V[i];el.style.setProperty("--c1",x.c1);el.style.setProperty("--c2",x.c2);if(x.lx)el.style.setProperty("--lx",x.lx);
+ var cap=x.box?'<p class="cap box">'+x.h.split(" ").reduce(function(a,w){var l=a[a.length-1];if((l+" "+w).trim().length>14)a.push(w);else a[a.length-1]=(l+" "+w).trim();return a;},[""]).map(function(s){return "<span>"+s+"</span>";}).join("<br>")+'</p>':'<p class="cap">'+x.h+'</p>';
+ el.innerHTML=(el.dataset.rk?'<span class="rk">'+el.dataset.rk+'</span>':'')+'<span class="ob '+x.ob+'"></span>'+cap+'<span class="dur">'+x.d+'</span>';}
+function tile(i){return '<div class="t"><div class="cv" data-v="'+i+'" data-rk="'+(i+1)+'"></div><p><b class="tn">'+V[i].m+'</b><small>'+V[i].v+' views</small></p></div>';}
+var a="",b="";for(var i=1;i<4;i++)a+=tile(i);for(i=4;i<8;i++)b+=tile(i);
+document.getElementById("g3").innerHTML=a;document.getElementById("g4").innerHTML=b;
+document.querySelectorAll(".cv[data-v]").forEach(function(el){cover(el,+el.dataset.v);});
+</script>
+</body>
+</html>
