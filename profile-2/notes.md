@@ -169,3 +169,14 @@ Veejay's brief: v2 of v10 that keeps more of Ivan's graphs, plus the lines and g
 - **Best length rows get his grey tracks and the 1.2x/2.0x values on the right**, dashed usual line kept.
 - Desktop: the posting grid sits under the bar chart so both columns end level.
 - Re-checked at 390 and 1440: still 6 type sizes, no sideways scroll.
+
+## v12 (17 Dec)
+
+Prototype: `v12/index.html` (copied from v11; v10 and v11 untouched). Screenshots in `v12/shots/`.
+
+Veejay's call: our chart style over Ivan's, except his line charts. Keep all of Ivan's chart types.
+
+- **Ivan's chart types, our style:** the 30-bar chart keeps his chart type, but without his 3x/10x/40x grid, value labels or dotted lines. It has v10's look: thick rounded bars, dashed usual line, a thin solid gold mark for gaps, and a tap readout. The posting grid, followers-added bars, best day and best length are back in v10 style, with no value labels, tracks or gridlines.
+- **Line charts in Ivan's style:** gridlines with y labels, a gradient fill fading down, an open dot at the end, and start/middle/end labels.
+- **Ivan's line chart types added:** "Views per video" (coral, weekly average over 12 weeks, in Last 30 videos) and "Followers over time" (teal, inside All my account numbers, next to engagement). Weekly followers follow the monthly adds (+420/+610/+700/+370). Views per video for the last 7 weeks are the averages of the 30 sample videos.
+- Re-checked at 390 and 1440: 6 type sizes, no sideways scroll.
