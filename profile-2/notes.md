@@ -154,3 +154,18 @@ Veejay's brief: "we have to improve his" (go further than a cleanup) and "let's 
 ### Not done
 
 Nothing committed, pushed or sent. Save image, Download and Copy link still only show the state change. Empty states are not designed. The hooks in "Another hook" are sample text.
+
+## v11 (17 Dec)
+
+Prototype: `v11/index.html` (copied from v10, v10 untouched). Screenshots in `v11/shots/`: phone-full, desktop-l30.
+
+Veejay's brief: v2 of v10 that keeps more of Ivan's graphs, plus the lines and grids on his graphs.
+
+- **Last 30 videos is Ivan's bar chart again** (v10 had swapped it for tiles): 30 bars, gridlines at 3x, 10x and 40x, dashed "usual" line, below-usual bars hang under the line, gold dotted lines with a dot on top for 3+ day gaps, 11x/14x/19x labels, "30 videos ago" to "latest", his legend. Bars are thicker than in his mock (his note: too thin on mobile). Tap or hover a bar: the others fade and the readout names the video.
+- **Ivan's "How often I posted" grid is back**, as 7 weeks of days (30 posts), gap days in gold, "4 a week" and "2 gaps of 3+ days". Tap a day to see what went out. Post dates match the breakout cards (14x on Sat 12 Dec, 19x on Tue 15 Dec).
+- **Line charts get his horizontal gridlines with y labels** (2K/2.5K/3K, 4%/5.5%/7%) and a light fill under the line.
+- **Followers bars get his +420/+610/+700/+370 labels** and faint gridlines.
+- **Best day bars get his value labels** (0.9x, 2.1x ...) over the dashed usual line, plus a 2x gridline.
+- **Best length rows get his grey tracks and the 1.2x/2.0x values on the right**, dashed usual line kept.
+- Desktop: the posting grid sits under the bar chart so both columns end level.
+- Re-checked at 390 and 1440: still 6 type sizes, no sideways scroll.
