@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile 2.0 v15 D: My sticker sheet</title>
+<meta name="description" content="UGC Breakouts Profile 2.0 v15, version D: earned milestones as stickers that peel off to share, plus the next ones to earn. Sample data for @maria.makes.ugc.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,600,700,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css">
+<style>
+/* D: a sticker sheet. Earned milestones peel off like real stickers */
+.shtc{background:#fbf8f5;border-radius:var(--r);box-shadow:var(--sh);padding:16px 14px 14px;display:flex;flex-direction:column;gap:14px}
+.shtc .hd{display:flex;align-items:center;gap:10px}
+.shtc .hd .tx{flex:1;display:flex;flex-direction:column}
+.shtc .hd b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.shtc .hd span{font-size:13px;color:var(--mid)}
+.shtc .hd em{font-style:normal;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+.slot{position:relative;aspect-ratio:1;border-radius:14px;box-shadow:inset 0 0 0 1px #e6ddd5;background:#f3eee9}
+.slot .gh{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--soft);font-weight:600;opacity:0;transition:opacity .2s ease}
+.slot.gone .gh{opacity:1}
+.stk{position:absolute;inset:0;border-radius:14px;cursor:pointer;transition:transform .32s var(--ease),filter .32s ease;filter:drop-shadow(0 1px 1px rgba(60,30,20,.18)) drop-shadow(0 3px 4px rgba(60,30,20,.12))}
+.stk .fc{position:absolute;inset:0;border-radius:14px;border:4px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;line-height:1.05}
+.stk .fc b{font-size:28px;font-weight:800;letter-spacing:-.04em}
+.stk .fc span{font-size:13px;font-weight:700;opacity:.88}
+.stk .fw{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(-1px -2px 2px rgba(60,30,20,.28))}
+.stk .fl{position:absolute;inset:0;border-radius:14px;background:linear-gradient(315deg,#fffdfb 35%,#ddd4cc 100%);clip-path:polygon(100% 100%,100% 100%,100% 100%)}
+.stk.lift{transform:translateY(-22px) rotate(-6deg) scale(1.08);filter:drop-shadow(0 4px 4px rgba(60,30,20,.16)) drop-shadow(0 18px 18px rgba(60,30,20,.24));z-index:3}
+.stk.away{opacity:0;transition:opacity .2s ease}
+.slot.lk{background:transparent;box-shadow:none;border:1.5px dashed #d5cbc2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center}
+.slot.lk b{font-size:15px;font-weight:800;line-height:1.15}
+.slot.lk span{font-size:13px;color:var(--mid);line-height:1.2}
+.slot.lk .pb2{width:80%;height:6px;border-radius:3px;background:var(--pill);overflow:hidden}
+.slot.lk .pb2 i{display:block;height:100%;background:var(--ink);border-radius:3px;transform-origin:0 50%;transition:transform .9s var(--ease) .4s}
+.loading .slot.lk .pb2 i{transform:scaleX(0);transition:none}
+.slot.lk.my b{font-size:28px}
+/* stickers land on the sheet one by one at load */
+.grid .slot .stk.in{opacity:0;transform:translateY(-10px) scale(1.04)}
+.newtag{position:absolute;right:-6px;top:-8px;z-index:4;background:var(--ink);color:#fff;font-size:13px;font-weight:800;padding:1px 7px;border-radius:6px;transition:opacity .2s ease}
+.slot.gone .newtag{opacity:0}
+/* share card: the peeled sticker */
+.scard.rd{background:#ece4dc;color:var(--ink);align-items:center;justify-content:space-between;padding-top:22px}
+.scard.rd h4{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2;text-align:center;padding:0 18px}
+.scard.rd .bigst{width:62%;aspect-ratio:1;position:relative;transform:rotate(-6deg);filter:drop-shadow(0 4px 4px rgba(60,30,20,.16)) drop-shadow(0 22px 22px rgba(60,30,20,.26))}
+.scard.rd .bigst .fc{position:absolute;inset:0;border-radius:20px;border:7px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.scard.rd .bigst b{font-size:72px;font-weight:800;letter-spacing:-.055em}
+.scard.rd .bigst span{font-size:17px;font-weight:800;opacity:.9;margin-top:4px}
+.scard.rd p.c{font-size:13px;color:var(--mid);text-align:center}
+.scard.rd .brand{color:var(--mid)}.scard.rd .brand i{color:var(--ink)}
+.scard.rd.sq{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:center;padding-top:0}
+.scard.rd.sq .bigst{width:76%;justify-self:center}
+.scard.rd.sq .tx{text-align:left}
+.scard.rd.sq h4{text-align:left;padding:0 16px 0 0}
+.scard.rd.sq p.c{text-align:left;margin-top:6px}
+.scard.rd.sq .brand{grid-column:1/-1}
+</style>
+</head>
+<body>
+<div class="shell"><div class="main">
+ <header class="tb"><span class="ib back" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i" d="M15 5l-7 7 7 7"/></svg></span><h1>Your TikTok profile</h1><span class="ib back" aria-hidden="true"></span><div class="right"><span class="me">M</span></div></header>
+ <nav class="tabs" aria-label="Sections"><a data-sec="ov" class="on">Overview</a><a data-sec="br">Breakouts</a><a data-sec="l30">Last 30 videos</a><a data-sec="nx">Next video</a></nav>
+ <div class="pb">
+  <section class="part" data-sec="ov"><div class="ov">
+   <div class="l">
+    <div class="who"><div class="av">MM</div><div class="tx"><b>@maria.makes.ugc</b><small>Beauty and Skincare · 6.2K followers</small></div></div>
+    <div class="shtc">
+     <div class="hd"><div class="tx"><b>My stickers</b><span>Tap one to peel it off and share it</span></div><em class="tn">6 of 9</em></div>
+     <div class="grid" id="grid"></div>
+    </div>
+    <div class="acts"><button class="btn1" data-act="share"><svg viewBox="0 0 24 24"><path class="i" d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Peel the new one</button><button class="btn2" id="all"><svg viewBox="0 0 24 24"><path class="i" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>How to earn</button></div>
+    <p class="hint" id="earn" hidden>Stickers come from your own numbers: breakouts, streaks and followers. A surprise one unlocks with your next breakout.</p>
+   </div>
+   <div class="r" id="ovr"></div>
+  </div></section>
+  <div id="core"></div>
+ </div>
+</div></div>
+<script src="core.js"></script>
+<script>
+(function(){var V=V15,q=V.q,qa=V.qa;
+var S=[
+ {k:"41x",w:"biggest",bg:"#d8304a",fg:"#fff",cap:"My biggest breakout: 41x my usual views"},
+ {k:"19x",w:"latest",bg:"#171312",fg:"#fff",cap:"My latest breakout: 19x my usual",nw:1},
+ {k:"8",w:"breakouts",bg:"#0b7b7f",fg:"#fff",cap:"8 breakouts in my last 30 videos"},
+ {k:"10x",w:"club",bg:"#f1dfa4",fg:"#171312",cap:"5 of my videos hit 10x my usual"},
+ {k:"3 wk",w:"streak",bg:"#fff",fg:"#171312",cap:"3 weeks posting in a row"},
+ {k:"+700",w:"in Nov",bg:"#d9efef",fg:"#0b7b7f",cap:"+700 followers in November"},
+ {lk:"Viral Pro",p:.87,t:"87 of 100"},
+ {lk:"4 wk streak",p:.75,t:"3 of 4 weeks"},
+ {lk:"?",my:1,t:"Unlocks with my next breakout"}];
+q("#grid").innerHTML=S.map(function(s,i){
+ if(s.lk)return '<div class="slot lk'+(s.my?' my':'')+'"><b>'+s.lk+'</b>'+(s.p?'<div class="pb2"><i style="transform:scaleX('+s.p+')"></i></div>':'')+'<span>'+s.t+'</span></div>';
+ return '<div class="slot" data-i="'+i+'"><span class="gh">Peeled</span><button class="stk in'+(s.nw?' new':'')+'" data-i="'+i+'" aria-label="'+s.cap+'. Peel to share." style="--dl:'+(i*110)+'ms"><span class="fc" style="background:'+s.bg+';color:'+s.fg+'"><b class="tn">'+s.k+'</b><span>'+s.w+'</span></span><span class="fw"><span class="fl"></span></span></button>'+(s.nw?'<span class="newtag">New</span>':'')+'</div>';}).join("");
+/* peel geometry: fold line x + y = c (c from 2 = flat to 1 = half peeled), from the bottom right corner */
+function setPeel(st,c){var p=((c-1)*100).toFixed(2),fc=q(".fc",st),fl=q(".fl",st);
+ if(c>=1.999){fc.style.clipPath="";fl.style.clipPath="polygon(100% 100%,100% 100%,100% 100%)";return;}
+ fc.style.clipPath="polygon(0 0,100% 0,100% "+p+"%,"+p+"% 100%,0 100%)";
+ fl.style.clipPath="polygon("+p+"% 100%,100% "+p+"%,"+p+"% "+p+"%)";st._c=c;}
+function tween(st,from,to,ms,ease,done){if(V.reduce){setPeel(st,to);if(done)done();return;}var t0=null;
+ function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=ease(k);setPeel(st,from+(to-from)*e);if(k<1)requestAnimationFrame(f);else if(done)done();}requestAnimationFrame(f);}
+var easeIO=function(k){return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;},easeO=function(k){return 1-Math.pow(1-k,3);};
+var peeled=null;
+function peel(st,then){if(peeled)return;peeled=st;var i=+st.dataset.i;
+ tween(st,st._c||2,1.08,V.reduce?0:620,easeIO,function(){setPeel(st,2);st.classList.add("lift");st.parentNode.classList.add("gone");setTimeout(function(){if(then)then(i);},V.reduce?0:340);});}
+var CUR=1;
+function restore(){if(!peeled)return;var st=peeled;st.classList.remove("lift");st.parentNode.classList.remove("gone");setPeel(st,2);peeled=null;
+ if(st.classList.contains("new"))setTimeout(function(){tween(st,2,1.8,700,easeO);},400);}
+/* load: stickers land one by one, then the new one lifts its corner a little */
+function land(){var all=qa(".stk.in");all.forEach(function(st,k){setTimeout(function(){st.style.transition="transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease,filter .32s ease";st.classList.remove("in");},V.reduce?0:200+k*110);});
+ setTimeout(function(){var n=q(".stk.new");if(n)tween(n,2,1.8,800,easeO);},V.reduce?0:1300);}
+document.addEventListener("click",function(e){var st=e.target.closest(".stk");if(st){CUR=+st.dataset.i;peel(st,function(){V.openShare();});}});
+q("#all").onclick=function(){var p=q("#earn");p.hidden=!p.hidden;};
+V.start({big41:true,init:land,shareDelay:2200,
+ beforeShare:function(open){var st=q(".stk.new");CUR=+st.dataset.i;if(peeled===st){open();return;}peel(st,function(){open();});},
+ onClose:function(){setTimeout(restore,200);},
+ share:function(f){var s=S[CUR];return '<div class="scard rd"><div class="tx"><h4>'+s.cap+'</h4><p class="c">6 of 9 stickers</p></div><div class="bigst"><span class="fc" style="background:'+s.bg+';color:'+s.fg+'"><b class="tn">'+s.k+'</b><span>'+s.w+'</span></span></div>'+V.brand()+'</div>';}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile 2.0 v15 B: My creator card</title>
+<meta name="description" content="UGC Breakouts Profile 2.0 v15, version B: a creator card that deals in and flips over, with stats on the back. Sample data for @maria.makes.ugc.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,600,700,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css">
+<style>
+/* B: a creator card (trading card) that deals in, flips over, and flips back for stats */
+.table{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px}
+.idl{font-size:22px;font-weight:800;letter-spacing:-.03em;text-align:center}
+.idl b{color:var(--coral-d)}
+.tc{width:min(300px,78vw);aspect-ratio:63/88;perspective:1400px}
+.mv{width:100%;height:100%;transition:transform .75s cubic-bezier(.16,.84,.3,1),opacity .2s ease}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,.6,.2,1);cursor:pointer}
+.flip.back{transform:rotateY(180deg)}
+.tc.deal .mv{transform:translateY(90px) rotate(-7deg);opacity:0;transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;background:var(--ink);color:#fff;padding:10px;display:flex;flex-direction:column;gap:10px;
+ box-shadow:0 1px 2px rgba(60,30,20,.2),0 22px 40px -22px rgba(60,30,20,.7)}
+.face.bf{transform:rotateY(180deg)}
+.ph{position:relative;flex:1;min-height:0;border-radius:8px;overflow:hidden;background:#8f6a58}
+.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(23,19,18,.25) 30%,rgba(23,19,18,.78))}
+.ph .lg{position:absolute;left:10px;top:9px;z-index:1;font-size:13px;font-weight:800;letter-spacing:-.02em;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.ph .lg i{font-style:normal;color:#7fe3e6}
+.ph .m{position:absolute;left:12px;bottom:10px;z-index:1;display:flex;flex-direction:column}
+.ph .m b{font-size:72px;font-weight:800;letter-spacing:-.055em;line-height:.9}
+.ph .m span{font-size:13px;font-weight:700;opacity:.9}
+.nm{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:0 4px}
+.nm b{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm span{font-size:13px;color:#b9aea8;white-space:nowrap}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 4px 0;border-top:1px solid rgba(255,255,255,.14)}
+.st div{display:flex;flex-direction:column}
+.st b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.st span{font-size:13px;color:#b9aea8;line-height:1.2}
+.tier{padding:0 4px 4px;display:flex;flex-direction:column;gap:5px}
+.tier p{display:flex;justify-content:space-between;font-size:13px;color:#b9aea8}
+.tier p b{color:#e9c55a;font-weight:800}
+.tier .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.tier .bar i{display:block;height:100%;width:87%;background:#e9c55a;border-radius:3px;transform-origin:0 50%;transition:transform 1s var(--ease) .2s}
+.tc.pre .tier .bar i{transform:scaleX(0);transition:none}
+/* back of the card: the stats */
+.bf{padding:16px 16px 14px;gap:0}
+.bf .bh{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14)}
+.bf .bh b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.bf .bh b i{font-style:normal;color:#7fe3e6}
+.bf .bh span{font-size:13px;color:#b9aea8}
+.bf dl{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.bf dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bf dt{font-size:13px;color:#b9aea8}
+.bf dd{font-size:15px;font-weight:800;text-align:right}
+.bf .bfo{font-size:13px;color:#b9aea8;text-align:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+/* share card */
+.scard.rb{background:#ebe3dc;color:var(--ink);align-items:center;justify-content:space-between}
+.scard.rb .idl{padding:20px 14px 0;font-size:22px}
+.scard.rb .tcm{width:74%;aspect-ratio:63/88;transform:rotate(-3deg)}
+.scard.rb .tcm .face{position:relative;height:100%;gap:8px;padding:8px}
+.scard.rb .tcm .nm{padding:0 2px 2px}
+.scard.rb .tcm .nm b{font-size:15px}
+.scard.rb .tcm .tier{display:none}
+.scard.rb .st.s2{grid-template-columns:1fr 1fr;padding-bottom:2px}
+.scard.rb .brand{color:var(--mid)}
+.scard.rb .brand i{color:var(--ink)}
+.scard.rb.sq{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr auto;align-items:center}
+.scard.rb.sq .idl{text-align:left;padding:0 0 0 18px;grid-column:2;grid-row:1}
+.scard.rb.sq .tcm{width:auto;height:66%;grid-column:1;grid-row:1;justify-self:center;align-self:center;margin-top:16px}
+.scard.rb.sq .brand{grid-column:1/-1}
+.scard.rb.sq{padding-left:16px}
+.scard.rb.sq .tcm .lg{display:none}
+.scard.rb.sq .tcm .ph .m b{font-size:28px}
+.scard.rb.sq .tcm .nm b{font-size:13px}
+</style>
+</head>
+<body>
+<div class="shell"><div class="main">
+ <header class="tb"><span class="ib back" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i" d="M15 5l-7 7 7 7"/></svg></span><h1>Your TikTok profile</h1><span class="ib back" aria-hidden="true"></span><div class="right"><span class="me">M</span></div></header>
+ <nav class="tabs" aria-label="Sections"><a data-sec="ov" class="on">Overview</a><a data-sec="br">Breakouts</a><a data-sec="l30">Last 30 videos</a><a data-sec="nx">Next video</a></nav>
+ <div class="pb">
+  <section class="part" data-sec="ov"><div class="ov">
+   <div class="l">
+    <div class="table">
+     <p class="idl">I'm a <b>41x</b> creator</p>
+     <div class="tc deal pre" id="tc"><div class="mv"><div class="flip back" id="flip" role="button" tabindex="0" aria-label="My creator card. Tap to flip it.">
+      <div class="face ff">
+       <div class="ph"><video muted loop playsinline autoplay preload="auto" poster="https://images.pexels.com/videos/5937419/pexels-photo-5937419.jpeg?auto=compress&cs=tinysrgb&w=600" src="https://videos.pexels.com/video-files/5937419/5937419-sd_540_960_24fps.mp4"></video><span class="lg">UGC <i>Breakouts</i></span><p class="m"><b class="tn" id="m41">41x</b><span>my biggest breakout</span></p></div>
+       <div class="nm"><b>@maria.makes.ugc</b><span>Beauty and Skincare</span></div>
+       <div class="st"><div><b class="tn">87</b><span>score</span></div><div><b class="tn">8 of 30</b><span>broke out</span></div><div><b class="tn">3.1K</b><span>usual views</span></div></div>
+       <div class="tier"><p><b>Breakout Creator</b><span>13 points to Viral Pro</span></p><div class="bar"><i></i></div></div>
+      </div>
+      <div class="face bf">
+       <div class="bh"><b>UGC <i>Breakouts</i></b><span>Creator card</span></div>
+       <dl>
+        <div><dt>Biggest breakout</dt><dd class="tn">41x, 128K views</dd></div>
+        <div><dt>Latest breakout</dt><dd class="tn">19x, 2 days ago</dd></div>
+        <div><dt>Views from breakouts</dt><dd class="tn">78%</dd></div>
+        <div><dt>Best hook</dt><dd>POV hooks</dd></div>
+        <div><dt>Best day</dt><dd>Tuesday, 7 PM</dd></div>
+        <div><dt>Best length</dt><dd>15 to 25s</dd></div>
+        <div><dt>Followers</dt><dd class="tn">6.2K, +2.1K since Sep</dd></div>
+       </dl>
+       <p class="bfo">What's your breakout? ugcbreakouts.com</p>
+      </div>
+     </div></div></div>
+     <p class="hint" id="hint">Tap the card to flip it</p>
+    </div>
+    <div class="acts"><button class="btn1" data-act="share"><svg viewBox="0 0 24 24"><path class="i" d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Share my card</button><button class="btn2" id="flipb"><svg viewBox="0 0 24 24"><path class="i" d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Flip</button></div>
+   </div>
+   <div class="r" id="ovr"></div>
+  </div></section>
+  <div id="core"></div>
+ </div>
+</div></div>
+<script src="core.js"></script>
+<script>
+(function(){var V=V15,q=V.q;
+var tc=q("#tc"),fl=q("#flip");
+function flip(){fl.classList.toggle("back");q("#hint").textContent=fl.classList.contains("back")?"Tap to see the front":"Tap the card to flip it";}
+fl.onclick=flip;fl.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}};q("#flipb").onclick=flip;
+/* deal: the card slides in face down, then turns over. The 41x counts up as it lands */
+function deal(){if(V.reduce){tc.classList.remove("deal","pre");fl.classList.remove("back");return;}
+ fl.style.transition="none";fl.classList.add("back");tc.classList.add("deal","pre");void tc.offsetWidth;fl.style.transition="";
+ setTimeout(function(){tc.classList.remove("deal");},250);
+ setTimeout(function(){fl.classList.remove("back");},950);
+ setTimeout(function(){tc.classList.remove("pre");V.countUp(q("#m41"),41,"x",1000);},1450);}
+function mini(){return '<div class="tcm"><div class="face"><div class="ph" style="background:#8f6a58 url('+V.PI(V.TOP[0].img,500)+') 50% 30%/cover"><span class="lg">UGC <i>Breakouts</i></span><p class="m"><b class="tn">41x</b><span>my biggest breakout</span></p></div><div class="nm"><b>@maria.makes.ugc</b></div><div class="st s2"><div><b class="tn">87</b><span>score</span></div><div><b class="tn">8 of 30</b><span>broke out</span></div></div></div></div>';}
+V.start({big41:false,init:deal,
+ share:function(f){return '<div class="scard rb"><p class="idl">I\'m a <b>41x</b> creator</p>'+mini()+V.brand()+'</div>';}});
+})();
+</script>
+</body>
+</html>

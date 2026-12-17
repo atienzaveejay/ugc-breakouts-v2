@@ -180,3 +180,92 @@ Veejay's call: our chart style over Ivan's, except his line charts. Keep all of 
 - **Line charts in Ivan's style:** gridlines with y labels, a gradient fill fading down, an open dot at the end, and start/middle/end labels.
 - **Ivan's line chart types added:** "Views per video" (coral, weekly average over 12 weeks, in Last 30 videos) and "Followers over time" (teal, inside All my account numbers, next to engagement). Weekly followers follow the monthly adds (+420/+610/+700/+370). Views per video for the last 7 weeks are the averages of the 30 sample videos.
 - Re-checked at 390 and 1440: 6 type sizes, no sideways scroll.
+
+## v13 (17 Dec)
+
+Prototype: `v13/index.html` (copied from v12; v10, v11 and v12 untouched). Screenshots in `v13/shots/`: phone-full, desktop-full, desktop-l30.
+
+A polish audit of v12 against the design checklist, with fixes only. No new features and no copy changes.
+
+- **Checked and passing, no change needed:**
+  - 6 type sizes (13/15/17/22/28/72), none under 13px.
+  - No sideways scroll at 390 or 1440, and no JS errors.
+  - Every tap readout works: followers bars, 30-bar chart, posting grid days and gap days, all 4 line charts (mouse and touch), best day, best length.
+  - The tabs scroll to their sections, and the Share, video and account sheets open and close.
+- **Fix 1, phone:** the "What works for me" list card touched the "Best day to post" card with no gap, because `.wwg` only had a gap in the desktop query. It now stacks with the same 12px gap as the other cards.
+- **Fix 2, desktop:** in Last 30 videos, the right column ran about 165px longer than the left after v12 added "Views per video". The columns now sit as rows:
+  - The 30-bar chart is full width.
+  - The posting grid sits beside "Try a new hook here".
+  - The two line charts sit side by side.
+  - Each row ends level. The phone order is unchanged.
+- **Fix 3:** the footer and `<title>` now say v13.
+- **Not a bug:**
+  - The hook-row thumbnails looked blank in a full-page capture, but they lazy-load once scrolled into view.
+  - The sidebar only looks short in full-page captures. It is sticky at 100vh in a real browser.
+
+## v14 (18 Dec)
+
+Prototype: `v14/index.html` (copied from v13; v13 and earlier untouched). Switch the hero with "Hero option A / B / C" above it, or open `v14/index.html#a`, `#b`, `#c`. Screenshots in `v14/shots/`: phone-hero-A, phone-hero-B, phone-hero-C, phone-full, desktop-full, desktop-hero-A/B/C.
+
+Brief: Ivan, 18 Dec: "More options and ideas for profile 2.0". Still open from 15 and 16 Dec: more graphs and charts, a more visual above the fold for demos, highly shareable, one big number per graph, big number on top, circle hero for demo videos.
+
+- **3 hero options, each with the big number on top. Same sample data, nothing new invented.** Each one replays its reveal when picked, so each can be screen-recorded from the start.
+  - **A, the circle (improved):** the ring is now 41 segments, one for each "usual", and they light up one by one as the 41x counts up from 1. 128K counts up too. The circle is a little bigger on phone (296px). Everything else is as in v13.
+  - **B, the 41x as a chart:** 41x in 72px on top, then two bars: my usual (3.1K) as a thin dark sliver and this video (128K) as a 9:16 bar, 41 times taller, with the video playing inside and faint lines marking each "usual". The bar grows up from the usual line as the 41x counts up. Tapping the video opens it. Why it worked and the footer are kept.
+  - **C, this week:** "2 breakouts this week" on top (from the existing share card), then this week's 4 videos as bars against the dashed usual line. The 19x and 14x play inside their bars, and the 0.7x and 1.0x sit flat on the line. Tap a bar for its title, multiple, views and day. Below it: "107K views on 4 videos. I usually get 3.1K a video."
+- **2 new charts, each one big number + one chart + tap readout, in our style:**
+  - **Breakouts, "My latest breakout" 19x, up from 4.2x:** the 8 breakouts in the last 30 videos, oldest to latest (4.2x to 19x), with a dashed usual line. The latest one is in coral.
+  - **Last 30 videos, "Views from my 8 breakouts" 78% of my views (232K of 299K):** one thick bar, with each of the 30 videos as a block sized by its views and the breakouts in coral. Tap a block for its views and share. On desktop it sits full width under the 30-bar chart.
+- Nothing Ivan put in was removed. Labels changed only on the new parts. The footer and `<title>` now say v14.
+- Checked at 390 and 1440 with a script, for each option:
+  - 6 type sizes (13/15/17/22/28/72), none under 13px.
+  - No sideways scroll and no JS errors.
+  - The tap readouts work: option C bars, both new charts, the 30-bar chart and best day.
+  - No em dashes.
+
+### Open questions
+
+1. Which hero, A, B or C? Or should B or C be a second share card instead of the hero?
+2. The share sheet's first card is still the circle (A), even when B or C is picked. Should it follow the chosen hero?
+3. C has no Why it worked row, and "See this video's likes, saves and shares" under it still opens the 41x video.
+
+### Not done
+
+Nothing committed, pushed or sent.
+
+## v15 (18 Dec)
+
+Prototype: `v15/index.html` picks between 5 versions, `v15/a.html` to `v15/e.html` (v14 and earlier untouched). Shared parts are in `v15/core.css` and `v15/core.js`. Screenshots in `v15/shots/`, per version: `<x>-phone-top`, `<x>-phone-full`, `<x>-share-card` (9:16), `<x>-share-card-1x1`, `<x>-phone-share`, `<x>-desktop-top`, `<x>-desktop-share`, `<x>-anim-strip` (3 frames) and `<x>-anim.webm` (390x844 screen recording).
+
+Brief: Veejay, 18 Dec: more versions of the profile, "very, very shareable", "play with psychology". Built from the 3 reels he sent (research/shareable-reels-2026-12-18.md): Ryan Naghibzadeh's app animations people post (real objects: a receipt printing, a ticket tearing, a badge peeling like a sticker) and Charles Liu's 20 psychology principles.
+
+Each version is built around one object to share. Under it, every version keeps the same profile core, cleaned up: the 41x big number card (A, D, E), Breakout Score with "13 points to Viral Pro", my top breakouts, the 30-video bar chart with tap readout, and My next video (in E the ticket is the plan, so this becomes What works for me).
+
+- **A, my December receipt.** The month prints out of a slot line by line, with a short stop per line like a thermal printer. "Tear off and share" tugs the receipt away and opens the share card. "Print again" replays it.
+  - Principles: fresh start effect (a month-to-date receipt that resets on the 1st), social currency (a total worth posting), price anchoring (the November number sits next to the December one).
+  - Derived: December so far = the last 10 of the 30 sample videos (3 to 15 Dec): 10 videos, 4 breakouts (11x, 7.2x, 14x, 19x), 177K views, 17.7K a video. November = the 18 videos before them: 116K views, 6.4K a video. The bars on the receipt are those 10 December videos.
+- **B, my creator card.** A trading card deals in face down and turns over. The 41x counts up as it lands and the Viral Pro bar fills. Tap the card, or Flip, to see the stats on the back. Title above it: "I'm a 41x creator".
+  - Principles: identity-based habits ("I'm a 41x creator"), status (Breakout Creator level, score 87), endowed progress (87 of 100, 13 points to Viral Pro).
+  - Derived: none. Back of the card uses existing numbers (41x/128K, 19x 2 days ago, 78%, POV hooks, Tuesday 7 PM, 15 to 25s, 6.2K +2.1K since Sep).
+- **C, my last 30 videos as a story.** 7 cards you tap through, one number each, with story progress bars. Hold or Pause to stop it. Card 5 hides the biggest breakout behind a blur until you tap ("And my biggest ever?"), then the 41x video comes into focus and the 41x counts up. The last card is "Video 1 of my next 30".
+  - Principles: curiosity gap (the 41x waits for a tap), fresh start effect ("Next 30 start now"), social currency (the recap card).
+  - Derived: 299K views on the last 30 videos and the date range 30 Oct to 15 Dec (from the posting days in v11). 299K, 78% and 232K were already in v14.
+- **D, my sticker sheet.** 6 earned stickers and 3 still to earn. They land on the sheet one by one, and the new one (19x) lifts its corner. Tap any sticker and it peels off from the corner along a fold, lifts off the sheet and becomes the share card. The 3 locked ones show progress.
+  - Principles: endowed progress (Viral Pro 87 of 100, 4-week streak 3 of 4), variable reward (a surprise sticker unlocks with the next breakout), social currency (each sticker is a small brag).
+  - Derived: "10x club" = 5 videos at 10x or more (41x, 27x, 19x, 14x, 11x). New ideas, not stats: the sticker names, the 4-week streak goal and the surprise sticker.
+- **E, a ticket to my next breakout.** A boarding pass for my next video: 3.1K (my usual) to 3x+ (a breakout), the hook, Tue 22 Dec at 7 PM, length, format, topic. The route line draws in. "Remind me" stamps the pass "Booked". Pull the stub down (or tap "Tear and share") and it tears off along the perforation, pivoting on its right corner. The stub's barcode is my last 30 videos.
+  - Principles: commitment and consistency (a public "Hold me to it"), loading the trigger (the reminder), social currency (the stub to share).
+  - Derived: Tue 22 Dec = the next Tuesday after 18 Dec (best day and time from What works). Reminder time 6:30 PM is a new default.
+- **Share flow, all 5:** Share opens a sheet with the card at Story 9:16 or Square 1:1, "UGC Breakouts ugcbreakouts.com" small at the bottom, plus Save image and Copy link (state change only, as in v14).
+- **Motion:** real-object physics only. Paper feed, card deal and turn, blur to focus, a peel along a fold, a tear on a pivot. No bounce, confetti, tilt or shimmer. With reduced motion everything shows in its final state.
+- Checked at 390 and 1440 with a script, for each version: 6 type sizes (13/15/17/22/28/72), none under 13px; no sideways scroll; no JS errors (also with reduced motion); the share sheet opens with the card at both sizes; no em dashes.
+
+### Open questions
+
+1. Which object, or which 2? They could live together: for example the story (C) as the hero and the receipt (A) as a monthly card in the share sheet.
+2. Stickers (D) and the ticket (E) add new things to track: sticker rules and a planned post time with a reminder. Is that OK to build, or should v1 stay with only numbers we already have (A, B, C)?
+3. Lester: December so far and November totals (A) need views and dates per video by month. Does the profile payload have dates for every video?
+
+### Not done
+
+Nothing committed, pushed, uploaded or sent. Save image and Copy link only show the state change.

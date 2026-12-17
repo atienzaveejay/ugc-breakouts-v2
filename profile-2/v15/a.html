@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile 2.0 v15 A: My December receipt</title>
+<meta name="description" content="UGC Breakouts Profile 2.0 v15, version A: the month prints out as a receipt to share. Sample data for @maria.makes.ugc.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,600,700,800|jetbrains-mono:500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css">
+<style>
+/* A: a receipt of my month that prints out */
+.who{padding:0 2px}
+.printer{position:relative;z-index:2;height:22px;margin:0 6px;border-radius:var(--rb);background:var(--ink2);box-shadow:0 6px 12px -8px rgba(40,20,10,.6)}
+.printer::after{content:"";position:absolute;left:18px;right:18px;bottom:6px;height:3px;border-radius:2px;background:#0d0a09}
+.feed{position:relative;margin:-9px 20px 0;overflow:hidden;padding:0 10px 18px}
+.rc{filter:drop-shadow(0 1px 1px rgba(120,70,50,.08)) drop-shadow(0 10px 14px rgba(120,70,50,.16));transform-origin:50% 0;transition:transform .45s var(--ease),opacity .45s ease}
+.paper{background:#fffdf9;padding:22px 16px 26px;font:500 13px/1.5 var(--mono);font-feature-settings:"zero";color:var(--ink);
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 7px repeat-x;
+ mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 7px repeat-x}
+.paper .hd{text-align:center;font-family:var(--sans);display:flex;flex-direction:column;gap:2px}
+.paper .hd .lg{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.paper .hd .lg b{color:var(--teal)}
+.paper .hd h3{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-top:8px}
+.paper .hd span{font-size:13px;color:var(--mid)}
+.paper hr{border:0;border-top:1.5px dashed #cfc5bd;margin:14px 0}
+.paper .row{display:flex;align-items:baseline;gap:6px}
+.paper .row span{white-space:nowrap}
+.paper .row i{flex:1;border-bottom:1.5px dotted #cfc5bd;transform:translateY(-4px);min-width:12px}
+.paper .row b{font-weight:700;white-space:nowrap}
+.paper .tot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.paper .tot span{font-weight:700;font-size:15px;padding-bottom:4px}
+.paper .tot b{font:800 28px/1 var(--sans);letter-spacing:-.04em;color:var(--coral-d)}
+.paper .vs{text-align:right;color:var(--mid);margin-top:4px}
+.paper .mc{display:flex;flex-direction:column;gap:6px}
+.paper .mc svg{display:block;width:100%;height:auto}
+.paper .ft{text-align:center;display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.paper .ft b{font-weight:700}
+.rc.torn{transform:translateY(14px) rotate(-2deg);opacity:.0}
+.l .acts{margin-top:-4px}
+/* share card */
+.scard.ra{background:var(--ink);color:#fff;justify-content:space-between}
+.scard.ra .who{padding:14px 14px 0}
+.scard.ra .who .av{width:28px;height:28px}
+.scard.ra .who b{font-size:13px}
+.scard.ra .rcw{flex:1;display:grid;place-items:center;padding:6px 14px;min-height:0}
+.scard.ra .rc{width:100%;transform:rotate(-2deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.scard.ra .paper{padding:14px 12px 18px}
+.scard.ra .paper hr{margin:8px 0}
+.scard.ra .paper .hd h3{font-size:17px;margin-top:2px}
+.scard.ra .brand{color:#fff;opacity:.85}
+.scard.ra.sq .rcw{padding:0 14px}
+.scard.ra.sq .rc{width:66%}
+.scard.ra.sq .paper{padding:10px 12px 14px}
+.scard.ra.sq .paper .hd .lg{display:none}
+.scard.ra.sq .paper hr{margin:6px 0}
+.scard.ra.sq .row.x{display:none}
+</style>
+</head>
+<body>
+<div class="shell"><div class="main">
+ <header class="tb"><span class="ib back" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i" d="M15 5l-7 7 7 7"/></svg></span><h1>Your TikTok profile</h1><span class="ib back" aria-hidden="true"></span><div class="right"><span class="me">M</span></div></header>
+ <nav class="tabs" aria-label="Sections"><a data-sec="ov" class="on">Overview</a><a data-sec="br">Breakouts</a><a data-sec="l30">Last 30 videos</a><a data-sec="nx">Next video</a></nav>
+ <div class="pb">
+  <section class="part" data-sec="ov"><div class="ov">
+   <div class="l">
+    <div class="who"><div class="av">MM</div><div class="tx"><b>@maria.makes.ugc</b><small>Beauty and Skincare · 6.2K followers</small></div></div>
+    <div class="printer" aria-hidden="true"></div>
+    <div class="feed" id="feed"></div>
+    <div class="acts"><button class="btn1" data-act="share"><svg viewBox="0 0 24 24"><path class="i" d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Tear off and share</button><button class="btn2" id="again"><svg viewBox="0 0 24 24"><path class="i" d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Print again</button></div>
+   </div>
+   <div class="r" id="ovr"></div>
+  </div></section>
+  <div id="core"></div>
+ </div>
+</div></div>
+<script src="core.js"></script>
+<script>
+(function(){var V=V15,q=V.q,L30=V.L30;
+/* December so far = the last 10 of the 30 sample videos (3 Dec to 15 Dec). November = the 18 before them. */
+var DEC=L30.slice(20);
+function mini(w){var h=54,n=DEC.length,st=w/n,bw=st*.62,mx=Math.log(20),g="";
+ DEC.forEach(function(v,k){var m=v[0],hh=m>=1?6+Math.log(m)/mx*(h-8):4,b=m>=3;g+='<rect x="'+(k*st+(st-bw)/2).toFixed(1)+'" y="'+(h-hh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="2" fill="'+(b?"#171312":"#d9cfc7")+'"/>';});
+ return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="My 10 December videos. 4 broke out.">'+g+'</svg>';}
+function receipt(full){return '<div class="rc"><div class="paper">'+
+ '<div class="hd">'+(full?'<span class="lg">UGC <b>Breakouts</b></span>':'')+'<h3>My December so far</h3><span>1 to 18 Dec 2026</span></div><hr>'+
+ '<div class="row"><span>Videos posted</span><i></i><b>10</b></div>'+
+ '<div class="row"><span>Breakouts (3x+)</span><i></i><b>4</b></div>'+
+ '<div class="row"><span>Biggest</span><i></i><b>19x</b></div>'+
+ '<div class="row x"><span>New followers</span><i></i><b>+370</b></div>'+
+ (full?'<div class="row"><span>Best hook</span><i></i><b>POV</b></div>':'')+
+ '<hr><div class="tot"><span>TOTAL VIEWS</span><b class="tn">177K</b></div><p class="vs">17.7K a video. Nov: 6.4K</p>'+
+ (full?'<hr><div class="mc"><span>My 10 December videos</span>'+mini(300)+'</div><hr><div class="ft"><b>Thanks for posting.</b><span>What\'s your breakout? ugcbreakouts.com</span></div>':'')+
+ '</div></div>';}
+var feed=q("#feed");feed.innerHTML=receipt(true);
+/* thermal printer feed: the paper comes out of the slot one line at a time (move, then a short stop) */
+var anim=null;
+function print(){var rc=q(".rc",feed);rc.classList.remove("torn");if(anim)anim.cancel();if(V.reduce){rc.style.transform="";return;}
+ var H=rc.getBoundingClientRect().height,lines=Math.round(H/19),T=2600,kf=[];
+ for(var k=0;k<=lines;k++){var y=-H+H*k/lines,o=k/lines;kf.push({transform:"translateY("+y.toFixed(1)+"px)",offset:Math.min(1,o)});if(k<lines)kf.push({transform:"translateY("+y.toFixed(1)+"px)",offset:Math.min(1,o+.45/lines)});}
+ kf.sort(function(a,b){return a.offset-b.offset;});
+ anim=rc.animate(kf,{duration:T,easing:"linear",fill:"backwards",delay:250});}
+q("#again").onclick=print;
+V.start({big41:true,
+ init:function(){print();},
+ beforeShare:function(open){var rc=q(".rc",feed);if(V.reduce){open();return;}rc.classList.add("torn");setTimeout(open,300);},
+ onClose:function(){var rc=q(".rc",feed);setTimeout(print,250);},
+ shareDelay:3100,
+ share:function(f){return '<div class="scard ra"><div class="who"><div class="av">MM</div><div class="tx"><b>@maria.makes.ugc</b></div></div><div class="rcw">'+receipt(false)+'</div>'+V.brand()+'</div>';}
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile 2.0 v15 E: A ticket to my next breakout</title>
+<meta name="description" content="UGC Breakouts Profile 2.0 v15, version E: a boarding pass for my next video. Set a reminder, tear the stub, share it. Sample data for @maria.makes.ugc.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,600,700,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css">
+<style>
+/* E: a boarding pass to my next breakout. The stub tears off along the perforation */
+.tk{position:relative;display:flex;flex-direction:column;filter:drop-shadow(0 1px 1px rgba(120,70,50,.1)) drop-shadow(0 14px 16px rgba(120,70,50,.18));transition:transform .55s var(--ease),opacity .4s ease}
+.tk.pre{transform:translateY(26px);opacity:0;transition:none}
+.tk .bd,.tk .sb{background:#fffdf9;position:relative}
+.tk .bd{border-radius:14px 14px 0 0;padding:16px 16px 18px;display:flex;flex-direction:column;gap:14px;
+ -webkit-mask:radial-gradient(circle 11px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 11px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk .sb{border-radius:0 0 14px 14px;padding:16px 16px 14px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center;touch-action:none;cursor:grab;
+ -webkit-mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;
+ transform-origin:100% 0;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.tk .perf{position:absolute;left:16px;right:16px;bottom:0;border-top:2px dashed #ddd2c9;transition:opacity .2s ease}
+.tk.torn .perf{opacity:0}
+.tk.torn .sb{transform:translateY(30px) rotate(4deg)}
+.tk .sb.drag{transition:none;cursor:grabbing}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mid)}
+.top b{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.top b i{font-style:normal;color:var(--teal)}
+.tk h3{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.rt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.rt div{display:flex;flex-direction:column}
+.rt div:last-child{text-align:right}
+.rt b{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.rt b.c{color:var(--coral-d)}
+.rt span{font-size:13px;color:var(--mid)}
+.rt svg{width:100%;height:24px;overflow:visible}
+.rt .pth{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+.rt .cov{stroke:#fffdf9;stroke-width:4;fill:none;transition:stroke-dashoffset 1.1s var(--ease) .5s}
+.tk.pre .cov{transition:none}
+.fl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 10px;padding-top:12px;border-top:1px solid var(--hair)}
+.fl3 div{display:flex;flex-direction:column}
+.fl3 span{font-size:13px;color:var(--mid)}
+.fl3 b{font-size:15px;font-weight:800;line-height:1.25}
+.hkl{font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.sb .who2{display:flex;flex-direction:column}
+.sb .who2 span{font-size:13px;color:var(--mid)}
+.sb .who2 b{font-size:15px;font-weight:800}
+.sb .bc{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.sb .bc svg{width:120px;height:40px;display:block}
+.sb .bc span{font-size:13px;color:var(--soft)}
+/* the stamp presses on when the reminder is set */
+.stamp{position:absolute;right:14px;top:56px;z-index:2;padding:6px 10px;border:2.5px solid var(--teal);border-radius:8px;color:var(--teal);font-size:15px;font-weight:800;transform:rotate(-10deg) scale(1.35);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.stamp.on{animation:stamp .38s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-10deg) scale(1.35)}60%{opacity:.95;transform:rotate(-10deg) scale(.98)}100%{opacity:.85;transform:rotate(-10deg) scale(1)}}
+.thint{font-size:13px;color:var(--mid);text-align:center;margin-top:-4px;transition:opacity .2s ease}
+.tk.torn~.thint{opacity:0}
+/* share card: the stub */
+.scard.re{background:var(--teal);color:#fff;padding:22px 16px 0;justify-content:space-between}
+.scard.re h4{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.scard.re h4 span{display:block;opacity:.8;font-size:15px;font-weight:700;margin-top:6px}
+.scard.re .stub{background:#fffdf9;color:var(--ink);border-radius:0 0 12px 12px;padding:18px 14px 14px;transform:rotate(-3deg);display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 26px -16px rgba(0,0,0,.5);
+ -webkit-mask:conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) top/12px 7px repeat-x,linear-gradient(#000 0 0) bottom/100% calc(100% - 7px) no-repeat;
+ mask:conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) top/12px 7px repeat-x,linear-gradient(#000 0 0) bottom/100% calc(100% - 7px) no-repeat}
+.scard.re .stub .rt b{font-size:28px}
+.scard.re .stub .when{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--hair);padding-top:8px}
+.scard.re .stub .when svg{width:100%;height:26px}
+.scard.re .stub .when b{font-size:17px;font-weight:800;display:block}
+.scard.re .stub .when span{font-size:13px;color:var(--mid)}
+.scard.re .brand{opacity:.9;padding-bottom:14px}
+.scard.re.sq{padding-top:16px}
+.scard.re.sq h4 span{display:inline;margin:0 0 0 4px}
+</style>
+</head>
+<body>
+<div class="shell"><div class="main">
+ <header class="tb"><span class="ib back" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i" d="M15 5l-7 7 7 7"/></svg></span><h1>Your TikTok profile</h1><span class="ib back" aria-hidden="true"></span><div class="right"><span class="me">M</span></div></header>
+ <nav class="tabs" aria-label="Sections"><a data-sec="ov" class="on">Overview</a><a data-sec="br">Breakouts</a><a data-sec="l30">Last 30 videos</a><a data-sec="nx">What works</a></nav>
+ <div class="pb">
+  <section class="part" data-sec="ov"><div class="ov">
+   <div class="l">
+    <div class="who"><div class="av">MM</div><div class="tx"><b>@maria.makes.ugc</b><small>Beauty and Skincare · 6.2K followers</small></div></div>
+    <div class="tk pre" id="tk">
+     <div class="bd">
+      <div class="top"><b>UGC <i>Breakouts</i></b><span>Boarding pass</span></div>
+      <h3>My next breakout</h3>
+      <div class="rt"><div><b class="tn">3.1K</b><span>my usual</span></div><svg viewBox="0 0 100 24" preserveAspectRatio="none" id="rts"><path class="pth" d="M2 12 H94"/><path d="M90 7 L96 12 L90 17" stroke="#171312" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="cov" d="M2 12 H98"/></svg><div><b class="tn c">3x+</b><span>a breakout</span></div></div>
+      <p class="hkl" id="nxh">"POV: the moisturizer that finally survives my makeup"</p>
+      <div class="fl3"><div><span>Departs</span><b>Tue 22 Dec</b></div><div><span>Time</span><b>7 PM</b></div><div><span>Length</span><b>15 to 25s</b></div><div><span>Hook</span><b>POV</b></div><div><span>Format</span><b>Voiceover demo</b></div><div><span>Topic</span><b>Moisturizer</b></div></div>
+      <span class="perf"></span>
+      <span class="stamp" id="stamp">Booked</span>
+     </div>
+     <div class="sb" id="sb" aria-label="Ticket stub. Pull down to tear it off and share.">
+      <div class="who2"><span>Admit one</span><b>@maria.makes.ugc</b><span>Posting Tue 22 Dec, 7 PM</span></div>
+      <div class="bc"><svg id="bc" viewBox="0 0 120 40" aria-hidden="true"></svg><span>My last 30 videos</span></div>
+     </div>
+    </div>
+    <p class="thint">Pull the stub down to tear it off</p>
+    <div class="acts"><button class="btn1" data-act="share"><svg viewBox="0 0 24 24"><path class="i" d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Tear and share</button><button class="btn2" id="rem"><span class="lab2"><svg viewBox="0 0 24 24"><path class="i" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg>Remind me</span></button></div>
+   </div>
+   <div class="r" id="ovr"></div>
+  </div></section>
+  <div id="core"></div>
+ </div>
+</div></div>
+<script src="core.js"></script>
+<script>
+(function(){var V=V15,q=V.q,L30=V.L30;
+/* the barcode on the stub is my last 30 videos, one bar each, height by views */
+(function(){var g="",st=4,mx=Math.log(20);L30.forEach(function(v,i){var m=v[0],h=m>=1?10+Math.log(m)/mx*28:6+m*4;g+='<rect x="'+(i*st)+'" y="'+(40-h).toFixed(1)+'" width="2.4" height="'+h.toFixed(1)+'" fill="#171312"/>';});q("#bc").innerHTML=g;})();
+var tk=q("#tk"),sb=q("#sb"),cov=q("#rts .cov");
+var LEN=96;cov.style.strokeDasharray=LEN+" "+LEN;
+function land(){if(V.reduce){tk.classList.remove("pre");cov.style.strokeDashoffset=-LEN;return;}cov.style.strokeDashoffset=0;tk.classList.add("pre");void tk.offsetWidth;setTimeout(function(){tk.classList.remove("pre");cov.style.strokeDashoffset=-LEN;},200);}
+/* tear: pull the stub down. It tears from the left, pivoting on its right corner */
+var dy=0,y0=null;
+function tear(then){tk.classList.add("torn");sb.style.transform="";setTimeout(function(){if(then)then();},V.reduce?0:520);}
+sb.addEventListener("pointerdown",function(e){if(tk.classList.contains("torn"))return;y0=e.clientY;sb.setPointerCapture(e.pointerId);sb.classList.add("drag");});
+sb.addEventListener("pointermove",function(e){if(y0===null)return;dy=Math.max(0,Math.min(60,e.clientY-y0));sb.style.transform="translateY("+(dy*.25).toFixed(1)+"px) rotate("+(dy*.07).toFixed(2)+"deg)";});
+function up(){if(y0===null)return;y0=null;sb.classList.remove("drag");if(dy>28){tear(V.openShare);}else sb.style.transform="";dy=0;}
+sb.addEventListener("pointerup",up);sb.addEventListener("pointercancel",up);
+/* commitment: set the reminder and the pass gets stamped */
+var rem=q("#rem"),on=false;rem.onclick=function(){on=!on;var s=q("#stamp");s.classList.remove("on");if(on){void s.offsetWidth;s.classList.add("on");}
+ V.swap(q(".lab2",rem),on?V.CHK+"Tue, 6:30 PM":'<svg viewBox="0 0 24 24"><path class="i" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg>Remind me');};
+function stub(){return '<div class="stub"><div class="rt"><div><b class="tn">3.1K</b><span>my usual</span></div><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path class="pth" d="M2 12 H94"/><path d="M90 7 L96 12 L90 17" stroke="#171312" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><div><b class="tn c">3x+</b><span>a breakout</span></div></div>'+
+ '<div class="when"><div><span>Admit one</span><b>Tue 22 Dec, 7 PM</b></div><svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">'+q("#bc").innerHTML+'</svg></div></div>';}
+V.start({big41:true,next:false,init:land,shareDelay:1600,
+ beforeShare:function(open){if(tk.classList.contains("torn")){open();return;}if(V.reduce){tear(open);return;}
+  /* a quick pull, then the tear */
+  sb.classList.add("drag");sb.style.transition="transform .28s ease-out";sb.style.transform="translateY(10px) rotate(2.6deg)";
+  setTimeout(function(){sb.classList.remove("drag");sb.style.transition="";tear(open);},300);},
+ onClose:function(){setTimeout(function(){tk.classList.remove("torn");sb.style.transform="";},250);},
+ share:function(f){return '<div class="scard re'+'"><h4>My next video goes up Tuesday at 7 PM.<span>Hold me to it.</span></h4>'+stub()+V.brand()+'</div>';}});
+})();
+</script>
+</body>
+</html>

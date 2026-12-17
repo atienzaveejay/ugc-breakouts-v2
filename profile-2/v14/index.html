@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile 2.0 v14: 3 hero options, 2 new charts (18 Dec)</title>
+<meta name="description" content="UGC Breakouts Profile 2.0 v14 mock: 3 above-the-fold hero options (circle, 41x bar, this week) and 2 new charts, built on v13. Sample data for @maria.makes.ugc.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,600,700,800&display=swap" rel="stylesheet">
+<style>
+/* Live app tokens, copied from ugcbreakouts.com (snaps 10-12 Dec) */
+:root{--coral-d:#d8304a;--coral:#ff4f5e;--coral-soft:#ffe6e8;--hero:#fdf1f1;--gold:#b8901a;--gold-soft:#fbf3dc;--hair:#e4dcd5;--ink:#171312;--mid:#766c67;--soft:#9a908b;--paper:#f4f0ec;--pill:#eae3dd;--teal:#0b7b7f;--teal-soft:#e4f4f4;
+ --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --sh:0 1px 2px rgba(120,70,50,.07),0 8px 18px -10px rgba(120,70,50,.2);
+ --r:12px;--rb:8px}
+/* 6 type sizes only: 13 / 15 / 17 / 22 / 28 / 72 */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+.tn{font-variant-numeric:tabular-nums}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn1,.btn2,.tabs a{white-space:nowrap}
+
+/* ---------- shell ---------- */
+.dside{display:none}
+.main{min-width:0}
+.tb{position:sticky;top:0;z-index:8;background:var(--paper);display:flex;align-items:center;gap:8px;height:56px;padding:0 12px}
+.tb h1{flex:1;text-align:center;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.ib{width:40px;height:40px;display:grid;place-items:center;border-radius:var(--rb)}
+.ib svg{width:22px;height:22px}
+.tb .right{display:none}
+/* underline tabs (Ivan's labels, no pills) */
+.tabs{position:sticky;top:56px;z-index:7;background:var(--paper);display:flex;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--hair)}
+.tabs a{position:relative;height:44px;display:flex;align-items:center;font-size:15px;font-weight:700;color:var(--mid);cursor:pointer;letter-spacing:-.01em}
+.tabs a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .25s ease}
+.tabs a.on{color:var(--ink)}
+.tabs a.on::after{transform:none}
+.pb{display:flex;flex-direction:column;gap:32px;padding:14px 16px 100px}
+.part{display:flex;flex-direction:column;gap:12px;scroll-margin-top:112px}
+.part>h2{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.part>.sub{font-size:13px;color:var(--mid);margin-top:-8px}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh)}
+.pnav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);height:64px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--hair);background:#fff}
+.pnav span{font:600 13px var(--sans);color:var(--mid);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.pnav svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;width:22px;height:22px}
+
+/* ---------- 1. hero share card (Ivan's circle, flat colors) ---------- */
+.hero{background:var(--hero);border-radius:var(--r);box-shadow:var(--sh);padding:16px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.who{align-self:stretch;display:flex;align-items:center;gap:10px;text-align:left}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:#fff;color:var(--ink);flex:none;box-shadow:0 0 0 1.5px var(--coral-soft)}
+.who .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.who b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{font-size:13px;color:var(--mid)}
+.logo{font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.logo b{color:var(--teal)}
+.hl{font-size:15px;font-weight:800;color:var(--coral-d)}
+.circ{position:relative;width:min(296px,80vw);aspect-ratio:1;border-radius:50%;padding:16px;background:#fff;cursor:pointer}
+/* v14 option A: the ring is 41 segments, one for each "usual". They light up as the 41x counts up */
+.circ .seg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;transform:rotate(-90deg)}
+.circ .seg path{fill:none;stroke:#f3d6d9;stroke-width:4;transition:stroke .12s ease}
+.circ .seg path.on{stroke:var(--coral-d)}
+
+/* ---------- v14: hero option switch (review only) ---------- */
+.opt{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mid)}
+.opt>span{margin-right:6px}
+.opt button{min-width:36px;height:32px;border-radius:var(--rb);font-weight:700;text-align:center;color:var(--mid)}
+.opt button.on{background:var(--ink);color:#fff}
+.hero[data-h]{display:none}
+body[data-hero="a"] .hero[data-h="a"],body[data-hero="b"] .hero[data-h="b"],body[data-hero="c"] .hero[data-h="c"]{display:flex}
+/* big number on top (options B and C) */
+.bign{display:flex;flex-direction:column;align-items:center}
+.bign b{font-size:72px;font-weight:800;letter-spacing:-.055em;line-height:.9;color:var(--coral-d)}
+.bign span{font-size:15px;font-weight:700;margin-top:6px}
+/* option B: this video against my usual, as two bars. The tall one is the video itself */
+.vb{align-self:stretch;display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.vb .bars,.vb .labs{display:grid;grid-template-columns:repeat(2,146px);justify-content:center;gap:22px;text-align:center}
+.vb .bars{position:relative;height:260px}
+.vb .bars>*{position:relative;height:100%}
+.vb .u i{position:absolute;left:0;right:0;bottom:0;height:calc(100% / 41);border-radius:3px;background:var(--ink)}
+.vb .f{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;background:#8f6a58;clip-path:inset(0 0 0 0 round 12px);transition:clip-path 1.1s cubic-bezier(.33,1,.68,1)}
+.vb .f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.vb .f::before{content:"";position:absolute;left:0;right:0;top:0;height:45%;z-index:1;background:linear-gradient(rgba(23,19,18,.55),rgba(23,19,18,.22) 55%,transparent)}
+.vb .f::after{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(to top,rgba(255,255,255,.14) 0 1px,transparent 1px calc(100% / 41))}
+.vb .f p{position:absolute;left:10px;right:10px;top:10px;z-index:2;color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.vb .ul{position:absolute;left:calc(50% - 168px);right:calc(50% - 168px);height:0;bottom:calc(100% / 41);border-top:1.25px dashed var(--ink);pointer-events:none;z-index:2}
+.vb .labs span{font-size:13px;color:var(--mid)}
+.vb .labs b{display:block;font-size:15px;color:var(--ink);font-weight:800}
+.hero.pre .vb .f{clip-path:inset(97.6% 0 0 0 round 12px);transition:none}
+/* option C: this week, each video against my usual */
+.wk{align-self:stretch;display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.wk .bars,.wk .labs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
+.wk .bars{position:relative;height:230px}
+.wk .bars button{position:relative;height:100%}
+.wk .bars i{position:absolute;left:0;right:0;bottom:0;border-radius:var(--rb);overflow:hidden;background:#ddd3cb;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),opacity .2s ease}
+.wk .bars i.b{background:#8f6a58}
+.wk .bars i video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk .bars i.b::after{content:"";position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(rgba(23,19,18,.5),transparent)}
+.wk .bars em{position:absolute;left:0;right:0;top:10px;z-index:1;font-style:normal;color:#fff;font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.wk .ul{position:absolute;left:-4px;right:-4px;height:0;bottom:calc(100% / 19);border-top:1.25px dashed var(--ink);pointer-events:none;z-index:2}
+.wk .labs span{font-size:13px;color:var(--mid);font-weight:600}
+.wk .labs span.sel{color:var(--ink);font-weight:800}
+.wk.pick .bars button:not(.sel) i{opacity:.35}
+.hero.pre .wk .bars i{transform:scaleY(0);transition:none}
+.hero .ro{align-self:stretch;text-align:center}
+
+/* ---------- v14: 2 new chart blocks ---------- */
+.bks{padding-top:4px}
+.sh{display:flex;justify-content:space-between;font-size:13px;color:var(--mid)}
+.sh b{color:var(--coral-d);font-weight:800}
+.c78 .sg,.c8 .bar{transition:opacity .2s ease}
+.c78.pick .sg{opacity:.35}.c78.pick .sg.sel{opacity:1}
+.c8.pick .bar{opacity:.35}.c8.pick .bar.sel{opacity:1}
+.c78 .sg{transform-origin:0 50%;transition:opacity .2s ease,transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.loading .c78 .sg{transform:scaleX(0);transition:none}
+.c8 .bar{transition:opacity .2s ease,transform .6s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.loading .c8 .bar{transform:scaleY(0);transition:none}
+.circ .in{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#8f6a58;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;padding:0 13%}
+.circ .in>*{position:relative;z-index:1}
+.circ .in>video,.circ .in>.scrim{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.circ .in>video{object-fit:cover;object-position:50% 30%}
+/* the one gradient on the page: a soft scrim so the 41x reads over the video */
+.circ .in>.scrim{background:radial-gradient(circle at 50% 52%,rgba(23,19,18,.5) 0%,rgba(23,19,18,.38) 55%,rgba(23,19,18,.5) 100%)}
+.circ .live{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:1;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#fff;opacity:.92}
+.circ .live svg{width:14px;height:14px;fill:#fff}
+.circ .hk{font-size:15px;font-weight:700;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.45);margin-bottom:6px}
+.circ .m,.circ .u{text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.circ .m{font-size:72px;font-weight:800;letter-spacing:-.055em;line-height:.9}
+.circ .u{font-size:15px;font-weight:700}
+.vline{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.vline .c{color:var(--coral-d)}
+.why{align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#fff;border-radius:var(--rb);padding:10px 6px}
+.why div{display:flex;flex-direction:column}
+.why span{font-size:13px;color:var(--mid)}
+.why b{font-size:15px;font-weight:800;line-height:1.25}
+.hfoot{display:flex;flex-direction:column;align-items:center;gap:0;font-size:13px;color:var(--mid)}
+.hfoot b{color:var(--teal);font-weight:800}
+.more1{align-self:center;font-size:13px;font-weight:700;color:var(--teal);padding:4px 8px;border-radius:var(--rb)}
+.ov .l,.ov .r{display:flex;flex-direction:column;gap:12px}
+.ov{display:flex;flex-direction:column;gap:14px}
+.acts{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.btn1{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:var(--rb);background:var(--teal);color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 20px -12px rgba(11,123,127,.65)}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:var(--rb);border:1.5px solid var(--hair);background:#fff;font-size:15px;font-weight:700;color:var(--ink)}
+.btn1 svg,.btn2 svg{width:18px;height:18px;flex:none}
+.btn2.sm{min-height:40px;font-size:13px;padding:0 12px;color:var(--teal);gap:6px}
+.btn2.sm svg{width:16px;height:16px}
+.lab2{display:inline-flex;align-items:center;gap:8px;transition:opacity .16s ease,filter .16s ease,transform .16s ease}
+.lab2.out{opacity:0;filter:blur(2px);transform:translateY(-3px)}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.btn2 .spin{border-color:rgba(23,19,18,.15);border-top-color:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chk path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .45s .05s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- one big number + one chart per card ---------- */
+.kc{padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.kh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.kh .t{display:flex;flex-direction:column}
+.kh .t>span{font-size:13px;color:var(--mid)}
+.kh .t b{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.kh .t b.c{color:var(--coral-d)}
+.kh .t b small{font-size:15px;font-weight:700;color:var(--mid);letter-spacing:0;margin-left:4px}
+.kh .tr{font-size:13px;font-weight:700;color:var(--teal);white-space:nowrap;padding-bottom:4px}
+.ro{min-height:20px;font-size:13px;color:var(--mid)}
+.ro b{color:var(--ink);font-weight:700}
+.ro button{color:var(--teal);font-weight:700;margin-left:4px}
+.ch{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation;cursor:crosshair}
+
+/* score */
+.score{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;align-items:center;padding:14px}
+.ring{position:relative;width:96px;height:96px}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring .arc{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.loading .ring .arc{stroke-dashoffset:var(--full)!important;transition:none}
+.ring p{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--coral-d)}
+.ring p>span{font-size:13px;color:var(--mid)}
+.score .lv b{display:block;font-size:17px;font-weight:800}
+.score .lv span{font-size:13px;color:var(--teal);font-weight:700}
+.prog{grid-column:1/-1;margin-top:10px}
+.prog .bar{height:8px;border-radius:4px;background:var(--pill);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:87%;background:var(--coral-d);border-radius:4px;transform-origin:0 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.loading .prog .bar i{transform:scaleX(0);transition:none}
+.prog p{display:flex;justify-content:space-between;font-size:13px;color:var(--mid);margin-top:6px}
+.tip{grid-column:1/-1;margin-top:10px;padding-top:12px;border-top:1px solid var(--hair);display:flex;flex-direction:column;gap:10px}
+.tip p{font-size:15px;line-height:1.4}
+.tip p b{font-weight:800}
+
+/* followers bars */
+.mb{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:130px;padding-top:4px}
+.mb button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.mb i{display:block;width:100%;max-width:64px;border-radius:6px;background:#cfe6e6;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.8,.2,1),background .2s ease}
+.loading .mb i{transform:scaleY(0);transition:none}
+.mb button.on i{background:var(--teal)}
+.mb span{font-size:13px;color:var(--mid);font-weight:600}
+.mb button.on span{color:var(--ink);font-weight:800}
+.seeall{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;border-radius:var(--rb);font-size:15px;font-weight:700;color:var(--teal)}
+.seeall svg{width:18px;height:18px;transition:transform .25s ease}
+.seeall[aria-expanded="true"] svg{transform:rotate(180deg)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.more.open{grid-template-rows:1fr}
+.more>div{overflow:hidden;min-height:0}
+.acct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;padding:6px 0 4px}
+.acct div{display:flex;flex-direction:column}
+.acct b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.acct span{font-size:13px;color:var(--mid);line-height:1.25}
+.subk{margin-top:12px;padding-top:12px;border-top:1px solid var(--hair);display:flex;flex-direction:column;gap:6px}
+
+/* ---------- 2. top breakouts ---------- */
+.tbk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk{overflow:hidden;display:flex;flex-direction:column}
+.bk .cv{position:relative;aspect-ratio:4/5;background:var(--pill);cursor:pointer;overflow:hidden}
+.bk .cv img,.bk .cv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk .cv video{opacity:0;transition:opacity .3s ease}
+.bk .cv.playing video{opacity:1}
+.bk .cv.playing .pl{opacity:0;transform:scale(.8)}
+.bk .cv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;background:linear-gradient(transparent,rgba(23,19,18,.55))}
+.bk .rk{position:absolute;left:8px;top:8px;z-index:2;width:28px;height:28px;border-radius:var(--rb);background:rgba(23,19,18,.82);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.bk .pl{position:absolute;left:50%;top:45%;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(23,19,18,.45);display:grid;place-items:center;transition:opacity .25s ease,transform .25s ease}
+.bk .pl svg{width:16px;height:16px;fill:#fff;transform:translateX(1px)}
+.bk .x{position:absolute;left:10px;bottom:8px;z-index:2;color:#fff;font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bk .x small{font-size:13px;font-weight:700;letter-spacing:0;margin-left:3px}
+.bk .bd{padding:10px 10px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bk .bd b{font-size:15px;font-weight:700;line-height:1.3;flex:1}
+.bk .bd span{font-size:13px;color:var(--mid)}
+.bk .btn2.sm{width:100%;padding:0 6px}
+
+/* ---------- 3. last 30 videos: 30 thick tiles instead of 30 thin bars ---------- */
+.g30{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.g30 button{position:relative;height:44px;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:800;transition:transform .15s ease,box-shadow .15s ease;transform-origin:50% 100%}
+.g30 .b{background:var(--coral-d) var(--pi,none) center 30%/cover;background-blend-mode:multiply;color:#fff;overflow:hidden}
+.g30 .b::after{content:"";position:absolute;inset:0;background:rgba(216,48,74,.28);border-radius:6px}
+.g30 .b span{position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.g30 .a{background:#e3d9d1;color:var(--ink)}
+.g30 .l{background:var(--paper);color:var(--mid)}
+.g30 .gap{overflow:visible}
+.g30 .gap::before{content:"";position:absolute;left:-5px;top:4px;bottom:4px;width:3px;border-radius:2px;background:var(--gold);z-index:2}
+.g30 button.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.g30 button:hover{transform:translateY(-1px)}
+.loading .g30 button{transform:scale(.6);opacity:0;transition:none}
+.g30 button{transition:transform .4s cubic-bezier(.2,.8,.2,1) var(--d,0ms),opacity .4s ease var(--d,0ms),box-shadow .15s ease}
+.gax{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mid)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lo .li{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.lo .li+.li{border-top:1px solid var(--hair)}
+.lo .th{width:36px;aspect-ratio:9/16;border-radius:6px;background:var(--pill);flex:none;object-fit:cover;display:block}
+.lo .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.lo .tx b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lo .tx small{font-size:13px;color:var(--mid)}
+.lo .hd{padding:14px 14px 6px}
+.lo .hd b{display:block;font-size:17px;font-weight:800}
+.lo .hd small{font-size:13px;color:var(--mid)}
+
+/* v11: Ivan's 30-bar chart and posting grid */
+.l30,.l30 .rc{display:flex;flex-direction:column;gap:12px}
+.c30 .bar{transition:opacity .2s ease,transform .5s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.loading .c30 .bar{transform:scaleY(0);transition:none}
+.c30.pick .bar{opacity:.35}.c30.pick .bar.sel{opacity:1}
+.pg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 5px}
+.pg span{font-size:13px;color:var(--soft);text-align:center}
+.pg button{height:22px;border-radius:5px;background:var(--pill);transition:transform .15s ease,box-shadow .15s ease}
+.pg button.p{background:var(--teal)}
+.pg button.g{background:var(--gold-soft);box-shadow:inset 0 0 0 1px #ead9a4}
+.pg button.f{visibility:hidden}
+.pg button.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.mb em{font-style:normal;font-size:13px;font-weight:700;color:var(--mid)}
+.mb button.on em{color:var(--ink);font-weight:800}
+.mbw{position:relative;background:repeating-linear-gradient(to top,#e4dcd5 0 1px,transparent 1px 24px) 0 calc(100% - 23px)/100% 73px no-repeat}
+
+/* ---------- 4. what works ---------- */
+.ww .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:11px 14px;align-items:center}
+.ww .r+.r{border-top:1px solid var(--hair)}
+.ww .r span{font-size:13px;color:var(--mid)}
+.ww .r b{font-size:15px;font-weight:800;line-height:1.3}
+.ww .r em{grid-row:1/3;grid-column:2;font-style:normal;font-size:17px;font-weight:800;color:var(--teal);text-align:right}
+.ww .r em small{display:block;font-size:13px;font-weight:600;color:var(--mid)}
+.charts2{display:flex;flex-direction:column;gap:12px}
+.wwg{display:flex;flex-direction:column;gap:12px}
+/* ---------- 5. my next video: what works, turned into one plan ---------- */
+.nx{padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:124px}
+.nx .top{display:flex;gap:12px;align-items:flex-start}
+.nx .top img{width:56px;aspect-ratio:9/16;border-radius:var(--rb);object-fit:cover;flex:none}
+.nx .top span{font-size:13px;color:var(--mid)}
+.nx .hk{font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em;transition:opacity .16s ease,filter .16s ease,transform .16s ease}
+.nx .hk.out{opacity:0;filter:blur(2px);transform:translateY(-3px)}
+.nx ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 0 2px;border-top:1px solid var(--hair)}
+.nx li{display:flex;flex-direction:column}
+.nx li span{font-size:13px;color:var(--mid)}
+.nx li b{font-size:15px;font-weight:700;line-height:1.3}
+.nx .acts{grid-template-columns:1.3fr 1fr}
+.nx.flash{animation:flash 1.2s ease}
+@keyframes flash{0%,100%{box-shadow:var(--sh)}30%{box-shadow:0 0 0 3px var(--teal),var(--sh)}}
+.fine{font-size:13px;color:var(--soft);text-align:center}
+
+/* ---------- sheets ---------- */
+.dim{position:fixed;inset:0;z-index:20;background:rgba(23,19,18,.45);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--paper);border-radius:var(--r) var(--r) 0 0;max-height:94svh;overflow-y:auto;transform:translateY(102%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s;padding:8px 16px calc(18px + env(safe-area-inset-bottom))}
+body.o-share .dim,body.o-vid .dim{opacity:1;pointer-events:auto;cursor:pointer}
+body.o-share .ss,body.o-vid .vs{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.grab{width:40px;height:5px;border-radius:3px;background:#d6cdc6;margin:2px auto 8px}
+.shd{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.shd .tx{flex:1;min-width:0}
+.shd h3{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.shd p{font-size:13px;color:var(--mid)}
+.xb{width:40px;height:40px;border-radius:var(--rb);border:1.5px solid var(--hair);background:#fff;display:grid;place-items:center;flex:none}
+.xb svg{width:16px;height:16px}
+/* share cards: 9:16 previews */
+.scs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sco{display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.sco .lab{font-size:13px;font-weight:700;color:var(--mid);display:flex;align-items:center;gap:6px}
+.sco .lab i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--hair);background:#fff;display:grid;place-items:center;flex:none}
+.sco.on .lab{color:var(--ink)}
+.sco.on .lab i{border-color:var(--ink);background:var(--ink)}
+.sco.on .lab i::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.sc{aspect-ratio:9/16;border-radius:var(--r);padding:12px 11px 11px;display:flex;flex-direction:column;align-items:center;text-align:center;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s ease,transform .2s ease;overflow:hidden}
+.sco.on .sc{outline-color:var(--ink)}
+.sco:not(.on) .sc{transform:scale(.97)}
+.sc .hd{align-self:stretch;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;text-align:left;min-width:0}
+.sc .hd .av{width:22px;height:22px;font-size:13px}
+.sc .hd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%}
+.sc .brand{font-size:13px;line-height:1.25;display:flex;flex-direction:column}
+.sc.s1{background:var(--hero);color:var(--ink)}
+.sc.s1 .hl{font-size:13px}
+.sc.s1 .mini{width:80%;aspect-ratio:1;border-radius:50%;border:5px solid var(--coral-d);padding:3px;background:#fff;margin:4px 0}
+.sc.s1 .mini div{width:100%;height:100%;border-radius:50%;background:#8f6a58 var(--pi) center 30%/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
+.sc.s1 .mini div::before{content:"";position:absolute;inset:0;background:rgba(23,19,18,.42)}
+.sc.s1 .mini b{position:relative;z-index:1;font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.sc.s1 .mini span{position:relative;z-index:1;font-size:13px;font-weight:700;line-height:1.2}
+.sc.s1 .kn{font-size:13px;font-weight:700}
+.sc.s1 .kn b{color:var(--coral-d)}
+.sc.s1 .brand{color:var(--mid)}
+.sc.s1 .brand b{color:var(--ink)}
+.sc.s2{background:var(--teal);color:#fff}
+.sc.s2 .av{background:rgba(255,255,255,.92)}
+.sc.s2 .k{font-size:72px;font-weight:800;letter-spacing:-.06em;line-height:.9}
+.sc.s2 .kl{font-size:15px;font-weight:700;line-height:1.25;margin-top:6px}
+.sc.s2 .kn{font-size:13px;opacity:.85}
+.sc.s2 .th2{display:flex;gap:6px;margin:8px 0 6px}
+.sc.s2 .th2 span{position:relative;width:40px;aspect-ratio:9/16;border-radius:6px;background:#0a6a6e var(--pi) center/cover;box-shadow:0 0 0 2px rgba(255,255,255,.9);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;font-size:13px;font-weight:800;padding-bottom:3px}
+.sc.s2 .th2 span::before{content:"";position:absolute;inset:0;background:rgba(23,19,18,.28)}
+.sc.s2 .th2 span i{position:relative;font-style:normal}
+.sc.s2 .brand{opacity:.78}
+.sc .brand b{font-weight:800}
+.shb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.shnote{font-size:13px;color:var(--mid);margin-top:10px;text-align:center}
+/* video sheet */
+.vtop{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
+.vtop .th{width:100%;aspect-ratio:9/16;border-radius:var(--rb);background:var(--pill);object-fit:cover;display:block}
+.vinfo{display:flex;flex-direction:column;gap:4px}
+.vinfo h4{font-size:17px;font-weight:800;line-height:1.3}
+.vinfo .vm{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.vinfo .vm small{font-size:13px;font-weight:600;color:var(--mid);letter-spacing:0;margin-left:4px}
+.vinfo p{font-size:13px;color:var(--mid)}
+.v5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:14px;padding:10px 4px;text-align:center}
+.v5 div{display:flex;flex-direction:column}
+.v5 b{font-size:15px;font-weight:800}
+.v5 span{font-size:13px;color:var(--mid);line-height:1.2}
+.v5 .e b{color:var(--teal)}
+.vs .btn1{width:100%;margin-top:12px}
+
+/* motion: number pop-in, skeleton reveal */
+.dg{display:inline-block;animation:dg .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dg{from{opacity:0;transform:translateY(.32em);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+[data-sk]>*{transition:opacity .45s ease var(--d,0ms)}
+.loading [data-sk]>*{opacity:0;transition:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chk path{stroke-dashoffset:0}}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+ body{background:#f8f5f1}
+ .shell{display:grid;grid-template-columns:232px minmax(0,1fr)}
+ .dside{display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;padding:16px 12px;background:#fff;border-right:1px solid var(--hair)}
+ .dside .lg{height:44px;display:flex;align-items:center;padding:0 12px;margin-bottom:12px;font-size:17px;font-weight:800;letter-spacing:-.04em}
+ .dside .lg b{color:#2dd4d8;margin-left:4px}
+ .dside-up{display:flex;align-items:center;justify-content:center;height:40px;margin:0 4px 10px;border-radius:var(--rb);background:var(--coral);color:#fff;font-size:15px;font-weight:700}
+ .dside a.it{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:var(--rb);font-size:15px;font-weight:600;color:var(--ink)}
+ .dside a.it:hover{background:var(--paper)}
+ .dside a.it.on{background:var(--pill)}
+ .dside a.it svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+ .dside .dav{width:28px;height:28px;border-radius:50%;background:var(--coral-d);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;margin-left:-5px}
+ .pnav{display:none}
+ .tb,.tabs{background:#f8f5f1}
+ .tb{height:66px;padding:0 32px}
+ .tb .back{display:none}
+ .tb h1{text-align:left;font-size:22px}
+ .tb .right{display:flex;align-items:center;gap:8px}
+ .tb .me{width:32px;height:32px;border-radius:50%;background:var(--coral-d);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+ .tabs{top:66px;padding:0 32px;justify-content:flex-start;gap:32px}
+ .pb{max-width:1080px;margin:0 auto;padding:22px 32px 64px;gap:40px}
+ .part{scroll-margin-top:124px}
+ .ov{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
+ .ov .l,.ov .r{display:flex;flex-direction:column;gap:14px}
+ .tbk{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .l30{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a a" "f f" "b e" "c d";gap:16px;align-items:stretch}
+ .l30 .rc{display:contents}
+ .l30 .ga{grid-area:a}.l30 .gf{grid-area:f}.l30 .gb{grid-area:b}.l30 .gc{grid-area:c}.l30 .gd{grid-area:d}
+ .l30 .rc>.card.lo{grid-area:e}
+ .g30{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .wwg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+ .nx{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 24px;align-items:center;padding:18px 20px}
+ .nx ul{border-top:0;padding:0;border-left:1px solid var(--hair);padding-left:20px}
+ .nx .acts{grid-column:1/-1}
+ .sheet{left:50%;right:auto;bottom:auto;top:50%;width:620px;max-height:calc(100vh - 56px);border-radius:var(--r);padding:20px 24px 22px;transform:translate(-50%,-46%);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s ease,visibility 0s .3s}
+ body.o-share .ss,body.o-vid .vs{transform:translate(-50%,-50%);opacity:1;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+ .grab{display:none}
+ .scs{gap:24px;padding:0 40px}
+ .vs{width:560px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="dside" aria-label="App">
+    <div class="lg">UGC<b>Breakouts</b></div>
+    <a class="dside-up">Upgrade</a>
+    <a class="it"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a class="it"><svg viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-2 1-3 1-3s.5 1.5 2 1.5c0-3-1-4.5 1-7z"/></svg>Breakouts</a>
+    <a class="it"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Script</a>
+    <a class="it"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg>Library</a>
+    <a class="it on"><span class="dav">M</span>Your TikTok profile</a>
+  </nav>
+
+  <div class="main">
+    <header class="tb">
+      <span class="ib back" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i" d="M15 5l-7 7 7 7"/></svg></span>
+      <h1>Your TikTok profile</h1>
+      <span class="ib back" aria-hidden="true"></span>
+      <div class="right"><span class="me">M</span></div>
+    </header>
+    <nav class="tabs" aria-label="Sections">
+      <a data-sec="ov" class="on">Overview</a><a data-sec="br">Breakouts</a><a data-sec="l30">Last 30 videos</a><a data-sec="ww">What works</a>
+    </nav>
+
+    <div class="pb">
+      <!-- ============ OVERVIEW ============ -->
+      <section class="part" data-sec="ov"><div class="ov">
+        <div class="l">
+          <!-- v14: 3 hero options for review. Switch with A / B / C, or open #a, #b, #c -->
+          <div class="opt" role="group" aria-label="Hero option"><span>Hero option</span><button data-hero="a" class="on">A</button><button data-hero="b">B</button><button data-hero="c">C</button></div>
+          <!-- Option A: Ivan's circle hero. The ring is 41 segments that light up as the 41x counts up -->
+          <div class="hero" data-h="a" data-sk id="hero">
+            <div class="who"><div class="av">MM</div><div class="tx"><b>@maria.makes.ugc</b><small>Beauty and Skincare · 6.2K followers</small></div></div>
+            <p class="hl">My biggest breakout</p>
+            <button class="circ" data-open="0" aria-label="Open my biggest breakout">
+              <svg class="seg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+              <div class="in"><video id="hv" muted loop playsinline autoplay preload="auto" poster="https://images.pexels.com/videos/5937419/pexels-photo-5937419.jpeg?auto=compress&cs=tinysrgb&w=600" src="https://videos.pexels.com/video-files/5937419/5937419-sd_540_960_24fps.mp4"></video><span class="scrim"></span><p class="hk">POV: you finally found a moisturizer that doesn't pill</p><p class="m tn" id="hm">41x</p><p class="u">my usual views</p></div>
+            </button>
+            <p class="vline tn"><span class="c" data-cnt="128">128K</span> views. I usually get 3.1K.</p>
+            <div class="why"><div><span>Hook</span><b>POV hook</b></div><div><span>Format</span><b>Voiceover demo</b></div><div><span>Topic</span><b>Moisturizer</b></div></div>
+            <div class="hfoot"><span class="logo">UGC <b>Breakouts</b></span><span>What's your breakout? <b>ugcbreakouts.com</b></span></div>
+          </div>
+          <!-- Option B: the 41x as a chart. My usual is a sliver, the video is 41 of them stacked -->
+          <div class="hero" data-h="b" data-sk>
+            <div class="who"><div class="av">MM</div><div class="tx"><b>@maria.makes.ugc</b><small>Beauty and Skincare · 6.2K followers</small></div></div>
+            <p class="hl">My biggest breakout</p>
+            <p class="bign"><b class="tn" data-cnt="41" data-suf="x">41x</b><span>my usual views</span></p>
+            <div class="vb">
+              <div class="bars"><div class="u"><i></i></div><button class="t" data-open="0" aria-label="Open my biggest breakout"><div class="f"><video muted loop playsinline preload="auto" poster="https://images.pexels.com/videos/5937419/pexels-photo-5937419.jpeg?auto=compress&cs=tinysrgb&w=400" data-src="https://videos.pexels.com/video-files/5937419/5937419-sd_360_640_24fps.mp4"></video><p>POV: you finally found a moisturizer that doesn't pill</p></div></button><span class="ul"></span></div>
+              <div class="labs"><span>My usual<b class="tn">3.1K</b></span><span>This video<b class="tn" data-cnt="128">128K</b></span></div>
+            </div>
+            <div class="why"><div><span>Hook</span><b>POV hook</b></div><div><span>Format</span><b>Voiceover demo</b></div><div><span>Topic</span><b>Moisturizer</b></div></div>
+            <div class="hfoot"><span class="logo">UGC <b>Breakouts</b></span><span>What's your breakout? <b>ugcbreakouts.com</b></span></div>
+          </div>
+          <!-- Option C: this week. 4 videos against my usual, the 2 breakouts play inside their bars -->
+          <div class="hero" data-h="c" data-sk>
+            <div class="who"><div class="av">MM</div><div class="tx"><b>@maria.makes.ugc</b><small>Beauty and Skincare · 6.2K followers</small></div></div>
+            <p class="hl">This week</p>
+            <p class="bign"><b class="tn">2</b><span>breakouts this week</span></p>
+            <div class="wk" id="wk"></div>
+            <p class="ro" id="ro-c">Dashed line is my usual. Tap a video.</p>
+            <p class="vline tn"><span class="c" data-cnt="107">107K</span> views on 4 videos. I usually get 3.1K a video.</p>
+            <div class="hfoot"><span class="logo">UGC <b>Breakouts</b></span><span>What's your breakout? <b>ugcbreakouts.com</b></span></div>
+          </div>
+          <div class="acts">
+            <button class="btn1" data-act="share"><svg viewBox="0 0 24 24"><path class="i" d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Share</button>
+            <button class="btn2" data-act="dl"><span class="lab2"></span></button>
+          </div>
+          <button class="more1" data-open="0">See this video's likes, saves and shares</button>
+        </div>
+        <div class="r">
+          <!-- one score card: score + level + next level + one tip (was 3 cards) -->
+          <div class="card score" data-sk>
+            <div class="ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#f3e3e3" stroke-width="10"/><circle class="arc" cx="48" cy="48" r="40" fill="none" stroke="#d8304a" stroke-width="10" stroke-linecap="round"/></svg><p><b class="tn pop">87</b><span>of 100</span></p></div>
+            <div class="lv"><span style="color:var(--mid);font-weight:400">My Breakout Score</span><b>Breakout Creator</b><span>&uarr; Up 6 this month</span></div>
+            <div class="prog"><div class="bar"><i></i></div><p><span>13 points to Viral Pro</span><span class="tn">100</span></p></div>
+            <div class="tip"><p>To raise it: post 1 more video this week. My next one is ready: a <b>POV hook with a voiceover demo</b>.</p><button class="btn1" data-act="next"><svg viewBox="0 0 24 24"><path class="i" d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>See my next video</button></div>
+          </div>
+          <!-- my account: one number + one chart; the other 7 numbers behind a tap -->
+          <div class="card kc" data-sk id="acct">
+            <div class="kh"><div class="t"><span>My followers</span><b class="tn pop">6.2K</b></div><span class="tr">+2.1K since 1 Sep</span></div>
+            <p class="ro" id="ro-f">Followers added each month. Tap a month.</p>
+            <div class="mb" id="mb"></div>
+            <button class="seeall" aria-expanded="false" aria-controls="more">All my account numbers<svg viewBox="0 0 24 24"><path class="i" d="M6 9l6 6 6-6"/></svg></button>
+            <div class="more" id="more"><div>
+              <div class="acct">
+                <div><b class="tn">148</b><span>videos</span></div><div><b class="tn">1.9M</b><span>total views</span></div><div><b class="tn">121K</b><span>likes</span></div><div><b class="tn">3 weeks</b><span>posting streak</span></div>
+                <div><b class="tn">17K</b><span>saves</span></div><div><b class="tn">8.6K</b><span>shares</span></div><div><b class="tn">6.8%</b><span>engagement</span></div><div><b class="tn">4.1K</b><span>followers on 1 Sep</span></div>
+              </div>
+              <div class="subk">
+                <div class="kh"><div class="t"><span>My followers over time</span><b class="tn">6.2K</b></div><span class="tr">up from 4.1K on 1 Sep</span></div>
+                <p class="ro" id="ro-fl">Each week since September. Tap the line.</p>
+                <svg class="ch" id="ch-fl" role="img" aria-label="Followers each week, 4.1K on 1 September up to 6.2K now"></svg>
+              </div>
+              <div class="subk">
+                <div class="kh"><div class="t"><span>My engagement rate</span><b class="tn">6.8%</b></div><span class="tr">up from 4.2% in Sep</span></div>
+                <p class="ro" id="ro-e">Each week since September. Tap the line.</p>
+                <svg class="ch" id="ch-e" role="img" aria-label="Engagement rate each week, 4.2% in September up to 6.8% now"></svg>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- ============ BREAKOUTS ============ -->
+      <section class="part" data-sec="br">
+        <h2>My top breakouts</h2>
+        <p class="sub">My biggest wins. Make another one like them.</p>
+        <div class="tbk" id="tbk"></div>
+        <!-- v14 new chart 1 of 2: my 8 breakouts in order, one big number, tap a bar -->
+        <div class="card kc bks" data-sk>
+          <div class="kh"><div class="t"><span>My latest breakout</span><b class="c tn pop">19x</b></div><span class="tr tn">&uarr; up from 4.2x</span></div>
+          <svg class="ch c8" id="ch-8" role="img" aria-label="My 8 breakouts in my last 30 videos, oldest first, from 4.2x up to 19x"></svg>
+          <p class="ro" id="ro-8">Each breakout in my last 30 videos, oldest first. Tap one.</p>
+        </div>
+      </section>
+
+      <!-- ============ LAST 30 VIDEOS ============ -->
+      <section class="part" data-sec="l30">
+        <h2>My last 30 videos</h2>
+        <p class="sub">Half my breakouts came in my last 10 videos.</p>
+        <div class="l30">
+          <div class="rc">
+          <div class="card kc ga" data-sk>
+            <div class="kh"><div class="t"><span>Broke out (3x my usual or more)</span><b class="c tn pop">8 of 30<small>27%</small></b></div></div>
+            <svg class="ch c30" id="ch-30" role="img" aria-label="My last 30 videos against my usual, oldest first. 8 broke out, the biggest 19x."></svg>
+            <p class="ro" id="ro-g">Dashed line is my usual. Tap a video to see how it did.</p>
+            <div class="key"><span><i style="background:var(--coral-d)"></i>Breakout</span><span><i style="background:#ddd3cb"></i>Around usual</span><span><i style="background:#ebe4de"></i>Below usual</span><span><i style="background:var(--gold);width:3px"></i>3+ days without a post</span></div>
+          </div>
+          <!-- v14 new chart 2 of 2: how much of my views came from breakouts, one big number, tap a block -->
+          <div class="card kc gf" data-sk>
+            <div class="kh"><div class="t"><span>Views from my 8 breakouts</span><b class="c tn pop">78%<small>of my views</small></b></div><span class="tr tn">232K of 299K</span></div>
+            <svg class="ch c78" id="ch-78" role="img" aria-label="My last 30 videos as one bar, each video sized by its views. My 8 breakouts make up 78% of my views."></svg>
+            <div class="sh"><span><b>8 breakouts</b></span><span>22 other videos</span></div>
+            <p class="ro" id="ro-78">Each block is one video, sized by its views. Tap one.</p>
+          </div>
+            <div class="card kc gb" data-sk>
+            <div class="kh"><div class="t"><span>How often I posted</span><b class="tn pop">4 a week</b></div><span class="tr" style="color:var(--gold)">2 gaps of 3+ days</span></div>
+            <p class="ro" id="ro-p">Each square is a day, last 7 weeks. Tap a day.</p>
+            <div class="pg" id="pg" role="group" aria-label="Days I posted in the last 7 weeks"></div>
+            <div class="key"><span><i style="background:var(--teal)"></i>Posted</span><span><i style="background:var(--pill)"></i>No post</span><span><i style="background:var(--gold-soft);box-shadow:inset 0 0 0 1px #ead9a4"></i>3+ days off</span></div>
+          </div>
+          </div>
+          <div class="rc">
+            <div class="card kc gc" data-sk>
+              <div class="kh"><div class="t"><span>Views per video</span><b class="tn pop">27K</b></div><span class="tr">&uarr; up from 2.6K 12 weeks ago</span></div>
+              <p class="ro" id="ro-v">Weekly average. Spikes are my breakout weeks.</p>
+              <svg class="ch" id="ch-v" role="img" aria-label="Average views per video each week for 12 weeks, from 2.6K up to 27K this week, with spikes in breakout weeks"></svg>
+            </div>
+            <div class="card kc gd" data-sk>
+              <div class="kh"><div class="t"><span>My usual views</span><b class="tn pop">3.1K</b></div><span class="tr">&uarr; up from 2.4K a month ago</span></div>
+              <p class="ro" id="ro-u">The middle of my videos, each week. Tap the line.</p>
+              <svg class="ch" id="ch-u" role="img" aria-label="Usual views each week for 12 weeks, from 1.9K up to 3.1K"></svg>
+            </div>
+            <div class="card lo" id="lo"><div class="hd"><b>Try a new hook here</b><small>My 3 lowest videos this month. A stronger first line can still save them.</small></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHAT WORKS ============ -->
+      <section class="part" data-sec="ww">
+        <h2>What works for me</h2>
+        <p class="sub">My breakouts have these in common.</p>
+        <div class="wwg">
+          <div class="card ww">
+            <div class="r"><div><span>Hook</span><br><b>POV hooks</b></div><em class="tn">3.8x<small>my usual</small></em></div>
+            <div class="r"><div><span>Topic</span><br><b>Moisturizer</b></div><em class="tn">3.1x<small>my usual</small></em></div>
+            <div class="r"><div><span>Format</span><br><b>Voiceover with product demo</b></div><em class="tn">2.6x<small>my usual</small></em></div>
+            <div class="r"><div><span>Sound</span><br><b>Soft piano, original sound</b></div><em class="tn">5 of 8<small>breakouts</small></em></div>
+            <div class="r"><div><span>Hashtag</span><br><b>#skincare</b><br><span>also #pov on 5, #grwm on 4, #moisturizer on 3</span></div><em class="tn">7 of 8<small>breakouts</small></em></div>
+          </div>
+          <div class="charts2">
+            <div class="card kc" data-sk>
+              <div class="kh"><div class="t"><span>Best day to post</span><b>Tuesday<small>around 7 PM</small></b></div><span class="tr tn">2.1x my usual</span></div>
+              <p class="ro" id="ro-d">Dashed line is my usual. Tap a day.</p>
+              <svg class="ch" id="ch-d" role="img" aria-label="Views by day posted against my usual. Tuesday 2.1x, Thursday 1.6x, the rest 0.7x to 1.1x."></svg>
+            </div>
+            <div class="card kc" data-sk>
+              <div class="kh"><div class="t"><span>Best length</span><b class="tn">15 to 25s</b></div><span class="tr tn">2.0x my usual</span></div>
+              <p class="ro" id="ro-l">Over 40 seconds gets half my usual. Tap a row.</p>
+              <svg class="ch" id="ch-l" role="img" aria-label="Views by length against my usual. 15 to 25 seconds 2.0x, over 40 seconds 0.5x."></svg>
+            </div>
+          </div>
+        </div>
+        <h2 style="margin-top:12px">My next video</h2>
+        <p class="sub">What works for me, put into one video.</p>
+        <div class="card nx" id="nx" data-sk>
+          <div class="top"><img alt="My 41x video" src="https://images.pexels.com/videos/5937419/pexels-photo-5937419.jpeg?auto=compress&cs=tinysrgb&w=160"><div><span>Hook to try, built like my 41x video</span><p class="hk" id="nxh">"POV: the moisturizer that finally survives my makeup"</p></div></div>
+          <ul><li><span>Format</span><b>Voiceover demo</b></li><li><span>Topic</span><b>Moisturizer</b></li><li><span>Length</span><b>15 to 25s</b></li><li><span>Post it</span><b>Tuesday, 7 PM</b></li></ul>
+          <div class="acts"><button class="btn1"><svg viewBox="0 0 24 24"><path class="i" d="M4 20h4L19 9l-4-4L4 16z"/><path class="i" d="M13.5 6.5l4 4"/></svg>Write this script</button><button class="btn2" data-act="idea"><svg viewBox="0 0 24 24"><path class="i" d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Another hook</button></div>
+        </div>
+        <p class="fine">Profile 2.0 v14 mock, 18 Dec. All numbers are sample data. Sample videos from Pexels.</p>
+      </section>
+    </div>
+  </div>
+
+  <nav class="pnav" aria-label="App">
+    <span><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Home</span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-2 1-3 1-3s.5 1.5 2 1.5c0-3-1-4.5 1-7z"/></svg>Breakouts</span>
+    <span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Script</span>
+    <span><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg>Library</span>
+  </nav>
+</div>
+
+<div class="dim"></div>
+
+<!-- share sheet: the hero card as a 9:16 image, plus an achievement card -->
+<div class="sheet ss" role="dialog" aria-modal="true" aria-label="Share">
+  <div class="grab"></div>
+  <div class="shd"><div class="tx"><h3>Share my wins</h3><p>Pick a card. It saves as a 9:16 image for Stories and TikTok.</p></div><button class="xb" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path class="i" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="scs">
+    <button class="sco on">
+      <div class="sc s1">
+        <div class="hd"><span class="av">M</span><span>@maria.makes.ugc</span></div>
+        <div class="body">
+          <p class="hl">My biggest breakout</p>
+          <div class="mini"><div style="--pi:url('https://images.pexels.com/videos/5937419/pexels-photo-5937419.jpeg?auto=compress&cs=tinysrgb&w=400')"><b class="tn">41x</b><span>my usual views</span></div></div>
+          <p class="kn tn"><b>128K</b> views. I usually get 3.1K.</p>
+        </div>
+        <p class="brand"><b>UGC Breakouts</b><span>ugcbreakouts.com</span></p>
+      </div>
+      <span class="lab"><i></i>My biggest breakout</span>
+    </button>
+    <button class="sco">
+      <div class="sc s2">
+        <div class="hd"><span class="av" style="color:var(--ink)">M</span><span>@maria.makes.ugc</span></div>
+        <div class="body">
+          <p class="k tn">2</p>
+          <p class="kl">breakouts this week</p>
+          <div class="th2"><span style="--pi:url('https://images.pexels.com/videos/12322643/adult-bathroom-bedroom-coffee-12322643.jpeg?auto=compress&cs=tinysrgb&w=120')"><i>19x</i></span><span style="--pi:url('https://images.pexels.com/videos/7467138/pexels-photo-7467138.jpeg?auto=compress&cs=tinysrgb&w=120')"><i>14x</i></span></div>
+          <p class="kn">107K views on 4 videos</p>
+        </div>
+        <p class="brand"><b>UGC Breakouts</b><span>ugcbreakouts.com</span></p>
+      </div>
+      <span class="lab"><i></i>This week</span>
+    </button>
+  </div>
+  <div class="shb">
+    <button class="btn1" data-act="save"><span class="lab2"></span></button>
+    <button class="btn2" data-act="copy"><span class="lab2"></span></button>
+  </div>
+  <p class="shnote">The link opens this card on ugcbreakouts.com.</p>
+</div>
+
+<!-- video sheet: the detail numbers live here, on tap -->
+<div class="sheet vs" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="grab"></div>
+  <div class="shd"><div class="tx"><p id="vtag"></p></div><button class="xb" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path class="i" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="vtop"><video class="th" id="vth" muted loop playsinline></video><div class="vinfo"><h4 id="vh"></h4><p class="vm tn" id="vm"></p><p id="vmeta"></p></div></div>
+  <div class="card v5" id="v5"></div>
+  <button class="btn1"><svg viewBox="0 0 24 24" width="18" height="18"><path class="i" d="M4 20h4L19 9l-4-4L4 16z"/></svg>Make one like this</button>
+</div>
+
+<script>
+/* ---------- sample data: @maria.makes.ugc (Ivan's mock), usual 3.1K ---------- */
+var USUAL=3.1;
+/* top breakouts, all time */
+/* sample clips: free Pexels videos, hotlinked (small SD files + poster frames) */
+function PI(path,w){return "https://images.pexels.com/videos/"+path+"?auto=compress&cs=tinysrgb&w="+w;}
+function PV(path){return "https://videos.pexels.com/video-files/"+path;}
+var TOP=[
+ {h:"POV: you finally found a moisturizer that doesn't pill",m:41,v:"128K",img:"5937419/pexels-photo-5937419.jpeg",vid:"5937419/5937419-sd_360_640_24fps.mp4",ago:"9 weeks ago",s:["14.2K","386","1.9K","3.4K","9.4%"]},
+ {h:"3 things I stopped doing to my skin at night",m:27,v:"84K",img:"7593973/adolescent-adult-child-cute-7593973.jpeg",vid:"7593973/7593973-sd_360_640_24fps.mp4",ago:"11 weeks ago",s:["9.1K","240","1.2K","2.6K","8.8%"]},
+ {h:"GRWM and the serum my mom keeps stealing",m:19,v:"59K",img:"12322643/adult-bathroom-bedroom-coffee-12322643.jpeg",vid:"12322643/12322643-sd_360_640_30fps.mp4",ago:"2 days ago",s:["6.6K","198","870","1.7K","8.1%"]},
+ {h:"Is your SPF actually enough? Let's check",m:14,v:"43K",img:"7467138/pexels-photo-7467138.jpeg",vid:"7467138/7467138-sd_360_640_25fps.mp4",ago:"5 days ago",s:["4.4K","152","610","1.3K","7.9%"]}
+];
+/* poster frames for the 8 breakouts in the last 30 (index in L30) and the 3 lowest */
+var THUMB={4:"8996171/pexels-photo-8996171.jpeg",7:"8131891/pexels-photo-8131891.jpeg",14:"7597966/pexels-photo-7597966.jpeg",17:"7191148/adult-aesthetician-applied-apply-7191148.jpeg",20:"12322665/pexels-photo-12322665.jpeg",24:"6925816/pexels-photo-6925816.jpeg",27:TOP[3].img,29:TOP[2].img,
+ 19:"4621002/pexels-photo-4621002.jpeg",23:"36931662/pexels-photo-36931662.jpeg",26:"6446182/pexels-photo-6446182.jpeg"};
+/* last 30 videos, oldest first: [multiple, title, gap before it] */
+var L30=[[.9,"my 3 step night routine"],[1.2,"toner vs essence"],[.6,"what's in my makeup bag"],[.8,"empties: was it worth it"],[4.2,"POV: your skin after 2 weeks of this"],[1.0,"drugstore dupes part 2"],[.7,"rating my lip combos"],
+ [5.6,"POV: the cleanser that fixed my texture",1],[.6,"desk to dinner makeup"],[1.3,"sunscreen I actually finish"],[.5,"ranking every primer I own"],[1.6,"my 5 minute morning routine"],[2.1,"skin barrier 101"],[.9,"night routine, no talking"],
+ [9.0,"POV: you stop picking at your skin"],[1.1,"cleanser I keep going back to"],[.8,"lip oil swatches"],[4.8,"3 mistakes with retinol"],[1.4,"what I'd skip at Target"],[.4,"huge Sephora haul"],
+ [11,"POV: the moisturizer under makeup test",1],[.8,"testing the viral blush"],[1.7,"bathroom shelf reset"],[.5,"hey guys, quick update"],[7.2,"the serum that replaced 3 products"],[1.1,"my skincare fridge tour"],[.7,"trying the 5 am routine"],
+ [14,"Is your SPF actually enough? Let's check"],[1.0,"day 14 of using this"],[19,"GRWM and the serum my mom keeps stealing"]];
+function fmtK(k){return k>=10?Math.round(k)+"K":(Math.round(k*10)/10)+"K";}
+function xs(m){return (m>=10?Math.round(m):m.toFixed(1))+"x";}
+function wk(i){var a=29-i;return a===0?"latest":a===1?"1 video before":a+" videos ago";}
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+
+/* ---------- overview ---------- */
+var C=2*Math.PI*40,arc=q(".ring .arc");arc.style.setProperty("--full",C);arc.setAttribute("stroke-dasharray",C);arc.setAttribute("stroke-dashoffset",C*(1-.87));
+var MON=[["Sep",420],["Oct",610],["Nov",700],["Dec",370,"so far"]];
+q("#mb").innerHTML=MON.map(function(m,k){return '<button data-mon="'+k+'"'+(k===2?' class="on"':'')+'><i style="height:'+(m[1]/700*92)+'px;transition-delay:'+(250+k*80)+'ms"></i><span>'+m[0]+'</span></button>';}).join("");
+function pickMon(k){qa("#mb button").forEach(function(b,j){b.classList.toggle("on",j===k);});var m=MON[k];q("#ro-f").innerHTML="<b>+"+m[1]+"</b> followers in "+{Sep:"September",Oct:"October",Nov:"November",Dec:"December"}[m[0]]+(m[2]?" so far":"")+(k===2?", my best month":"");}
+
+/* ---------- top breakouts ---------- */
+q("#tbk").innerHTML=TOP.map(function(x,k){return '<div class="card bk"><button class="cv" data-open="'+k+'" data-k="'+k+'" aria-label="Play '+x.h+'"><img alt="" loading="lazy" src="'+PI(x.img,400)+'"><video muted loop playsinline preload="none" poster="'+PI(x.img,400)+'" data-src="'+PV(x.vid)+'"></video><span class="rk">'+(k+1)+'</span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="x tn">'+x.m+'x<small>my usual</small></span></button><div class="bd"><span class="tn">'+x.v+' views</span><b>"'+x.h+'"</b><button class="btn2 sm"><svg viewBox="0 0 24 24"><path class="i" d="M4 20h4L19 9l-4-4L4 16z"/></svg>Make one like this</button></div></div>';}).join("");
+
+/* ---------- last 30 videos ---------- */
+function cls(m){return m>=3?"b":m>=.75?"a":"l";}
+/* Ivan's chart: 30 bars, 3x/10x/40x grid, dashed usual, gold gap lines */
+function bars30(){var s=q("#ch-30"),w=W(s),h=190,top=10,base=146,bot=base+26,L=0,R=0,n=L30.length,step=(w-L-R)/n,bw=Math.max(7,Math.min(18,step*.82)),
+  up=function(m){return base-Math.log(m)/Math.log(45)*(base-top);},g="";
+ L30.forEach(function(v,i){var cx=L+i*step+step/2;if(v[2])g+='<rect x="'+(cx-step/2-1)+'" y="'+(top+16)+'" width="2" height="'+(base+14-top-16)+'" rx="1" fill="#b8901a" opacity=".75"/>';});
+ L30.forEach(function(v,i){var m=v[0],cx=L+i*step+step/2,c=cls(m),y0,y1;
+  if(m>=1){y0=Math.min(up(m),base-3);y1=base;}else{y0=base;y1=base+Math.max(3,(1-m)*44);}
+  g+='<g class="col" data-v="'+i+'" style="cursor:pointer"><rect x="'+(cx-step/2)+'" y="0" width="'+step+'" height="'+h+'" fill="transparent"/>';
+  g+='<rect class="bar" data-v="'+i+'" x="'+(cx-bw/2)+'" y="'+y0+'" width="'+bw+'" height="'+(y1-y0)+'" rx="4" fill="'+(c==="b"?"#d8304a":c==="a"?"#ddd3cb":"#ebe4de")+'" style="transform-origin:'+cx+'px '+base+'px;--d:'+(250+i*18)+'ms"/>';
+  g+='</g>';});
+ g+='<line x1="'+L+'" x2="'+(w-R)+'" y1="'+base+'" y2="'+base+'" stroke="#171312" stroke-width="1.25" stroke-dasharray="4 3" pointer-events="none"/>';
+ g+='<text x="'+L+'" y="'+(h-4)+'"'+FT+' fill="#9a908b">30 videos ago</text><text x="'+(w-R)+'" y="'+(h-4)+'" text-anchor="end"'+FT+' fill="#9a908b">latest</text>';
+ s.setAttribute("viewBox","0 0 "+w+" "+h);s.innerHTML=g;
+ s.onclick=s.onpointermove=function(e){var c=e.target.closest(".col");if(c)pickV(+c.dataset.v);};s.onpointerleave=function(){s.classList.remove("pick");};}
+function pickV(i){var s=q("#ch-30");s.classList.add("pick");qa(".bar",s).forEach(function(b){b.classList.toggle("sel",+b.dataset.v===i);});var v=L30[i];
+ q("#ro-g").innerHTML='<b>'+v[1]+'</b>: '+xs(v[0])+' my usual, '+fmtK(v[0]*USUAL)+' views, '+wk(i)+'.'+(v[2]?' Posted after 3+ days off.':'');}
+/* days between posts (29 gaps, sum 46: 19x posted 2 days ago, 14x 5 days ago): 4 before video 7, 5 before video 20 */
+var IV=[1,1,1,1,2,1,4,1,2,1,2,1,2,1,2,1,2,1,2,5,1,2,1,1,2,1,1,2,1],PD={},dd=0;PD[0]=0;IV.forEach(function(x,k){dd+=x;PD[dd]=k+1;});
+var TODAY=new Date(2026,11,17),D0=new Date(2026,11,17-48),OFF=(D0.getDay()+6)%7,GAPD={};
+(function(){var last=0;for(var d=1;d<=48;d++)if(PD[d]!==undefined){if(d-last>=4)for(var e=last+1;e<d;e++)GAPD[e]=1;last=d;}})();
+function dayName(d){var t=new Date(2026,11,17-48+d);return t.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});}
+(function(){var h=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(x){return "<span>"+x.charAt(0)+"</span>";}).join("");
+ for(var j=0;j<OFF;j++)h+='<button class="f" tabindex="-1" aria-hidden="true"></button>';
+ for(var d=0;d<=48;d++){var p=PD[d]!==undefined;h+='<button data-d="'+d+'" class="'+(p?"p":GAPD[d]?"g":"")+'" aria-label="'+dayName(d)+(p?", posted":", no post")+'"></button>';}
+ q("#pg").innerHTML=h;})();
+function pickD(d){qa("#pg button").forEach(function(b){b.classList.toggle("sel",+b.dataset.d===d);});var k=PD[d];
+ q("#ro-p").innerHTML="<b>"+dayName(d)+"</b>: "+(k!==undefined?'"'+L30[k][1]+'", '+xs(L30[k][0])+" my usual":GAPD[d]?"no post, part of a 3+ day gap":"no post");}
+var LOW=[19,23,26];
+q("#lo").innerHTML+=LOW.map(function(i,k){var v=L30[i];return '<div class="li"><img class="th" alt="" loading="lazy" src="'+PI(THUMB[i],120)+'"><span class="tx"><b>'+v[1]+'</b><small class="tn">'+fmtK(v[0]*USUAL)+' views · '+xs(v[0])+' my usual</small></span><button class="btn2 sm"><svg viewBox="0 0 24 24"><path class="i" d="M4 20h4L19 9l-4-4L4 16z"/></svg>New hook</button></div>';}).join("");
+
+/* ---------- small charts with a tap/hover readout ---------- */
+var FT=' font-family="Plus Jakarta Sans" font-size="13"';
+function W(s){return Math.max(260,Math.round(s.getBoundingClientRect().width));}
+function lineChart(id,pts,o){var s=q(id),w=W(s),h=150,top=14,bot=h-24,L=44,R=8,mn=o.min,mx=o.max,
+  x=function(k){return L+k*(w-L-R)/(pts.length-1);},y=function(v){return bot-(v-mn)/(mx-mn)*(bot-top);},d="";
+ pts.forEach(function(p,k){d+=(k?"L":"M")+x(k).toFixed(1)+" "+y(p[1]).toFixed(1);});
+ var g='';(o.grid||[]).forEach(function(t){g+='<line x1="'+L+'" x2="'+(w-R)+'" y1="'+y(t[0])+'" y2="'+y(t[0])+'" stroke="#eee6df"/><text x="'+(L-8)+'" y="'+(y(t[0])+4)+'" text-anchor="end"'+FT+' fill="#9a908b">'+t[1]+'</text>';});
+ g+='<line x1="'+L+'" x2="'+(w-R)+'" y1="'+bot+'" y2="'+bot+'" stroke="#e4dcd5"/>';
+ var gid="gr"+id.slice(1);g='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+o.c+'" stop-opacity=".22"/><stop offset="1" stop-color="'+o.c+'" stop-opacity="0"/></linearGradient></defs>'+g;
+ g+='<path class="ar" d="'+d+'L'+x(pts.length-1).toFixed(1)+' '+bot+'L'+L+' '+bot+'Z" fill="url(#'+gid+')"/>';
+ g+='<path class="ln" d="'+d+'" fill="none" stroke="'+o.c+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+ g+='<circle class="dot" r="5" fill="#fff" stroke="'+o.c+'" stroke-width="2.5" cx="'+x(pts.length-1)+'" cy="'+y(pts[pts.length-1][1])+'"/>';
+ g+='<line class="cur" x1="0" x2="0" y1="'+top+'" y2="'+bot+'" stroke="#171312" stroke-dasharray="3 3" opacity="0"/>';
+ g+='<text x="'+L+'" y="'+(h-4)+'"'+FT+' fill="#9a908b">'+o.a+'</text><text x="'+((L+w-R)/2)+'" y="'+(h-4)+'" text-anchor="middle"'+FT+' fill="#9a908b">'+(o.m||"")+'</text><text x="'+(w-R)+'" y="'+(h-4)+'" text-anchor="end"'+FT+' fill="#9a908b">'+o.b+'</text>';
+ g+='<rect class="hit" x="0" y="0" width="'+w+'" height="'+h+'" fill="transparent"/>';
+ s.setAttribute("viewBox","0 0 "+w+" "+h);s.innerHTML=g;
+ var ln=q(".ln",s),len=ln.getTotalLength();ln.style.strokeDasharray=len;ln.style.strokeDashoffset=B.classList.contains("loading")?len:0;ln.style.transition="stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1) .3s";s._ln=ln;
+ function at(e){var r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*w,k=Math.max(0,Math.min(pts.length-1,Math.round((px-L)/((w-L-R)/(pts.length-1))))),p=pts[k];
+  var c=q(".cur",s),dt=q(".dot",s);c.setAttribute("x1",x(k));c.setAttribute("x2",x(k));c.setAttribute("opacity",.5);dt.setAttribute("cx",x(k));dt.setAttribute("cy",y(p[1]));
+  q(o.ro).innerHTML=o.fmt(p);}
+ s.onpointermove=at;s.onpointerdown=at;}
+function barDays(){var s=q("#ch-d"),w=W(s),h=150,top=20,bot=124,mx=2.3,R=0,D=[["Mon",.9,5],["Tue",2.1,6],["Wed",1.0,4],["Thu",1.6,5],["Fri",.8,4],["Sat",.7,3],["Sun",1.1,3]],
+  step=(w-R)/7,bw=Math.min(44,step*.7),y=function(v){return bot-v/mx*(bot-top);},g="";
+ D.forEach(function(d,k){var cx=k*step+step/2,b=k===1;
+  g+='<g class="col" data-k="'+k+'" style="cursor:pointer"><rect x="'+(k*step)+'" y="0" width="'+step+'" height="'+h+'" fill="transparent"/><rect class="db" x="'+(cx-bw/2)+'" y="'+y(d[1])+'" width="'+bw+'" height="'+(bot-y(d[1]))+'" rx="5" fill="'+(b?"#0b7b7f":"#ddd3cb")+'"/>';
+  g+='<text x="'+cx+'" y="'+(bot+19)+'" text-anchor="middle"'+FT+' font-weight="'+(b?800:600)+'" fill="'+(b?"#171312":"#766c67")+'">'+d[0]+'</text></g>';});
+ g+='<line x1="0" x2="'+w+'" y1="'+y(1)+'" y2="'+y(1)+'" stroke="#171312" stroke-width="1.25" stroke-dasharray="4 3" pointer-events="none"/>';
+ s.setAttribute("viewBox","0 0 "+w+" "+h);s.innerHTML=g;
+ s.onclick=s.onpointermove=function(e){var c=e.target.closest(".col");if(!c)return;var d=D[+c.dataset.k];
+  q("#ro-d").innerHTML="<b>"+{Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"}[d[0]]+"</b>: "+d[1].toFixed(1)+"x my usual, "+d[2]+" of my last 30 videos";};}
+function barLens(){var s=q("#ch-l"),w=W(s),rh=36,h=rh*4,L=82,mx=2.2,D=[["Under 15s",1.2,7],["15 to 25s",2.0,11],["25 to 40s",.9,8],["Over 40s",.5,4]],
+  x=function(v){return L+v/mx*(w-L);},g="";
+ D.forEach(function(d,k){var yy=k*rh,b=k===1;
+  g+='<g class="col" data-k="'+k+'" style="cursor:pointer"><rect x="0" y="'+yy+'" width="'+w+'" height="'+rh+'" fill="transparent"/><text x="0" y="'+(yy+rh/2+5)+'"'+FT+' font-weight="'+(b?800:600)+'" fill="'+(b?"#171312":"#766c67")+'">'+d[0]+'</text>';
+    g+='<rect class="lb" x="'+L+'" y="'+(yy+6)+'" width="'+(x(d[1])-L)+'" height="'+(rh-12)+'" rx="5" fill="'+(b?"#0b7b7f":"#ddd3cb")+'"/></g>';});
+ g+='<line x1="'+x(1)+'" x2="'+x(1)+'" y1="0" y2="'+h+'" stroke="#171312" stroke-width="1.25" stroke-dasharray="4 3" pointer-events="none"/>';
+ s.setAttribute("viewBox","0 0 "+w+" "+h);s.innerHTML=g;
+ s.onclick=s.onpointermove=function(e){var c=e.target.closest(".col");if(!c)return;var d=D[+c.dataset.k];q("#ro-l").innerHTML="<b>"+d[0]+"</b>: "+d[1].toFixed(1)+"x my usual, "+d[2]+" of my last 30 videos";};}
+var VPW=[2.6,3.1,2.4,4.8,3.0,4.5,7.1,4.0,10.6,17.7,7.0,26.9],FLW=[4.1,4.18,4.28,4.38,4.48,4.6,4.74,4.87,5.01,5.15,5.32,5.48,5.64,5.81,5.97,6.2];
+var USW=[1.9,2.0,2.1,2.2,2.3,2.4,2.4,2.4,2.6,2.8,3.0,3.1],ENW=[4.2,4.4,4.3,4.6,4.8,5.0,5.1,5.4,5.6,5.8,5.9,6.2,6.3,6.5,6.6,6.8];
+function wkOf(n,i){var d=new Date(2026,11,14-7*(n-1-i));return i===n-1?"this week":"week of "+d.getDate()+" "+d.toLocaleDateString("en-GB",{month:"short"});}
+var WKS=USW.map(function(v,i){return wkOf(USW.length,i);}),EWK=ENW.map(function(v,i){return wkOf(ENW.length,i);});
+function charts(){
+ lineChart("#ch-u",USW.map(function(v,k){return[WKS[k],v];}),{min:1.6,max:3.3,c:"#0b7b7f",grid:[[2,"2K"],[2.5,"2.5K"],[3,"3K"]],a:"12 weeks ago",m:"6 weeks ago",b:"this week",ro:"#ro-u",fmt:function(p){return "<b>"+p[1].toFixed(1)+"K</b> usual views, "+p[0];}});
+ bars30();lineChart("#ch-v",VPW.map(function(v,k){return[WKS[k],v];}),{min:0,max:28,c:"#d8304a",grid:[[10,"10K"],[20,"20K"]],a:"12 weeks ago",m:"6 weeks ago",b:"this week",ro:"#ro-v",fmt:function(p){return "<b>"+fmtK(p[1])+"</b> views a video, "+p[0];}});
+ barDays();barLens();bars8();bars78();if(q("#more").classList.contains("open"))engChart();}
+function engChart(){lineChart("#ch-fl",FLW.map(function(v,k){return[EWK[k],v];}),{min:3.9,max:6.4,c:"#0b7b7f",grid:[[4,"4K"],[5,"5K"],[6,"6K"]],a:"Sep",m:"Oct",b:"this week",ro:"#ro-fl",fmt:function(p){return "<b>"+p[1].toFixed(1)+"K</b> followers, "+p[0];}});lineChart("#ch-e",ENW.map(function(v,k){return[EWK[k],v];}),{min:3.8,max:7.2,c:"#b8901a",grid:[[4,"4%"],[5.5,"5.5%"],[7,"7%"]],a:"Sep",m:"Oct",b:"this week",ro:"#ro-e",fmt:function(p){return "<b>"+p[1].toFixed(1)+"%</b> engagement, "+p[0];}});}
+
+/* ---------- sheets ---------- */
+var B=document.body,lastFocus=null;
+function openSheet(c,sel){lastFocus=document.activeElement;B.classList.remove("o-share","o-vid");B.classList.add(c);setTimeout(function(){q(sel+" .xb").focus({preventScroll:true});},60);}
+function closeSheets(){q("#vth").pause();B.classList.remove("o-share","o-vid");if(lastFocus)lastFocus.focus({preventScroll:true});}
+function openVideo(k){var x=TOP[k];q("#vtag").innerHTML='<b style="color:var(--coral-d);font-size:13px">Breakout #'+(k+1)+'</b>';
+ var vt=q("#vth");vt.poster=PI(x.img,400);vt.src=PV(x.vid);vt.play().catch(function(){});q("#vh").textContent='"'+x.h+'"';
+ q("#vm").innerHTML='<span style="color:var(--coral-d)">'+x.m+'x</span><small>my usual views</small>';
+ q("#vmeta").textContent=x.v+" views, I usually get 3.1K · "+x.ago;
+ q("#v5").innerHTML=[[x.s[0],"likes"],[x.s[1],"comments"],[x.s[2],"shares"],[x.s[3],"saves"],[x.s[4],"engaged",1]].map(function(r){return '<div'+(r[2]?' class="e"':'')+'><b class="tn">'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join("")+'<p style="grid-column:1/-1;font-size:13px;color:var(--mid);margin-top:8px">My usual engagement is 6.8%.</p>';
+ q(".vs").scrollTop=0;openSheet("o-vid",".vs");}
+var I_SAVE='<svg viewBox="0 0 24 24"><path class="i" d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>',
+ I_LINK='<svg viewBox="0 0 24 24"><path class="i" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+ CHK='<svg class="chk" viewBox="0 0 24 24" width="18" height="18"><path class="i" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var IDLE={save:I_SAVE+"Save image",copy:I_LINK+"Copy link",dl:I_SAVE+"Download"};
+var IDEAS=["POV: the moisturizer that finally survives my makeup","POV: you stopped layering 6 products and your skin calmed down","POV: the 3 dollar moisturizer my derm told me to buy"],ii=0;
+function nextIdea(){var h=q("#nxh");h.classList.add("out");setTimeout(function(){ii=(ii+1)%IDEAS.length;h.textContent='"'+IDEAS[ii]+'"';h.classList.remove("out");},170);}
+function goNext(){var n=q("#nx");n.scrollIntoView({behavior:"smooth",block:"center"});n.classList.remove("flash");setTimeout(function(){n.classList.add("flash");},450);}
+qa("[data-act=save],[data-act=copy],[data-act=dl]").forEach(function(b){q(".lab2",b).innerHTML=IDLE[b.dataset.act];});
+function swap(lab,h){lab.classList.add("out");setTimeout(function(){lab.innerHTML=h;lab.classList.remove("out");},160);}
+function act(b){if(b._busy)return;b._busy=true;var lab=q(".lab2",b),k=b.dataset.act;
+ if(k==="copy")swap(lab,CHK+"Link copied");
+ else{swap(lab,'<span class="spin"></span>'+(k==="dl"?"Saving":"Making image"));setTimeout(function(){swap(lab,CHK+"Saved to Photos");},1000);}
+ setTimeout(function(){swap(lab,IDLE[k]);b._busy=false;},k==="copy"?2200:3300);}
+
+/* ---------- tabs: scroll + scrollspy ---------- */
+var links=qa(".tabs a");
+function secEl(n){return q('.part[data-sec="'+n+'"]');}
+links.forEach(function(l){l.addEventListener("click",function(){secEl(l.dataset.sec).scrollIntoView({behavior:"smooth",block:"start"});});});
+addEventListener("scroll",function(){var off=q(".tabs").getBoundingClientRect().bottom+20,cur=links[0];
+ links.forEach(function(l){if(secEl(l.dataset.sec).getBoundingClientRect().top<=off)cur=l;});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=links[links.length-1];
+ links.forEach(function(l){l.classList.toggle("on",l===cur);});},{passive:true});
+
+/* ---------- clicks ---------- */
+document.addEventListener("click",function(e){var t=e.target;
+ if(t.closest(".dim")||t.closest('[data-act="close"]')){closeSheets();return;}
+ if(t.closest('[data-act="share"]')){openSheet("o-share",".ss");return;}
+ if(t.closest('[data-act="idea"]')){nextIdea();return;}
+ if(t.closest('[data-act="next"]')){goNext();return;}
+ var ab=t.closest("[data-act=save],[data-act=copy],[data-act=dl]");if(ab){act(ab);return;}
+ var co=t.closest(".sco");if(co){qa(".sco").forEach(function(c){c.classList.toggle("on",c===co);});return;}
+ var o=t.closest("[data-open]");if(o){openVideo(+o.dataset.open);return;}
+ var hb=t.closest(".opt button");if(hb){setHero(hb.dataset.hero,true);return;}
+ var wb=t.closest("#wk .bars button");if(wb){pickW(+wb.dataset.w);return;}
+ var gv=t.closest("#g30 button");if(gv){pickV(+gv.dataset.v);return;}
+ var pd=t.closest("#pg button[data-d]");if(pd){pickD(+pd.dataset.d);return;}
+ var mo=t.closest("#mb button");if(mo){pickMon(+mo.dataset.mon);return;}
+ var sa=t.closest(".seeall");if(sa){var m=q("#more"),op=!m.classList.contains("open");m.classList.toggle("open",op);sa.setAttribute("aria-expanded",op);sa.firstChild.textContent=op?"Fewer numbers":"All my account numbers";if(op)setTimeout(engChart,380);return;}
+});
+addEventListener("keydown",function(e){if(e.key==="Escape")closeSheets();});
+
+/* ---------- top breakout videos: play on hover (desktop), play when in view (phone) ---------- */
+function vplay(cv){var v=q("video",cv);if(!v.src)v.src=v.dataset.src;var p=v.play();if(p)p.then(function(){cv.classList.add("playing");}).catch(function(){});}
+function vstop(cv){var v=q("video",cv);v.pause();cv.classList.remove("playing");}
+var hover=matchMedia("(hover:hover)").matches;
+qa(".bk .cv").forEach(function(cv){
+ if(hover){cv.addEventListener("mouseenter",function(){vplay(cv);});cv.addEventListener("mouseleave",function(){vstop(cv);});}
+});
+if(!hover&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.7)vplay(e.target);else vstop(e.target);});},{threshold:[0,.7]});qa(".bk .cv").forEach(function(cv){io.observe(cv);});}
+/* the hero video: keep it muted and looping; pause when the tab is hidden */
+document.addEventListener("visibilitychange",function(){heroVids(!document.hidden);});
+/* count the 41x up from 1 as the page comes in */
+function countUp(el,to,suf,dur,cb){el.setAttribute("aria-label",to+suf);if(reduce){el.textContent=to+suf;if(cb)cb(to);return;}var t0=null,id=(el._cu||0)+1;el._cu=id;
+ function f(t){if(el._cu!==id)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),n=Math.max(1,Math.round(to*e));el.textContent=n+suf;if(cb)cb(n);if(k<1)requestAnimationFrame(f);}
+ el.textContent="1"+suf;if(cb)cb(1);requestAnimationFrame(f);}
+
+/* ---------- v14: new chart 1, my 8 breakouts in order (our style: thick rounded bars, dashed usual, tap readout) ---------- */
+var BK=L30.map(function(v,i){return i;}).filter(function(i){return L30[i][0]>=3;});
+function bars8(){var s=q("#ch-8"),w=W(s),h=170,top=8,base=140,n=BK.length,step=w/n,bw=Math.min(56,step*.66),mx=19,
+  y=function(m){return base-m/mx*(base-top);},g="";
+ BK.forEach(function(i,k){var m=L30[i][0],cx=k*step+step/2,last=k===n-1;
+  g+='<g class="col" data-k="'+k+'" style="cursor:pointer"><rect x="'+(k*step)+'" y="0" width="'+step+'" height="'+h+'" fill="transparent"/>';
+  g+='<rect class="bar" x="'+(cx-bw/2)+'" y="'+y(m)+'" width="'+bw+'" height="'+(base-y(m))+'" rx="6" fill="'+(last?"#d8304a":"#efc0c6")+'" style="transform-origin:'+cx+'px '+base+'px;--d:'+(250+k*60)+'ms"/></g>';});
+ g+='<line x1="0" x2="'+w+'" y1="'+y(1)+'" y2="'+y(1)+'" stroke="#171312" stroke-width="1.25" stroke-dasharray="4 3" pointer-events="none"/>';
+ g+='<text x="0" y="'+(h-4)+'"'+FT+' fill="#9a908b">oldest</text><text x="'+w+'" y="'+(h-4)+'" text-anchor="end"'+FT+' fill="#9a908b">latest</text>';
+ s.setAttribute("viewBox","0 0 "+w+" "+h);s.innerHTML=g;
+ s.onclick=s.onpointermove=function(e){var c=e.target.closest(".col");if(c)pick8(+c.dataset.k);};s.onpointerleave=function(){s.classList.remove("pick");};}
+function pick8(k){var s=q("#ch-8");s.classList.add("pick");qa(".col",s).forEach(function(c){q(".bar",c).classList.toggle("sel",+c.dataset.k===k);});var i=BK[k],v=L30[i];
+ q("#ro-8").innerHTML='<b>'+v[1]+'</b>: '+xs(v[0])+' my usual, '+fmtK(v[0]*USUAL)+' views, '+wk(i)+'.';}
+/* ---------- v14: new chart 2, share of my views from breakouts: one bar, each video a block sized by its views ---------- */
+var SORT=L30.map(function(v,i){return i;}).sort(function(a,b){return L30[b][0]-L30[a][0];}),TOT=L30.reduce(function(t,v){return t+v[0];},0);
+function bars78(){var s=q("#ch-78"),w=W(s),h=56,gp=2,x=0,g='<defs><clipPath id="cl78"><rect x="0" y="0" width="'+w+'" height="'+h+'" rx="8"/></clipPath></defs><g clip-path="url(#cl78)">';
+ var avail=w-gp*(SORT.length-1);
+ SORT.forEach(function(i,k){var m=L30[i][0],ww=Math.max(1,m/TOT*avail),c=cls(m);
+  g+='<rect class="sg" data-v="'+i+'" x="'+x.toFixed(2)+'" y="0" width="'+ww.toFixed(2)+'" height="'+h+'" fill="'+(c==="b"?"#d8304a":c==="a"?"#ddd3cb":"#ebe4de")+'" style="--d:'+(250+k*14)+'ms;transform-origin:0 50%"/>';x+=ww+gp;});
+ g+='</g>';s.setAttribute("viewBox","0 0 "+w+" "+h);s.innerHTML=g;
+ s.onclick=s.onpointermove=function(e){var r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*w,best=null;
+  qa(".sg",s).forEach(function(b){var bx=+b.getAttribute("x"),bw=+b.getAttribute("width");if(px>=bx-1&&px<=bx+bw+1&&!best)best=b;});
+  if(!best)return;pick78(+best.dataset.v);};s.onpointerleave=function(){s.classList.remove("pick");};}
+function pick78(i){var s=q("#ch-78");s.classList.add("pick");qa(".sg",s).forEach(function(b){b.classList.toggle("sel",+b.dataset.v===i);});var v=L30[i];
+ q("#ro-78").innerHTML='<b>'+v[1]+'</b>: '+fmtK(v[0]*USUAL)+' views, '+Math.round(v[0]/TOT*100)+'% of my views, '+wk(i)+'.';}
+
+/* ---------- v14: hero options ---------- */
+/* option A: 41 ring segments, one per "usual" */
+(function(){var n=41,a=360/n,gap=1.5,r=47.5,h="";function pt(d){var t=d*Math.PI/180;return (50+r*Math.cos(t)).toFixed(2)+" "+(50+r*Math.sin(t)).toFixed(2);}
+ for(var k=0;k<n;k++){var s0=k*a+gap/2,s1=(k+1)*a-gap/2;h+='<path class="on" d="M'+pt(s0)+" A"+r+" "+r+" 0 0 1 "+pt(s1)+'"/>';}q(".circ .seg").innerHTML=h;})();
+function ringTo(n){qa(".circ .seg path").forEach(function(p,k){p.classList.toggle("on",k<n);});}
+/* option C: the 4 videos this week (the last 4 of the 30), same as the "2 breakouts this week" share card */
+var WKV=[26,27,28,29],WVID={27:TOP[3],29:TOP[2]};
+function dayOf(i){for(var d in PD)if(PD[d]===i)return +d;}
+(function(){var b="",l="";WKV.forEach(function(i,k){var m=L30[i][0],t=WVID[i],hp=Math.max(2.4,m/19*100);
+  b+='<button data-w="'+k+'" aria-label="'+L30[i][1]+', '+xs(m)+' my usual"><i class="'+(t?"b":"")+'" style="height:'+hp+'%;--d:'+(250+k*110)+'ms">'+(t?'<video muted loop playsinline preload="auto" poster="'+PI(t.img,240)+'" data-src="'+PV(t.vid)+'"></video><em class="tn">'+t.m+'x</em>':'')+'</i></button>';
+  l+='<span>'+dayName(dayOf(i)).split(" ")[0]+'</span>';});
+ q("#wk").innerHTML='<div class="bars">'+b+'<span class="ul"></span></div><div class="labs">'+l+'</div>';})();
+function pickW(k){var w=q("#wk");w.classList.add("pick");qa(".bars button",w).forEach(function(b,j){b.classList.toggle("sel",j===k);});qa(".labs span",w).forEach(function(b,j){b.classList.toggle("sel",j===k);});
+ var i=WKV[k],v=L30[i];q("#ro-c").innerHTML='<b>'+v[1]+'</b>: '+xs(v[0])+' my usual, '+fmtK(v[0]*USUAL)+' views, '+dayName(dayOf(i))+'.';}
+/* switch: plays the chosen hero's reveal again, so each option can be screen-recorded from the start */
+var HERO="a";
+function heroVids(on){qa(".hero[data-h] video").forEach(function(v){var mine=v.closest(".hero").dataset.h===HERO;if(on&&mine){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(function(){});}else v.pause();});}
+function playHero(){var h=q('.hero[data-h="'+HERO+'"]');h.classList.add("pre");void h.offsetWidth;
+ requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.remove("pre");});});
+ if(HERO==="a"){countUp(q("#hm"),41,"x",1100,ringTo);}
+ qa("[data-cnt]",h).forEach(function(el){countUp(el,+el.dataset.cnt,el.dataset.suf||"K",1100);});
+ heroVids(true);}
+function setHero(k,play){HERO=k;B.dataset.hero=k;qa(".opt button").forEach(function(b){b.classList.toggle("on",b.dataset.hero===k);});
+ if(history.replaceState&&!/^#(share|more)$/.test(location.hash))history.replaceState(null,"","#"+k);
+ if(play)playHero();else heroVids(true);}
+
+/* ---------- load: reveal, then digits pop in, lines draw ---------- */
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pop(el,delay){var t=el.firstChild.textContent;el.setAttribute("aria-label",el.textContent);if(reduce)return;
+ el.firstChild.replaceWith(document.createRange().createContextualFragment(t.split("").map(function(c,i){return '<span class="dg" aria-hidden="true" style="animation-delay:'+(delay+i*45)+'ms">'+(c===" "?"&nbsp;":c)+'</span>';}).join("")));}
+qa("[data-sk]").forEach(function(el,i){el.style.setProperty("--d",(i*90)+"ms");});
+B.classList.add("loading");charts();pickMon(2);
+var H0=(location.hash.match(/^#([abc])$/)||[])[1]||"a";setHero(H0,false);if(!reduce){var hh=q('.hero[data-h="'+H0+'"]');hh.classList.add("pre");if(H0==="a")ringTo(1);}
+var lw=innerWidth;addEventListener("resize",function(){if(innerWidth===lw)return;lw=innerWidth;charts();});
+setTimeout(function(){B.classList.remove("loading");qa(".ch .ln").forEach(function(l){l.style.strokeDashoffset=0;});qa(".pop").forEach(function(el,i){pop(el,120+i*70);});playHero();},reduce?0:700);
+/* review deep links: #share opens the share sheet, #more opens all account numbers */
+if(location.hash==="#share")setTimeout(function(){openSheet("o-share",".ss");},reduce?0:800);
+if(location.hash==="#more")q(".seeall").click();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile 2.0 v15 C: My last 30 videos, as a story</title>
+<meta name="description" content="UGC Breakouts Profile 2.0 v15, version C: a tap-through story of the last 30 videos, with the biggest breakout held back until you tap. Sample data for @maria.makes.ugc.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,600,700,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css">
+<style>
+/* C: a story you tap through, one number per card */
+.story{position:relative;width:100%;aspect-ratio:9/14;max-height:72svh;border-radius:var(--r);overflow:hidden;background:var(--ink);color:#fff;box-shadow:var(--sh2);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.segs{position:absolute;left:12px;right:12px;top:10px;z-index:5;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.segs i{height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.segs i b{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.story.lt .sh{color:var(--ink)}
+.story.lt .segs i{background:rgba(23,19,18,.16)}.story.lt .segs i b{background:var(--ink)}
+.sh{position:absolute;left:12px;right:12px;top:22px;z-index:5;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.sh .av{width:28px;height:28px;box-shadow:none}
+.sh span{opacity:.8;font-weight:600}
+.sl{position:absolute;inset:0;padding:72px 20px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.sl.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.sl>*{position:relative;z-index:1}
+.sl .k{font-size:72px;font-weight:800;letter-spacing:-.055em;line-height:.9}
+.sl h3{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.sl p{font-size:15px;font-weight:600;line-height:1.35}
+.sl p.m{opacity:.75;font-size:13px}
+.sl .st{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.sl:not(.on) .st{opacity:0;transform:translateY(12px);transition:none}
+.s-paper{background:#f4ede6;color:var(--ink)}
+.s-teal{background:var(--teal)}
+.s-vid{background:#8f6a58}
+.s-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
+.s-vid::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(rgba(23,19,18,.45),transparent 30%,transparent 45%,rgba(23,19,18,.82))}
+/* 30 squares, the 8 breakouts light up in order */
+.sq30{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.sq30 i{aspect-ratio:1;border-radius:4px;background:#e2d8cf;transition:background .25s ease var(--d,0ms),transform .35s var(--ease) var(--d,0ms)}
+.sl.on .sq30 i.b{background:var(--coral-d)}
+.sl:not(.on) .sq30 i{transition:none}
+/* one bar, each video sized by its views */
+.bar78{display:flex;gap:2px;height:44px;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.bar78 i{height:100%;background:rgba(255,255,255,.28);transform-origin:0 50%;transition:transform .6s var(--ease) var(--d,0ms)}
+.bar78 i.b{background:#fff}
+.sl:not(.on) .bar78 i{transform:scaleX(0);transition:none}
+/* curiosity gap: the biggest one waits for a tap */
+.gapc{position:absolute;inset:0;z-index:0;overflow:hidden}
+.gapc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:blur(18px) brightness(.55);transform:scale(1.12);transition:filter .9s var(--ease),transform 1.1s var(--ease)}
+.s-gap.rev .gapc video{filter:blur(0) brightness(.8);transform:none}
+.s-gap .q{transition:opacity .3s ease}
+.s-gap.rev .q{opacity:0}
+.s-gap .a{position:absolute;left:20px;right:20px;bottom:24px;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .4s ease .15s}
+.s-gap.rev .a{opacity:1}
+.tapq{align-self:flex-start;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--rb);background:#fff;color:var(--ink);font-size:15px;font-weight:800}
+.ww2{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.ww2 div{display:flex;justify-content:space-between;font-size:15px;font-weight:700;padding-top:6px;border-top:1px solid rgba(23,19,18,.12)}
+.ww2 em{font-style:normal;color:var(--teal);font-weight:800}
+.nav{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:1fr 2fr}
+.nav button{height:100%}
+.again{align-self:flex-start;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--rb);border:1.5px solid rgba(255,255,255,.4);font-size:15px;font-weight:700;position:relative;z-index:4}
+.again svg{width:18px;height:18px}
+/* share card: the recap */
+.scard.rcp{background:var(--ink);color:#fff;padding:16px 16px 0;gap:10px}
+.scard.rcp .who .av{width:28px;height:28px;box-shadow:none}
+.scard.rcp .who b{font-size:13px}
+.scard.rcp h4{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.scard.rcp .g{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.scard.rcp .k{font-size:72px;font-weight:800;letter-spacing:-.055em;line-height:.9;color:#ff6b78}
+.scard.rcp span{font-size:13px;opacity:.78}
+.scard.rcp .mini30{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-bottom:6px}
+.scard.rcp .mini30 i{aspect-ratio:1;border-radius:2px;background:rgba(255,255,255,.2)}
+.scard.rcp .mini30 i.b{background:#ff6b78}
+.scard.rcp .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:8px}
+.scard.rcp .two b,.scard.rcp .b8 b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.scard.rcp .brand{opacity:.85;padding-bottom:14px}
+.scard.rcp.sq .g{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-content:center}
+.scard.rcp.sq .g>div:first-child{grid-row:span 2}
+.scard.rcp.sq .two{grid-column:1/-1}
+.scard.rcp.sq h4{font-size:17px}
+</style>
+</head>
+<body>
+<div class="shell"><div class="main">
+ <header class="tb"><span class="ib back" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i" d="M15 5l-7 7 7 7"/></svg></span><h1>Your TikTok profile</h1><span class="ib back" aria-hidden="true"></span><div class="right"><span class="me">M</span></div></header>
+ <nav class="tabs" aria-label="Sections"><a data-sec="ov" class="on">Overview</a><a data-sec="br">Breakouts</a><a data-sec="l30">Last 30 videos</a><a data-sec="nx">Next video</a></nav>
+ <div class="pb">
+  <section class="part" data-sec="ov"><div class="ov">
+   <div class="l">
+    <div class="story" id="story" aria-roledescription="story" aria-label="My last 30 videos">
+     <div class="segs" id="segs"></div>
+     <div class="sh"><span class="av">MM</span><b>@maria.makes.ugc</b><span>My last 30 videos</span></div>
+     <div class="sl"><p class="st">30 Oct to 15 Dec</p><h3 class="st" style="--d:120ms">My last 30 videos got</h3><p class="k tn st" style="--d:240ms" data-cnt="299" data-suf="K">299K</p><p class="st" style="--d:360ms">views. I usually get 3.1K a video.</p></div>
+     <div class="sl s-paper lt"><div class="sq30 st" id="sq30"></div><p class="k tn st" style="--d:200ms">8</p><h3 class="st" style="--d:300ms">of them broke out</h3><p class="st m" style="--d:400ms">3x my usual or more. 4 of them in my last 10.</p></div>
+     <div class="sl s-teal"><div class="bar78 st" id="b78"></div><p class="k tn st" style="--d:200ms" data-cnt="78" data-suf="%">78%</p><h3 class="st" style="--d:300ms">of my views came from those 8</h3><p class="st m" style="--d:400ms">232K of 299K. Each block is one video.</p></div>
+     <div class="sl s-vid"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/12322643/adult-bathroom-bedroom-coffee-12322643.jpeg?auto=compress&cs=tinysrgb&w=600" data-src="https://videos.pexels.com/video-files/12322643/12322643-sd_360_640_30fps.mp4"></video><p class="st">My latest breakout</p><p class="k tn st" style="--d:150ms" data-cnt="19" data-suf="x">19x</p><h3 class="st" style="--d:300ms">"GRWM and the serum my mom keeps stealing"</h3><p class="st m" style="--d:400ms">59K views, 2 days ago</p></div>
+     <div class="sl s-gap" id="gap"><div class="gapc"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/5937419/pexels-photo-5937419.jpeg?auto=compress&cs=tinysrgb&w=600" data-src="https://videos.pexels.com/video-files/5937419/5937419-sd_360_640_24fps.mp4"></video></div>
+      <div class="q"><h3 class="st">And my biggest ever?</h3><p class="st m" style="--d:120ms">Bigger than all 30 of these.</p><button class="tapq st" style="--d:240ms;margin-top:6px" id="reveal">Tap to see</button></div>
+      <div class="a"><p>My biggest breakout</p><p class="k tn" id="m41">41x</p><h3>"POV: you finally found a moisturizer that doesn't pill"</h3><p class="m">128K views. I usually get 3.1K.</p></div></div>
+     <div class="sl s-paper lt"><p class="st">What works for me</p><p class="k st" style="--d:120ms;font-size:72px">POV</p><h3 class="st" style="--d:240ms">hooks get 3.8x my usual</h3><div class="ww2 st" style="--d:360ms"><div><span>Moisturizer</span><em>3.1x</em></div><div><span>Voiceover demo</span><em>2.6x</em></div><div><span>Tuesday, 7 PM</span><em>2.1x</em></div></div></div>
+     <div class="sl"><p class="st">Next 30 start now</p><h3 class="st" style="--d:120ms">Video 1 of my next 30</h3><p class="k st tn" style="--d:240ms;font-size:72px">Tue</p><p class="st" style="--d:360ms">7 PM. A POV hook with a voiceover demo, 15 to 25s.</p><button class="again st" style="--d:480ms" id="again"><svg viewBox="0 0 24 24"><path class="i" d="M4 12a8 8 0 0 1 14-5.3M18 3v4h-4"/></svg>Watch again</button></div>
+     <div class="nav"><button aria-label="Back" data-n="-1"></button><button aria-label="Next" data-n="1"></button></div>
+    </div>
+    <div class="acts"><button class="btn1" data-act="share"><svg viewBox="0 0 24 24"><path class="i" d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Share my recap</button><button class="btn2" id="pause"><span class="lab2"><svg viewBox="0 0 24 24"><path class="i" d="M9 5v14M15 5v14"/></svg>Pause</span></button></div>
+   </div>
+   <div class="r" id="ovr"></div>
+  </div></section>
+  <div id="core"></div>
+ </div>
+</div></div>
+<script src="core.js"></script>
+<script>
+(function(){var V=V15,q=V.q,qa=V.qa,L30=V.L30;
+var st=q("#story"),SL=qa(".sl",st),N=SL.length,cur=0,DUR=3400,paused=false,timer=null,t0=0,left=DUR;
+q("#segs").innerHTML=SL.map(function(){return '<i><b></b></i>';}).join("");
+var segs=qa("#segs b");
+q("#sq30").innerHTML=L30.map(function(v,i){var b=v[0]>=3;return '<i class="'+(b?"b":"")+'" style="--d:'+(250+i*40)+'ms"></i>';}).join("");
+var TOT=L30.reduce(function(t,v){return t+v[0];},0);
+q("#b78").innerHTML=L30.map(function(v,i){return i;}).sort(function(a,b){return L30[b][0]-L30[a][0];}).map(function(i,k){return '<i class="'+(L30[i][0]>=3?"b":"")+'" style="flex:'+L30[i][0]+';--d:'+(200+k*18)+'ms"></i>';}).join("");
+function vids(){qa("video",st).forEach(function(v){var on=v.closest(".sl")===SL[cur];if(on){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){});}else v.pause();});}
+function fill(){segs.forEach(function(b,k){b.style.transition="none";b.style.transform="scaleX("+(k<cur?1:0)+")";});}
+function run(){clearTimeout(timer);var b=segs[cur];if(SL[cur].id==="gap"&&!SL[cur].classList.contains("rev")){timer=setTimeout(reveal,4200);return;}
+ if(cur===N-1){b.style.transition="none";b.style.transform="scaleX(1)";return;}
+ t0=performance.now();void b.offsetWidth;b.style.transition="transform "+left+"ms linear";b.style.transform="scaleX(1)";
+ timer=setTimeout(function(){go(1);},left);}
+function go(d){var n=cur+d;if(n<0||n>=N)return;if(SL[cur])SL[cur].classList.remove("on");cur=n;left=DUR;var s=SL[cur];
+ if(s.id!=="gap")s.classList.add("on");else{s.classList.remove("rev");s.classList.add("on");}
+ st.classList.toggle("lt",s.classList.contains("lt"));fill();vids();
+ qa("[data-cnt]",s).forEach(function(el){V.countUp(el,+el.dataset.cnt,el.dataset.suf,900);});
+ if(!paused)run();}
+function reveal(){var g=q("#gap");if(g.classList.contains("rev"))return;g.classList.add("rev");V.countUp(q("#m41"),41,"x",1100);clearTimeout(timer);if(!paused){left=DUR+800;run();}}
+q("#reveal").onclick=function(e){e.stopPropagation();reveal();};
+qa(".nav button",st).forEach(function(b){b.onclick=function(){var d=+b.dataset.n,s=SL[cur];if(s&&s.id==="gap"&&!s.classList.contains("rev")&&d>0){reveal();return;}if(cur===N-1&&d>0){restart();return;}go(d);};});
+function restart(){if(SL[cur])SL[cur].classList.remove("on");cur=-1;go(1);}
+q("#again").onclick=function(e){e.stopPropagation();restart();};
+/* hold to pause, like a story */
+function pause(p){paused=p;var b=segs[cur];if(p){clearTimeout(timer);var k=Math.min(1,(performance.now()-t0)/left);left=Math.max(300,left*(1-k));var m=getComputedStyle(b).transform;b.style.transition="none";b.style.transform=m;}else run();
+ V.swap(q("#pause .lab2"),p?'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>Play':'<svg viewBox="0 0 24 24"><path class="i" d="M9 5v14M15 5v14"/></svg>Pause');}
+q("#pause").onclick=function(){pause(!paused);};
+st.addEventListener("pointerdown",function(e){if(e.target.closest("button.tapq,.again"))return;st._h=setTimeout(function(){st._held=true;pause(true);},350);});
+st.addEventListener("pointerup",function(){clearTimeout(st._h);if(st._held){st._held=false;setTimeout(function(){pause(false);},0);}});
+function startStory(){cur=-1;SL.forEach(function(s){s.classList.remove("on");});setTimeout(function(){go(1);},V.reduce?0:350);}
+V.start({big41:false,init:startStory,
+ share:function(f){return '<div class="scard rcp"><div class="who"><span class="av">MM</span><div class="tx"><b>@maria.makes.ugc</b></div></div><h4>My last 30 videos</h4><div class="g">'+
+  '<div><p class="k tn">41x</p><span>my biggest breakout ever</span></div>'+
+  '<div class="b8"><div class="mini30">'+L30.map(function(v){return '<i'+(v[0]>=3?' class="b"':'')+'></i>';}).join("")+'</div><b class="tn">8 of 30</b><span>broke out</span></div>'+
+  '<div class="two"><div><b class="tn">299K</b><span>views</span></div><div><b>POV</b><span>my best hook</span></div></div></div>'+V.brand()+'</div>';}});
+})();
+</script>
+</body>
+</html>
