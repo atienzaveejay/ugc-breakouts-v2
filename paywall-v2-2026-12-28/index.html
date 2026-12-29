@@ -7,14 +7,14 @@
 <meta name="theme-color" content="#171312">
 <link rel="icon" href="data:,">
 <title>UGC Breakouts paywall (interactive mock)</title>
-<meta name="claude:search" content="Interactive mock of the UGC Breakouts paywall. Tap around a small copy of the app as a free user and the paywall opens in each of the six places it can appear: search limit, analysis limit, script limit, more breakouts, Library and the Upgrade button. Shows the paywall on a phone or desktop screen with plans, a moving row of creator quotes and five questions. A clickable prototype for design review.">
+<meta name="claude:search" content="Interactive mock of the UGC Breakouts paywall in three designs: A opens on the locked video, B puts the free plan beside the paid plans, C opens on a creator quote. Tap around a small copy of the app as a free user and the paywall opens in each of the six places it can appear: search limit, analysis limit, script limit, more breakouts, Library and the Upgrade button. Phone or desktop screen, with plans, a moving row of creator quotes and five questions. A clickable prototype for design review.">
 <style>
 @font-face{font-family:"Plus Jakarta Sans";font-weight:500;font-display:swap;src:url(assets/pjs-500.woff2) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(assets/pjs-600.woff2) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(assets/pjs-700.woff2) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(assets/pjs-800.woff2) format("woff2")}
 
-/* Tokens. Six type sizes: 13, 15, 17, 20, 32, 36. */
+/* Tokens. Type sizes: 13, 15, 17, 20, 32, 36, plus 28 for the quote headline on phones and any headline under 350px. */
 :root{
   --deep:#082E30;--deep-2:#0E4345;--deep-3:#1B5557;--on-deep:#F2F7F6;--on-deep-mid:#B5CCCA;
   --paper:#F4F0EC;--card:#fff;--ink:#171312;--mid:#6B615C;--hair:#E4DCD5;--ctl:#8E827B;--pill:#EAE3DD;
@@ -39,18 +39,22 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 
 /* ---------- review shell: everything outside the screen is not part of the design ---------- */
 .shell{display:grid;grid-template-columns:264px minmax(0,1fr);height:100vh;height:100svh}
-.panel{display:flex;flex-direction:column;gap:22px;padding:28px 20px;overflow-y:auto}
+.panel{display:flex;flex-direction:column;gap:14px;padding:14px 20px;overflow-y:auto}
+.panel>*{flex:none}
 .panel h1{font-size:var(--t3);font-weight:800;letter-spacing:-.02em}
-.lab{font-size:var(--t1);font-weight:700;color:var(--mid);margin-bottom:8px}
-.places{display:grid;gap:2px}
+.lab{font-size:var(--t1);font-weight:700;color:var(--mid);margin-bottom:6px}
+.places{display:grid}
 .place{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;text-align:left;font-weight:600;color:var(--mid);transition:background .15s,color .15s}
 .place b{font-weight:700;font-variant-numeric:tabular-nums;opacity:.6}
 .place:hover{background:rgba(23,19,18,.06);color:var(--ink)}
 .place[aria-pressed=true]{background:var(--ink);color:#fff}
-.hint{font-size:var(--t1);color:var(--mid);margin-top:10px;padding:0 12px;min-height:19px}
+.hint{font-size:var(--t1);color:var(--mid);margin-top:6px;padding:0 12px;min-height:19px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(23,19,18,.07);border-radius:12px;padding:3px}
 .seg button{height:44px;border-radius:9px;font-weight:700;color:var(--mid);transition:background .15s,color .15s}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(74,48,32,.14)}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.optd{font-size:var(--t1);color:var(--mid);margin-top:6px;padding:0 4px;min-height:37px}
+.optd b{color:var(--ink);font-weight:700}
 .tog{height:44px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ctl);font-weight:700;white-space:nowrap;transition:background .15s}
 .tog:hover{background:rgba(23,19,18,.05)}
 .strip{display:none}
@@ -61,7 +65,7 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 /* on a real phone the screen fills the window under a thin strip */
 .shell[data-mode=bare]{display:flex;flex-direction:column}
 .shell[data-mode=bare] .panel{display:none}
-.shell[data-mode=bare] .strip{display:flex;flex:none;align-items:center;gap:8px;height:48px;padding:0 6px 0 14px;background:var(--ink);color:#fff}
+.shell[data-mode=bare] .strip{display:flex;flex:none;align-items:center;gap:8px;height:48px;padding:0 6px;background:var(--ink);color:#fff}
 .shell[data-mode=bare] .stage{flex:1;display:block}
 .shell[data-mode=bare] .device{border-radius:0;box-shadow:none}
 .strip select{flex:1;min-width:0;height:44px;font-weight:700;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 2px center/16px no-repeat;padding-right:24px}
@@ -69,6 +73,10 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 .strip button{flex:none;display:flex;align-items:center;height:44px}
 .strip button span{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.14);font-weight:700;font-size:var(--t1);white-space:nowrap}
 .strip :focus-visible{outline-color:#fff}
+.abc{flex:none;display:flex;align-items:center;height:36px;border-radius:10px;background:rgba(255,255,255,.14)}
+.strip .abc button{width:44px;justify-content:center}
+.strip .abc span{width:36px;height:30px;padding:0;justify-content:center;border-radius:8px;background:none;font-weight:800;color:rgba(255,255,255,.72)}
+.strip .abc [aria-pressed=true] span{background:#fff;color:var(--ink)}
 
 /* ---------- the app behind the paywall ---------- */
 .logo{font-weight:800;font-size:var(--t3);letter-spacing:-.02em}
@@ -140,7 +148,6 @@ svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-
 .tri i{position:absolute;inset:0;background:center 25%/cover}
 .tri .lkd i{filter:blur(7px);transform:scale(1.15)}
 .tri svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;color:#fff}
-.src{font-size:var(--t1);color:var(--on-deep-mid);margin-top:10px}
 
 .bill{display:grid;grid-template-columns:1fr 1fr;background:var(--pill);border-radius:14px;padding:4px}
 .bill label,.tier{cursor:pointer}
@@ -199,6 +206,55 @@ input:checked~.dot{border:7px solid var(--ink)}
 .fine{margin-top:8px;font-size:var(--t1);line-height:1.4;color:var(--mid);text-wrap:balance}
 .fine b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 
+/* ---------- three designs. A (locked video) is the base above. B and C change the top. ---------- */
+.pw:not([data-opt=a]) .vid,.pw:not([data-opt=a]) .tri,.pw:not([data-opt=c]) .who,.pw:not([data-opt=b]) .vs,.pw:not([data-opt=b]) .both,
+.pw[data-opt=b] #tiers,.pw[data-opt=b] .cmpb,.pw[data-opt=b] .cmp{display:none}
+
+/* B: light top, no picture. One grid puts her free plan beside the paid plans and is also the plan picker. */
+.pw[data-opt=b] .hero{background:none;color:var(--ink);padding-bottom:0}
+.pw[data-opt=b] .limit{background:var(--pill);color:var(--mid)}
+.pw[data-opt=b] .x{color:var(--mid)}
+.pw[data-opt=b] .x:hover{color:var(--ink)}
+.pw[data-opt=b] .hero :focus-visible{outline-color:var(--teal)}
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);margin-top:4px}
+.vs::before{content:"";grid-column:1/-1;grid-row:2/-1;background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 1px var(--hair)}
+.vc{display:grid;grid-row:1/-1;grid-template-rows:subgrid;position:relative;min-width:0}
+.vc:nth-child(1){grid-column:1}.vc:nth-child(2){grid-column:2}.vc:nth-child(3){grid-column:3}
+.vc>*{grid-column:1}
+.cap{grid-row:1;align-self:end;min-height:24px;padding:0 10px 5px;font-size:var(--t1);font-weight:700;color:var(--teal);white-space:nowrap}
+.vh{grid-row:2;display:flex;flex-direction:column;gap:1px;padding:12px 10px 10px}
+.vh>b{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:var(--t3);font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.vh>span{font-size:var(--t1);color:var(--mid);white-space:nowrap}
+.vh>span b{font-size:var(--t2);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.vh .dot{flex:none;width:16px;height:16px}
+.pay:has(input:checked) .dot{border:5px solid var(--ink)}
+.cell{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:8px 10px;border-top:1px solid var(--hair)}
+.cell[data-row=searches]{grid-row:3}.cell[data-row=scripts]{grid-row:4}.cell[data-row=analyses]{grid-row:5}
+.cell b{font-size:var(--t4);font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.cell span{font-size:var(--t1);line-height:1.4;color:var(--mid)}
+.free .cell b{font-size:var(--t2);font-weight:700;letter-spacing:0;line-height:1.4}
+.cell.hit{background:var(--teal-s)}
+.free .cell.hit{box-shadow:inset 1px 0 0 var(--hair)}
+.vc:nth-child(3) .cell.hit{box-shadow:inset -1px 0 0 var(--hair)}
+.pay{cursor:pointer}
+.pay::after{content:"";grid-row:2/-1;grid-column:1;border-radius:16px;box-shadow:inset 0 0 0 2px var(--ink);opacity:0;transition:opacity .15s;pointer-events:none}
+.pay:has(input:checked)::after{opacity:1}
+.pay:has(input:focus-visible)::after{opacity:1;box-shadow:inset 0 0 0 3px var(--teal)}
+.both{margin-top:10px;padding:0 10px;font-size:var(--t1);line-height:1.4;color:var(--mid);text-wrap:balance}
+@supports not (grid-template-rows:subgrid){.vc{grid-template-rows:24px 68px repeat(3,62px)}}
+
+/* C: a creator quote is the headline, the other quotes move right under it, then the plans. */
+.pw[data-opt=c] .hero{padding-bottom:8px}
+.pw[data-opt=c] h1{font-size:28px;line-height:1.14;letter-spacing:-.03em;text-indent:-.45em;margin-top:10px}
+.pw[data-opt=c] .rev{order:2;background:var(--deep);color:var(--on-deep);padding:0 0 12px}
+.pw[data-opt=c] .buy{order:3}
+.pw[data-opt=c] #rvh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.who{min-width:0;color:var(--on-deep-mid)}
+.pw[data-opt=c] .q{background:var(--deep-2);box-shadow:none}
+.pw[data-opt=c] .q figcaption,.pw[data-opt=c] .ctl button{color:var(--on-deep-mid)}
+.pw[data-opt=c] .ctl button:hover{color:#fff;background:var(--deep-2)}
+.pw[data-opt=c] .rev :focus-visible{outline-color:#fff}
+
 .toast{position:absolute;left:50%;top:14px;z-index:9;translate:-50% 0;max-width:calc(100% - 32px);background:var(--ink);color:#fff;font-size:var(--t1);font-weight:600;padding:9px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(23,19,18,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 
 .shake{animation:nudge .5s var(--ease)}
@@ -245,10 +301,13 @@ input:checked~.dot{border:7px solid var(--ink)}
   .rh{padding:0 16px 0 28px}
   .quotes{padding:4px 28px 14px}
   .faq{padding:18px 28px 26px}
+  .pw[data-opt=b] .hero{padding-bottom:8px}
+  .pw[data-opt=c] .hero{padding-bottom:10px}
+  .pw[data-opt=c] h1{font-size:var(--t5)}
 }
 /* short phone screens: Safari with its bars showing */
 @container screen (max-width:899.98px) and (max-height:700px){.th{aspect-ratio:1/1}.rows{gap:4px}}
-@container screen (max-width:350px){.pw h1,.view h1{font-size:28px}.bill em,.pop,.tri em{display:none}}
+@container screen (max-width:350px){.pw h1,.view h1{font-size:28px}.bill em,.pop,.tri em,.vh .dot{display:none}.cap{padding:0 2px 5px;text-align:right}.vs{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}.vh,.cell{padding-left:8px;padding-right:8px}.who{font-size:var(--t1)}}
 </style>
 </head>
 <body>
@@ -268,6 +327,15 @@ input:checked~.dot{border:7px solid var(--ink)}
   <!-- Review controls, wide screens -->
   <aside class="panel" aria-label="Review controls">
     <h1>Paywall mock</h1>
+    <div>
+      <p class="lab" id="lab-opt">Design</p>
+      <div class="seg three" role="group" aria-labelledby="lab-opt">
+        <button data-opt="a" aria-pressed="true" aria-label="A, locked video">A</button>
+        <button data-opt="b" aria-pressed="false" aria-label="B, free vs paid">B</button>
+        <button data-opt="c" aria-pressed="false" aria-label="C, creator quote">C</button>
+      </div>
+      <p class="optd" id="optd" aria-live="polite"></p>
+    </div>
     <div>
       <p class="lab" id="lab-places">Where it opens</p>
       <div class="places" id="places" role="group" aria-labelledby="lab-places">
@@ -292,6 +360,11 @@ input:checked~.dot{border:7px solid var(--ink)}
 
   <!-- Review controls, phones -->
   <div class="strip">
+    <div class="abc" role="group" aria-label="Design">
+      <button data-opt="a" aria-pressed="true" aria-label="A, locked video"><span>A</span></button>
+      <button data-opt="b" aria-pressed="false" aria-label="B, free vs paid"><span>B</span></button>
+      <button data-opt="c" aria-pressed="false" aria-label="C, creator quote"><span>C</span></button>
+    </div>
     <select id="sel" aria-label="Where the paywall opens">
       <option value="search-limit">1. Search limit</option>
       <option value="analysis-limit">2. Analysis limit</option>
@@ -300,7 +373,7 @@ input:checked~.dot{border:7px solid var(--ink)}
       <option value="library-lock">5. Library</option>
       <option value="plans-button">6. Upgrade button</option>
     </select>
-    <button id="tog2"><span>Show app</span></button>
+    <button id="tog2" aria-label="Hide paywall"><span>Hide</span></button>
   </div>
 
   <main class="stage" id="stage">
@@ -374,8 +447,8 @@ input:checked~.dot{border:7px solid var(--ink)}
 
         <button class="scrim" id="scrim" aria-label="Close" tabindex="-1" hidden></button>
 
-        <!-- The paywall. One layout, six versions: the pill, headline and picture change (see VIEWS below). -->
-        <div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="hd" data-screen-label="Paywall" hidden>
+        <!-- The paywall. Three designs (data-opt: a, b, c), each in six versions by where it opens (see OPTS and VIEWS below). -->
+        <div class="pw" id="pw" data-opt="a" role="dialog" aria-modal="true" aria-labelledby="hd" data-screen-label="Paywall" hidden>
           <div class="left">
             <section class="hero">
               <div class="bar">
@@ -384,7 +457,7 @@ input:checked~.dot{border:7px solid var(--ink)}
               </div>
               <h1 id="hd" class="rise"></h1>
               <div class="vid rise d" id="vid">
-                <div class="th" role="img" aria-label="TikTok by @anniyaaan holding a lip oil" style="background-image:var(--thumb)"><span>654K views</span></div>
+                <div class="th" role="img" aria-label="A creator holding a lip oil" style="background-image:var(--thumb)"><span>654K views</span></div>
                 <ul class="rows">
                   <li><button class="lk" data-plans><b><span id="row1">Why it worked</span><svg aria-hidden="true"><use href="#lk"></use></svg></b><i></i><i></i><span class="sr">Locked. See plans.</span></button></li>
                   <li><button class="lk" data-plans><b><span id="row2">Your script</span><svg aria-hidden="true"><use href="#lk"></use></svg></b><i></i><i></i><span class="sr">Locked. See plans.</span></button></li>
@@ -395,32 +468,25 @@ input:checked~.dot{border:7px solid var(--ink)}
                 <button class="lkd" data-plans><i style="background-image:var(--g2)"></i><svg aria-hidden="true"><use href="#lk"></use></svg><span>825K<em> views</em></span><b class="sr">Locked. See plans.</b></button>
                 <button class="lkd" data-plans><i style="background-image:var(--g3)"></i><svg aria-hidden="true"><use href="#lk"></use></svg><span>4.5M<em> views</em></span><b class="sr">Locked. See plans.</b></button>
               </div>
-              <p class="src" id="src"></p>
             </section>
 
             <section class="rev" aria-labelledby="rvh">
               <div class="rh">
                 <h2 id="rvh">Creators say</h2>
+                <p class="who" id="who"></p>
                 <div class="ctl">
                   <button id="pause" aria-label="Pause quotes"><svg aria-hidden="true"><use href="#ps"></use></svg></button>
                   <button id="next" aria-label="Next quote"><svg aria-hidden="true"><use href="#nx"></use></svg></button>
                 </div>
               </div>
-              <!-- Real replies to our emails, word for word. Each is one unbroken piece of the reply; "…" marks where it was cut. -->
-              <div class="quotes" id="quotes" tabindex="0" role="group" aria-label="Creator quotes, scroll sideways">
-                <figure class="q"><blockquote>“I was especially impressed by the script writer.”</blockquote><figcaption>UGC creator</figcaption></figure>
-                <figure class="q"><blockquote>“Honestly this site is a life saver!!”</blockquote><figcaption>UGC creator, 10.2K followers</figcaption></figure>
-                <figure class="q"><blockquote>“I especially love the feature that explains why a certain video worked.”</blockquote><figcaption>UGC creator, lifestyle and beauty</figcaption></figure>
-                <figure class="q"><blockquote>“It feels better than a regular search directly on TikTok…”</blockquote><figcaption>UGC creator, 5.3K followers</figcaption></figure>
-                <figure class="q"><blockquote>“I love that it provides a script…”</blockquote><figcaption>UGC creator, 6.1K followers</figcaption></figure>
-                <figure class="q"><blockquote>“…I love the added context to tell creators WHY a particular video is performing.”</blockquote><figcaption>UGC creator</figcaption></figure>
-              </div>
+              <!-- Filled from QUOTES below. -->
+              <div class="quotes" id="quotes" tabindex="0" role="group" aria-label="Creator quotes, scroll sideways"></div>
             </section>
 
             <section class="faq" aria-labelledby="fqh">
               <h2 id="fqh">Questions</h2>
               <details name="faq"><summary>Can I get a refund?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>Yes. Email dev@igniteamz.com for a full refund of your latest payment. No questions asked.</p></details>
-              <details name="faq"><summary>Why not ChatGPT?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>UGCB uses your profile, video data, breakouts and briefs. You don’t start from scratch.</p></details>
+              <details name="faq"><summary>Why not just use an AI chat?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>UGCB uses your profile, video data, breakouts and briefs. You don’t start from scratch.</p></details>
               <details name="faq"><summary>Will it work in my niche?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>Try your niche first. Some will have fewer results.</p></details>
               <details name="faq"><summary>What is the Breakout Score?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>A score from 0 to 100. It shows how much a video beat the average of what that account usually gets.</p></details>
               <details name="faq"><summary>What do you see from my TikTok?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>Only what’s public: your display name, profile picture, follower count, and your videos’ views, likes, comments and shares. We don’t ask for access to your account.</p></details>
@@ -451,6 +517,31 @@ input:checked~.dot{border:7px solid var(--ink)}
                   </tbody>
                 </table>
               </div>
+              <!-- B: her free plan beside the paid plans. Each paid column is a radio. The row for the limit she hit goes first. -->
+              <div class="vs" id="vs" role="radiogroup" aria-label="Plan">
+                <div class="vc free">
+                  <span class="vh"><b>Free</b><span>Your plan</span></span>
+                  <span class="cell" data-row="searches"><span>Searches</span><b>3 of 3 used</b></span>
+                  <span class="cell" data-row="scripts"><span>Scripts</span><b>3 of 3 used</b></span>
+                  <span class="cell" data-row="analyses"><span>Analyses</span><b>3 of 3 used</b></span>
+                </div>
+                <label class="vc pay">
+                  <input class="sr" type="radio" name="planb" value="creator">
+                  <span class="vh"><b>Creator<i class="dot"></i></b><span id="vp-creator"></span></span>
+                  <span class="cell" data-row="searches"><b>100</b><span><span class="sr">searches </span>a month</span></span>
+                  <span class="cell" data-row="scripts"><b>50</b><span><span class="sr">scripts </span>a month</span></span>
+                  <span class="cell" data-row="analyses"><b>Every</b><span>breakout<span class="sr"> open to analyze</span></span></span>
+                </label>
+                <label class="vc pay">
+                  <input class="sr" type="radio" name="planb" value="pro" checked>
+                  <span class="cap">Most popular</span>
+                  <span class="vh"><b>Pro<i class="dot"></i></b><span id="vp-pro"></span></span>
+                  <span class="cell" data-row="searches"><b>300</b><span><span class="sr">searches </span>a month</span></span>
+                  <span class="cell" data-row="scripts"><b>250</b><span><span class="sr">scripts </span>a month</span></span>
+                  <span class="cell" data-row="analyses"><b>Every</b><span>breakout<span class="sr"> open to analyze</span></span></span>
+                </label>
+              </div>
+              <p class="both">Both paid plans include Top&nbsp;Breakouts and Your&nbsp;Library.</p>
             </section>
             <div class="foot" id="foot">
               <button class="go" id="go">Continue with Pro</button>
@@ -467,21 +558,50 @@ input:checked~.dot{border:7px solid var(--ink)}
 
 <script>
 /* ---------- data ---------- */
-/* Plans: same keys, prices and checkout slugs as the live app's `plans` prop. */
+/* Plans: same keys, prices and checkout slugs as the live app's `plans` prop. searches and scripts = the monthly limits. */
 const PLANS=[
-  {key:"pro",name:"Pro",monthly:124,yearly:1188,slugs:{month:"pro-v2",year:"pro-v2-annual"}},
-  {key:"creator",name:"Creator",monthly:49,yearly:468,slugs:{month:"creator",year:"creator-annual"}}
+  {key:"pro",name:"Pro",monthly:124,yearly:1188,searches:300,scripts:250,slugs:{month:"pro-v2",year:"pro-v2-annual"}},
+  {key:"creator",name:"Creator",monthly:49,yearly:468,searches:100,scripts:50,slugs:{month:"creator",year:"creator-annual"}}
 ];
+/* Three designs of the same paywall. Plans, prices, quotes and questions are shared. The top differs. */
+const OPTS={
+  a:{name:"Locked video",line:"The video on top, with its answers locked."},
+  b:{name:"Free vs paid",line:"Her free plan beside the two paid plans."},
+  c:{name:"Creator quote",line:"A creator’s quote on top, then more quotes."}
+};
 /* One version per place the paywall opens. {term} = what she last searched or picked.
-   limit = the pill, h1 = the headline, rows = the two locked rows beside the video, tri = three videos instead of one. */
+   limit = the pill, in every design.
+   A: h1 = the headline, rows = the two locked rows beside the video, tri = three videos instead of one.
+   B: b = the headline when it differs from A's (p = the picked plan), hit = the grid row that goes first and is tinted.
+   C: the headline is a creator quote, see LEADS. */
 const TERM="lip oil";
+const TERM_H=TERM.replace(/ /g,"&nbsp;");   /* in a headline the term stays on one line */
 const VIEWS={
-  searches:{limit:"3 of 3 free searches used",h1:"3.4K followers, 654K&nbsp;views. See&nbsp;why it worked.",rows:["Why it worked","Your script"]},
-  analyses:{limit:"3 of 3 free analyses used",h1:"What made this one hit&nbsp;654K&nbsp;views?",rows:["Why it worked","What to film"]},
-  scripts:{limit:"3 of 3 free scripts used",h1:"Your "+TERM+" script is&nbsp;next.",rows:["What to say","Shot checklist"]},
-  breakouts:{limit:"Free breakouts end here",h1:"See every "+TERM+" breakout.",tri:1},
-  library:{limit:"Your saved search",h1:"Open all your "+TERM+" results.",tri:1},
+  searches:{limit:"3 of 3 free searches used",h1:"3.4K followers, 654K&nbsp;views. See&nbsp;why it worked.",rows:["Why it worked","Your script"],b:p=>`Get ${p.searches} searches a&nbsp;month.`,hit:"searches"},
+  analyses:{limit:"3 of 3 free analyses used",h1:"What made this one hit&nbsp;654K&nbsp;views?",rows:["Why it worked","What to film"],b:()=>"Analyze every breakout.",hit:"analyses"},
+  scripts:{limit:"3 of 3 free scripts used",h1:"Your "+TERM_H+" script is&nbsp;next.",rows:["What to say","Shot checklist"],b:p=>`Get ${p.scripts} scripts a&nbsp;month.`,hit:"scripts"},
+  breakouts:{limit:"Free breakouts end here",h1:"See every "+TERM_H+" breakout.",tri:1,hit:"analyses"},
+  library:{limit:"Your saved search",h1:"Open all your "+TERM_H+" results.",tri:1,hit:"analyses"},
   upgrade:{limit:"",h1:"Know what to film before you hit&nbsp;record.",rows:["Why it worked","Your script"]}
+};
+/* Quotes: real replies to our emails, word for word. Each is one unbroken piece of the reply; "…" marks where it was cut.
+   by = who said it (never shown). who = the credit: role and follower count, no names, photos or stars. */
+const QUOTES=[
+  {by:"erin",text:"I was especially impressed by the script writer.",who:"UGC creator"},
+  {by:"jordyn",text:"Honestly this site is a life saver!!",who:"UGC creator, 10.2K followers"},
+  {by:"dana",text:"I especially love the feature that explains why a certain video worked.",who:"UGC creator"},
+  {by:"hailey",text:"It feels better than a regular search directly on TikTok…",who:"UGC creator, 5.3K followers"},
+  {by:"brooke",text:"I love that it provides a script…",who:"UGC creator, 6.1K followers"},
+  {by:"simone",text:"…I love the added context to tell creators WHY a particular video is performing.",who:"UGC creator"}
+];
+/* C: the quote that is the headline, matched to where the paywall opens. Her card then leaves the moving row. */
+const LEADS={
+  searches:{by:"hailey",text:"It feels better than a regular search directly on TikTok…",who:"UGC creator, 5.3K followers"},
+  analyses:{by:"dana",text:"I especially love the feature that explains why a certain video worked.",who:"UGC creator"},
+  scripts:{by:"brooke",text:"I love that it provides a script, I feel like that is the hardest part sometimes!",who:"UGC creator, 6.1K followers"},
+  breakouts:{by:"hailey",text:"…you can search any topic and see what’s actually working for other creators!",who:"UGC creator, 5.3K followers"},
+  library:{by:"morgan",text:"I love the breakdowns it gives. It’s different than just regular analytics.",who:"UGC creator"},
+  upgrade:{by:"jordyn",text:"Honestly this site is a life saver!!",who:"UGC creator, 10.2K followers"}
 };
 /* Review controls: where each version opens in the app. */
 const PLACES=[
@@ -500,34 +620,51 @@ const money=n=>"$"+n.toLocaleString("en-US");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const shell=$("shell"),stage=$("stage"),device=$("device"),app=$("app"),pw=$("pw"),scrim=$("scrim");
-const st={place:"search-limit",device:"phone",open:false,plan:"pro",bill:"year",scale:1};
+const st={place:"search-limit",reason:"searches",opt:"a",device:"phone",open:false,plan:"pro",bill:"year",scale:1};
 
 /* ---------- the paywall ---------- */
+const ROWS=["searches","scripts","analyses"];
+function head(){
+  const V=VIEWS[st.reason],p=PLANS.find(p=>p.key===st.plan);
+  $("hd").innerHTML=st.opt==="c"?"“"+LEADS[st.reason].text+"”":st.opt==="b"&&V.b?V.b(p):V.h1;
+}
 function setReason(reason){
-  const V=VIEWS[reason]||VIEWS.searches;
+  st.reason=VIEWS[reason]?reason:"searches";
+  const V=VIEWS[st.reason],L=LEADS[st.reason];
+  pw.dataset.opt=st.opt;
   $("limit").textContent=V.limit;
-  $("hd").innerHTML=V.h1;
+  head();
+  /* A: one video with two locked rows, or three videos */
   $("vid").hidden=!!V.tri;$("tri").hidden=!V.tri;
   if(V.rows){$("row1").textContent=V.rows[0];$("row2").textContent=V.rows[1];}
-  $("src").textContent=V.tri?"Videos from TikTok. Not affiliated with us.":"@anniyaaan on TikTok. Not affiliated with us.";
+  /* B: the row for the limit she hit goes first and is tinted */
+  const order=V.hit?[V.hit,...ROWS.filter(r=>r!==V.hit)]:ROWS;
+  all(".cell",$("vs")).forEach(c=>{c.style.gridRow=order.indexOf(c.dataset.row)+3;c.classList.toggle("hit",c.dataset.row===V.hit);});
+  /* C: who said the headline */
+  $("who").textContent=L.who;
+  setQuotes(st.opt==="c"?L.by:"");
 }
 function draw(){
   const y=st.bill==="year";
   PLANS.forEach(p=>{
-    const el=$("pr-"+p.key);
-    el.innerHTML=(y?`<s><span class="sr">Was </span>${money(p.monthly)}</s>`:"")+`<b>${money(y?p.yearly/12:p.monthly)}</b>/mo`;
-    el.classList.remove("swap");void el.offsetWidth;el.classList.add("swap");
+    const per=`<b>${money(y?p.yearly/12:p.monthly)}</b>/mo`;
+    $("pr-"+p.key).innerHTML=(y?`<s><span class="sr">Was </span>${money(p.monthly)}</s>`:"")+per;
+    $("vp-"+p.key).innerHTML=per;
+    [$("pr-"+p.key),$("vp-"+p.key)].forEach(el=>{el.classList.remove("swap");void el.offsetWidth;el.classList.add("swap");});
   });
+  all("input[name=plan],input[name=planb]",pw).forEach(i=>i.checked=i.value===st.plan);
   const p=PLANS.find(p=>p.key===st.plan);
   $("go").textContent=`Continue with ${p.name}`;
   $("fine").innerHTML=`<b>${y?money(p.yearly)+" billed yearly":money(p.monthly)+" billed monthly"}.</b> Full refund if it’s not for you.`;
+  head();
 }
-pw.addEventListener("change",e=>{if(e.target.name in st){st[e.target.name]=e.target.value;draw();}});
+/* the plan rows (A, C) and the grid columns (B) pick the same plan */
+pw.addEventListener("change",e=>{const k=e.target.name==="planb"?"plan":e.target.name;if(k==="plan"||k==="bill"){st[k]=e.target.value;draw();}});
 
 /* checkout: the live app goes to /checkout?plan=slug */
 $("go").onclick=()=>toast("Mock: opens checkout, "+PLANS.find(p=>p.key===st.plan).slugs[st.bill]);
 
-/* locked rows and videos lead to the plans */
+/* A: locked rows and videos lead to the plans */
 all("[data-plans]",pw).forEach(b=>b.onclick=()=>{
   const buy=$("buy");
   if(getComputedStyle(scrim).display==="none")pw.scrollTo({top:buy.offsetTop-12,behavior:reduce.matches?"auto":"smooth"});
@@ -535,7 +672,7 @@ all("[data-plans]",pw).forEach(b=>b.onclick=()=>{
   pw.querySelector("input[name=plan]:checked").focus({preventScroll:true});
 });
 
-/* compare plans */
+/* compare plans (A, C) */
 $("cmpb").onclick=()=>{
   const on=$("cmp").hidden;$("cmp").hidden=!on;$("cmpb").setAttribute("aria-expanded",on);
   if(!on)return;
@@ -546,9 +683,19 @@ $("cmpb").onclick=()=>{
 };
 
 /* quotes: drift slowly, swipe, drag, pause, next */
-const rail=$("quotes"),originals=[...rail.children],N=originals.length;
+const rail=$("quotes");
 const SPEED=24;            /* px per second */
-let off=false,hover=false,touch=false,focus=false,holdUntil=0,pos=0,last=0;
+let originals=[],N=0,railKey=null,off=false,hover=false,touch=false,focus=false,holdUntil=0,pos=0,last=0;
+function setQuotes(skip){
+  if(skip===railKey)return;
+  railKey=skip;rail.textContent="";
+  QUOTES.filter(q=>q.by!==skip).forEach(q=>{
+    const f=document.createElement("figure");f.className="q";
+    f.innerHTML=`<blockquote>“${q.text}”</blockquote><figcaption>${q.who}</figcaption>`;
+    rail.appendChild(f);
+  });
+  originals=[...rail.children];N=originals.length;fill();
+}
 function fill(){
   all("[data-copy]",rail).forEach(n=>n.remove());
   if(!reduce.matches)originals.forEach(n=>{const c=n.cloneNode(true);c.dataset.copy="";c.setAttribute("aria-hidden","true");rail.appendChild(c);});
@@ -567,7 +714,7 @@ function tick(now){
   }
   requestAnimationFrame(tick);
 }
-fill();reduce.addEventListener("change",fill);requestAnimationFrame(tick);
+reduce.addEventListener("change",fill);requestAnimationFrame(tick);
 rail.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true;});
 rail.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hover=false;});
 rail.addEventListener("touchstart",()=>touch=true,{passive:true});
@@ -611,7 +758,8 @@ function show(on,quiet){
     else{pw.classList.remove("in");scrim.classList.remove("in");pw.classList.add("out");scrim.classList.add("out");closing=setTimeout(done,160);}
   }
   $("tog").textContent=on?"Hide paywall":"Show paywall";
-  $("tog2").firstElementChild.textContent=on?"Show app":"Show paywall";
+  $("tog2").firstElementChild.textContent=on?"Hide":"Show";
+  $("tog2").setAttribute("aria-label",on?"Hide paywall":"Show paywall");
 }
 $("later").onclick=scrim.onclick=()=>show(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open)show(false);});
@@ -643,15 +791,29 @@ function setPlace(id,o={}){
 $("places").addEventListener("click",e=>{const b=e.target.closest(".place");if(b)setPlace(b.dataset.place);});
 $("sel").onchange=e=>setPlace(e.target.value);
 $("tog").onclick=$("tog2").onclick=()=>show(!st.open);
-all(".seg button").forEach(b=>b.onclick=()=>{st.device=b.dataset.device;store.set("pw-device",st.device);layout();});
+all("button[data-device]").forEach(b=>b.onclick=()=>{st.device=b.dataset.device;store.set("pw-device",st.device);layout();});
 addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(PLACES.some(p=>p.id===id)&&id!==st.place)setPlace(id,{noHash:true});});
+
+/* A, B or C. The place stays, the paywall reopens from the top. Links: ?opt=b */
+const isOpt=o=>Object.prototype.hasOwnProperty.call(OPTS,o);
+function setOpt(o,first){
+  st.opt=isOpt(o)?o:"a";
+  all("button[data-opt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.opt===st.opt));
+  $("optd").innerHTML=`<b>${OPTS[st.opt].name}.</b> ${OPTS[st.opt].line}`;
+  if(first)return;
+  store.set("pw-opt",st.opt);
+  setReason(st.reason);show(true,true);
+  if(shell.dataset.mode==="bare")toast(st.opt.toUpperCase()+": "+OPTS[st.opt].name);
+  try{const u=new URL(location.href);if(st.opt==="a")u.searchParams.delete("opt");else u.searchParams.set("opt",st.opt);history.replaceState(null,"",u);}catch(e){}
+}
+all("button[data-opt]").forEach(b=>b.onclick=()=>setOpt(b.dataset.opt));
 
 /* fit the screen to the window */
 function layout(){
   const bare=innerWidth<760;
   shell.dataset.mode=bare?"bare":"framed";
   shell.dataset.device=bare?"phone":st.device;
-  all(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.device===st.device));
+  all("button[data-device]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.device===st.device));
   let w,h,s=1;
   if(bare){w=stage.clientWidth;h=stage.clientHeight;}
   else if(st.device==="desktop"){w=1280;h=800;s=Math.min(1,(stage.clientWidth-56)/w,(stage.clientHeight-56)/h);}
@@ -670,6 +832,8 @@ const legacy={searches:"search-limit",analyses:"analysis-limit",scripts:"script-
 const q=new URLSearchParams(location.search);
 if(q.get("screen")==="desktop"||q.get("screen")==="phone")st.device=q.get("screen");
 else if(store.get("pw-device")==="desktop")st.device="desktop";
+const qo=(q.get("opt")||"").toLowerCase();
+setOpt(isOpt(qo)?qo:store.get("pw-opt"),true);
 const first=[location.hash.slice(1),legacy[q.get("reason")],store.get("pw-place")].find(id=>PLACES.some(p=>p.id===id))||"search-limit";
 layout();draw();
 setPlace(first,{quiet:true,noHash:!location.hash});
