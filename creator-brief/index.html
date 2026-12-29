@@ -1,380 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="description" content="Make videos for creators like you. Get paid for it.">
-<title>ugcbreakouts.com creator brief</title>
-<script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Make videos for creators like you. Get paid for it."><title>Creator brief · ugcbreakouts.com</title><link rel="icon" href="assets/ub-logo-mark.png"><style>@font-face{font-family:Jakarta;src:url(assets/plusjakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--deep:hsl(184,66%,8%);--teal9:hsl(182,62%,13%);--teal8:hsl(182,55%,18%);--teal7:hsl(182,80%,24%);--teal1:hsl(178,44%,88%);--mint:hsl(170,72%,68%);--red:hsl(351,72%,46%);--sand:hsl(30,20%,95%);--ink:hsl(184,45%,10%);--ink2:hsl(184,14%,34%);--pale:hsl(176,26%,80%);
+--s:15px;--m:16px;--l:20px;--xl:30px;--xxl:clamp(34px,4vw,52px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 var(--m)/1.45 Jakarta,system-ui,sans-serif;color:var(--ink);background:var(--sand);overflow-x:clip}
+img,video{display:block;max-width:100%}ul,ol{list-style:none}b,strong{font-weight:800}p,li{text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+h1,h2,h3{font-weight:800;text-wrap:balance}h1{font-size:var(--xxl);line-height:1.06;letter-spacing:-.035em}h2{font-size:var(--xl);line-height:1.12;letter-spacing:-.03em}h3{font-size:var(--l);line-height:1.25;letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--teal7);outline-offset:3px;border-radius:8px}
+.btn{display:inline-block;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 22px;background:var(--red);color:#fff;white-space:nowrap;transition:transform .25s var(--ease)}.btn:hover{transform:translateY(-2px)}.btn.w{background:#fff;color:var(--red)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;text-decoration:none}.brand img{width:32px;border-radius:8px}
+.lab{font-size:var(--s);font-weight:800}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
-const BRIEF = {
-  pay: new URLSearchParams(location.search).get("pay") || "half",
-  platforms: { name: "Meta and TikTok", check: "" },
-  budget:     { text: "We pay for all of it", check: "" },
-  videos:     { text: "1 to 3 videos to start", check: "" },
-  newBatch:   { check: "" }
-};
-const PAY = {
-  half:    { big: "50%",  line: "of your referral's first paid month, up to $62 per customer",
-             cards: [["$24.50","when they pay monthly for Creator ($49)"],["$62","when they pay monthly for Pro ($124)"]], bar: 50,
-             goal: "Earn 50% of the first paid month from each customer you bring in, up to $62." },
-  adspend: { big: "10%",  line: "of what we spend running your video, up to $60 per video",
-             cards: [["$30","once we've spent $300 on your video"],["$60","once we've spent $600 or more"]],
-             goal: "Earn 10% of what we spend running your video, up to $60 per video." },
-  full:    { big: "100%", line: "of your referral's first paid month",
-             cards: [["$49","when they pay monthly for Creator ($49)"],["$124","when they pay monthly for Pro ($124)"]], bar: 100,
-             goal: "Earn 100% of the first paid month from each customer you bring in." }
-};
-const OPTIONS = ["50% of the first paid month, up to $62", "10% of ad spend, up to $60 per video", "100% of the first paid month"];
-</script>
-<style>
-@font-face{font-family:Jakarta;src:url(assets/plusjakarta-latin.woff2) format("woff2");font-weight:200 800}
-:root{--ink:hsl(184,45%,10%);--ink2:hsl(184,14%,32%);--teal9:hsl(182,62%,13%);--teal7:hsl(182,80%,24%);--teal1:hsl(180,40%,90%);--mint:hsl(174,60%,72%);
---red:hsl(351,70%,45%);--red1:hsl(351,90%,95%);--sand:hsl(30,20%,95%);--yellow:hsl(47,100%,62%);
---s:15px;--m:18px;--l:24px;--xl:34px;--xxl:40px;--huge:112px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:Jakarta,system-ui,sans-serif;font-size:var(--m);line-height:1.4;color:var(--ink);background:hsl(184,12%,86%);font-weight:500}
-section{position:relative;width:100%;max-width:432px;min-height:864px;margin:0 auto;padding:40px 28px 32px;background:var(--sand);overflow:hidden;display:flex;flex-direction:column}
-h1{font-size:var(--xxl);line-height:1.08;letter-spacing:-.03em;font-weight:800}
-h2{font-size:var(--xl);line-height:1.12;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
-h3{font-size:var(--l);font-weight:800;line-height:1.2;letter-spacing:-.015em}
-b{font-weight:800}
-p,li{text-wrap:pretty}
-ul,ol{list-style:none}
-.lead{font-size:var(--m);color:var(--ink2);margin-top:12px}
-.small{font-size:var(--s);color:var(--ink2)}
-.label{font-size:var(--s);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
-.big{font-size:var(--l);font-weight:700;line-height:1.25;letter-spacing:-.01em}
-.dark{background:var(--teal9);color:#fff}.dark .lead,.dark .small,.dark .label{color:hsl(176,30%,82%)}
-.red{background:var(--red);color:#fff}.red .small,.red .lead,.red .label{color:hsl(351,100%,96%)}
-.tag{display:inline-block;background:var(--yellow);color:hsl(40,90%,12%);font-size:var(--s);font-weight:800;line-height:1.25;padding:4px 10px;border-radius:6px}
-.tag:empty{display:none}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:var(--m)}
-.brand img{width:32px;height:32px;border-radius:8px}
-.phone{display:block;border-radius:13.5% / 6.4%;box-shadow:0 16px 36px hsla(184,60%,8%,.3)}
-.push{margin-top:auto}.mid{align-self:center}
-.card{background:#fff;border-radius:14px;padding:18px 20px}
-/* cover */
-.bignum{font-size:var(--huge);line-height:.9;font-weight:800;letter-spacing:-.06em;color:var(--mint)}
-.cover .phone{position:absolute;width:300px;right:-18px;top:560px;transform:rotate(-5deg)}
-/* tools */
-.tools{flex:1;display:flex;flex-direction:column;gap:12px;margin-top:22px}
-.tool{flex:1;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;background:#fff;border-radius:14px;padding:0 20px}
-.tool p{color:var(--ink2);line-height:1.3;margin-top:4px}
-.ico{width:48px;height:48px;border-radius:12px;background:var(--teal1);display:grid;place-items:center;color:var(--teal7)}
-.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.who li{background:#fff;border-radius:8px;padding:8px 14px;font-weight:700}
-/* statement rows */
-.rows{margin-top:8px}
-.rows li{position:relative;padding:20px 0 20px 44px;font-size:var(--l);font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.rows li+li{border-top:2px solid hsla(184,45%,10%,.1)}
-.rows li:before{content:"";position:absolute;left:4px;top:27px;width:20px;height:10px;border-left:4px solid var(--teal7);border-bottom:4px solid var(--teal7);transform:rotate(-45deg)}
-.rows.fill{flex:1;display:flex;flex-direction:column;margin-top:14px}
-.rows.fill li{flex:1;display:flex;align-items:center;padding-top:0;padding-bottom:0}
-.rows.fill li:before{top:50%;margin-top:-9px}
-.rows.no li:before{border:0;left:2px;width:24px;height:24px;margin-top:-12px;transform:none;color:var(--red);background:linear-gradient(45deg,transparent 41%,currentColor 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,currentColor 41% 59%,transparent 59%)}
-.mega{font-size:var(--huge);line-height:.9;letter-spacing:-.06em;color:var(--teal7)}
-/* pay */
-.red .bignum{color:#fff}
-.pay{display:grid;gap:12px;margin-top:24px}
-.pay .card{color:var(--ink)}
-.pay b{display:block;font-size:var(--xxl);letter-spacing:-.03em;line-height:1.1;color:var(--red)}
-.pay p{color:var(--ink2);line-height:1.3;margin-top:2px}
-.opts li{background:hsla(0,0%,100%,.14);border-radius:12px;padding:14px 16px;font-weight:700}.opts li+li{margin-top:10px}
-/* commission bars */
-.vbars{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;margin-top:auto}
-.vbars b{display:block;font-size:var(--xxl);line-height:1.1;letter-spacing:-.03em}
-.vbars i{display:block;margin-top:8px;border-radius:12px 12px 0 0;background:var(--ink)}
-.vbars span{display:block;margin-top:10px;min-height:42px;font-size:var(--s);font-weight:800;line-height:1.35}
-/* free allowance */
-.free{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.free div{background:#fff;border-radius:14px;padding:18px 8px 14px;text-align:center}
-.free b{display:block;font-size:var(--huge);line-height:.9;letter-spacing:-.06em}
-.free span{display:block;margin-top:8px;font-size:var(--s);font-weight:800}
-/* campaign details */
-.rowcards{flex:1;display:flex;flex-direction:column;gap:12px;margin-top:22px}
-.rowcards .card{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 22px}
-.v{font-size:var(--l);font-weight:800;line-height:1.2;letter-spacing:-.015em;margin-top:6px}
-.rowcards .tag{margin-top:10px}
-/* what to film */
-.film{display:flex;gap:18px;align-items:center}
-.frame{position:relative;flex:none;width:200px;height:356px;border:5px solid var(--ink);border-radius:24px;background:#fff;overflow:hidden}
-.safe{position:absolute;left:0;right:0;bottom:0;height:92px;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(-45deg,hsla(351,70%,45%,.2) 0 7px,transparent 7px 14px)}
-.safe span{font-size:var(--s);font-weight:800;line-height:1.2;padding:0 14px}
-.specs{flex:1}.specs li{background:#fff;border-radius:10px;padding:12px 14px;font-weight:800;line-height:1.2}.specs li+li{margin-top:10px}
-/* angles */
-.angle{padding:0}
-.angle .top{padding:40px 28px 30px;color:#fff;background:var(--teal7)}
-.a2 .top{background:var(--red)}.a3 .top{background:var(--teal9)}
-.n{font-weight:800;margin-bottom:8px}
-.why{margin-top:14px}
-.say{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 28px 24px}
-.quote{margin-top:10px;font-size:var(--xxl);line-height:1.1;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
-.quote:before{content:"\201C";color:var(--red)}
-.cq{margin-left:-.1em}
-.steps{counter-reset:s;margin-top:22px}
-.steps li{counter-increment:s;position:relative;padding-left:44px;font-size:var(--l);font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.steps li+li{margin-top:18px}
-.steps li:before{content:counter(s);position:absolute;left:0;top:-7px;font-size:var(--xl);font-weight:800;line-height:1.2;color:var(--red)}
-/* examples */
-.exbig{display:block;width:228px;height:405px;object-fit:cover;border-radius:14px;margin:20px auto 0}
-.beats{margin-top:8px}
-.beats li{position:relative;padding-left:22px;font-weight:600;line-height:1.35}.beats li+li{margin-top:6px}
-.beats li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--mint)}
-.watch{align-self:flex-start;margin-top:18px;color:var(--mint);font-weight:800;text-underline-offset:4px}
-.fmt{display:grid;grid-template-columns:116px 1fr;gap:18px;align-items:center;color:inherit;text-decoration:none}
-.fmt+.fmt{margin-top:14px}
-.fmt img{display:block;width:116px;height:196px;object-fit:cover;border-radius:12px}
-.fmt .h{display:block;margin-top:4px;color:var(--mint);font-weight:800;text-decoration:underline;text-underline-offset:4px}
-/* goals */
-.tick li{position:relative;padding-left:34px;font-size:var(--l);font-weight:600;line-height:1.25;letter-spacing:-.01em}.tick li+li{margin-top:14px}
-.tick li:before{content:"";position:absolute;left:3px;top:8px;width:17px;height:9px;border-left:3.5px solid var(--teal7);border-bottom:3.5px solid var(--teal7);transform:rotate(-45deg)}
-.goalc{padding:24px 22px}
-.yours{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:14px;background:var(--red);color:#fff}.yours .label{color:hsl(351,100%,96%)}
-.goal{margin-top:12px;font-size:var(--xl);font-weight:800;line-height:1.14;letter-spacing:-.03em}
-/* timeline */
-.tl{flex:1;display:flex;flex-direction:column;margin-top:28px}
-.tl li{position:relative;flex:1;padding-left:58px}
-.tl li:before{content:attr(data-n);position:absolute;left:0;top:-5px;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--teal9);font-weight:800;display:grid;place-items:center;z-index:1}
-.tl li:not(:last-child):after{content:"";position:absolute;left:18.5px;top:35px;bottom:5px;width:3px;background:hsl(182,40%,30%)}
-.tl p{color:hsl(176,30%,86%);margin-top:2px}.tl .tag{margin-top:8px}
-/* last page */
-.golink{align-self:flex-start;margin-top:22px;color:#fff;font-size:var(--xl);font-weight:800;letter-spacing:-.03em;text-underline-offset:6px}
-@media screen and (max-width:400px){section:not(.angle){padding-left:20px;padding-right:20px}.angle .top,.say{padding-left:20px;padding-right:20px}}
-.sub{color:var(--ink2);line-height:1.3;margin-top:4px}
-.rows.tight li{font-size:22px}
-.four{margin-top:26px}.four .t{font-size:var(--s);font-weight:800;margin:0;color:var(--mint)}.four li p:last-child{line-height:1.35}
-.say.two .quote{font-size:30px;line-height:1.14}.say.two .alt{margin-top:26px;padding-top:26px;border-top:2px solid hsla(184,45%,10%,.1)}
-.steps.go li:before{color:#fff}.steps.go li{font-size:20px}.steps.go li+li{margin-top:14px}
-.shots{margin-top:14px}.shots li{font-size:20px}.shots li+li{margin-top:12px}.shots li:before{font-size:26px;top:-4px}
-.script{flex:1;display:flex;flex-direction:column;gap:12px;margin-top:20px}.script .card{flex:auto;display:flex;flex-direction:column;justify-content:center}.script .card p+p{font-size:20px;font-weight:700;line-height:1.3;margin-top:6px}
-.ph{position:relative;border:5px solid #111;border-radius:22px;overflow:hidden;background:hsl(34,29%,94%);flex:none}.ph img{display:block;width:100%}
-.ph.push{margin-top:auto}.covimg{position:absolute;width:380px;right:-58px;top:526px}
-.ph.strip:after{content:"";position:absolute;left:0;right:0;top:8%;height:1.9%;background:hsl(34,29%,94%)}
-.pair{display:flex;gap:10px;margin-left:-12px;margin-right:-12px}.pair figcaption{margin-top:10px;text-align:center;font-size:var(--s);font-weight:800;line-height:1.25}
-.steps.mini{margin-top:18px}.steps.mini li{font-size:20px}.steps.mini li+li{margin-top:12px}.steps.mini li:before{font-size:26px;top:-4px}
-@page{size:432px 864px;margin:0}
-@media print{body{background:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}section{width:432px;height:864px;break-after:page;break-inside:avoid}section:last-of-type{break-after:auto}.phone{box-shadow:none}}
-
-/* v3: 13 pages, about 15 to 20% more on each page */
-.v3 h2{font-size:30px}.v3 h3{font-size:19px}
-.v3 .q2{margin-top:8px}.v3 .q2 li{font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.02em}.v3 .q2 li+li{margin-top:10px;padding-top:10px;border-top:2px solid hsla(184,45%,10%,.1)}
-.v3.angle .top{padding:32px 28px 20px}.v3.angle .why{margin-top:8px;font-size:16px;line-height:1.35}.v3.angle .n{margin-bottom:4px}
-.v3 .body{flex:1;display:flex;flex-direction:column;padding:18px 28px 24px}
-.v3 .steps.mini{margin-top:10px}.v3 .steps.mini li{font-size:17px;padding-left:32px}.v3 .steps.mini li+li{margin-top:7px}.v3 .steps.mini li:before{font-size:20px;top:-1px}
-.v3 .pair{margin:auto 0 0;padding-top:12px;justify-content:center;gap:16px}.v3 .pair .ph{width:160px;height:262px;border-width:4px;border-radius:18px}.v3 .pair figcaption{margin-top:6px}
-.money{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--red);color:#fff;border-radius:14px;padding:16px 20px;margin-top:16px}
-.money>b{font-size:64px;line-height:1;letter-spacing:-.05em}.money p{font-weight:700;line-height:1.25}
-.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two2 .card{padding:12px 16px}.two2 b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.03em;color:var(--red)}.two2 p{font-size:var(--s);line-height:1.3;color:var(--ink2);margin-top:2px}
-.facts{flex:1;display:flex;flex-direction:column;margin-top:14px}.facts li{flex:1;display:flex;flex-direction:column;justify-content:center}.facts li+li{border-top:2px solid hsla(184,45%,10%,.1)}.facts .v{font-size:20px;margin-top:2px}.facts .sub{font-size:16px;margin-top:1px}
-.v3 .tools{gap:8px;margin-top:10px}.v3 .tool{padding:0 16px;gap:14px;grid-template-columns:42px 1fr}.v3 .ico{width:42px;height:42px}.v3 .tool p{font-size:16px;margin-top:1px}
-.v3 .who li{font-size:var(--s);padding:6px 11px}.v3 .who{gap:6px;margin-top:8px}
-.v3 .free{gap:8px;margin-top:8px}.v3 .free div{padding:10px 6px}.v3 .free b{font-size:44px}.v3 .free span{margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips li{background:#fff;border-radius:8px;padding:7px 12px;font-size:var(--s);font-weight:800}
-.parts{flex:1;display:flex;flex-direction:column;gap:8px;margin-top:10px}.parts li{flex:1;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--teal9);color:#fff;border-radius:14px;padding:0 16px}.parts .t{font-size:var(--s);font-weight:800;line-height:1.25;color:var(--mint)}.parts p{font-size:16px;line-height:1.3;color:hsl(176,30%,86%)}
-.v3 .script{flex:none;gap:8px;margin-top:12px}.v3 .script .card{padding:10px 16px}.v3 .script .card p+p{font-size:16px;margin-top:1px}
-.v3 .exrow{display:grid;grid-template-columns:122px 1fr;gap:16px;align-items:center;margin-top:auto;background:var(--teal9);color:#fff;border-radius:14px;padding:14px}
-.exrow img{display:block;width:122px;height:212px;object-fit:cover;border-radius:10px}.exrow .label,.exrow .small{color:hsl(176,30%,82%)}.exrow .beats{margin-top:6px}.exrow .beats li{font-size:16px;line-height:1.25}.exrow .beats li+li{margin-top:3px}.exrow .watch{display:inline-block;margin-top:6px}
-.rules{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:0}.rules .card{flex:auto;padding:14px 20px;display:flex;flex-direction:column;justify-content:center}.rules h2{font-size:30px}.rules ul{margin-top:6px}.rules li{position:relative;padding-left:26px;font-weight:600;font-size:17px;line-height:1.3}.rules li+li{margin-top:6px}
-.rules li:before{content:"";position:absolute;left:2px;top:5px;width:13px;height:7px;border-left:3px solid var(--teal7);border-bottom:3px solid var(--teal7);transform:rotate(-45deg)}
-.rules .no li:before{border:0;left:0;top:4px;width:15px;height:15px;transform:none;color:var(--red);background:linear-gradient(45deg,transparent 41%,currentColor 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,currentColor 41% 59%,transparent 59%)}
-.last{padding:0}.last .up{flex:1;display:flex;flex-direction:column;padding:36px 28px 18px}.last .tl{margin-top:22px}.last .tl p{font-size:16px;margin-top:0}
-.last .down{background:var(--red);color:#fff;padding:26px 28px 32px}.last .down .golink{display:inline-block;margin-top:8px;font-size:30px}.last .down .steps{margin-top:16px}.last .down .steps li{font-size:18px;padding-left:32px}.last .down .steps li+li{margin-top:8px}.last .down .steps li:before{font-size:20px;top:0;color:#fff}
-
-/* v4: Ivan's 9 ideas grouped into 3 angles (30 Dec) */
-.ideas{flex:1;display:flex;flex-direction:column}.ideas li{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0}.ideas li+li{border-top:2px solid hsla(184,45%,10%,.1)}
-.ideas .q{font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-top:4px;text-wrap:balance}.ideas .do{font-size:16px;line-height:1.3;color:var(--ink2);margin-top:6px}.ideas .do b{color:var(--ink)}
-.ideas .label{letter-spacing:.01em;text-transform:none;color:var(--teal7)}
-.v3.angle .top{padding-top:36px}.v3 .body.ib{padding:8px 28px 20px}
-.exs{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:14px}.exs .fmt+.fmt{margin-top:0}.exs .fmt{grid-template-columns:132px 1fr}.exs .fmt img{width:132px;height:216px}.exs.two .fmt{grid-template-columns:176px 1fr}.exs.two .fmt img{width:176px;height:306px}
-.exs h3{font-size:20px}.exs .c{font-size:16px;line-height:1.3;margin-top:4px;color:hsl(176,30%,86%)}.exs .h{font-size:var(--s)}
-</style>
-<style>
-html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{background:var(--sand)}
-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;height:56px;padding:0 max(20px,calc((100vw - 1080px)/2));background:var(--teal9);color:#fff}
-nav a{color:inherit;text-decoration:none;font-weight:700;font-size:15px}nav .home{display:flex;align-items:center;gap:8px;font-weight:800}nav .home img{width:26px;height:26px;border-radius:7px}
-nav div{display:flex;gap:24px}nav div a:hover{color:var(--mint)}
-a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-section,section:not(.angle){max-width:none;min-height:0;padding:64px max(20px,calc((100vw - 1080px)/2))}
-.angle{padding:0}.v3.angle .top{padding:48px max(20px,calc((100vw - 1080px)/2)) 32px}.v3 .body.ib{padding:16px max(20px,calc((100vw - 1080px)/2)) 56px}
-.cover .brand{display:none}
-.covimg{position:static;align-self:center;width:min(340px,86%);margin:32px 0 -120px}
-.v3 .pair{margin:28px 0 0;padding:0}
-.ideas li{padding:20px 0}
-.exs{gap:20px;justify-content:flex-start;margin-top:24px}
-.v3.last,.last{padding:0}.last .up{padding:64px max(20px,calc((100vw - 1080px)/2)) 40px}.last .down{padding:48px max(20px,calc((100vw - 1080px)/2)) 64px}
-.tl li:not(:last-child){padding-bottom:26px}
-.parts li{padding:16px}.tool,.v3 .tool{padding:14px 16px}.facts li{padding:16px 0}
-@media(max-width:619px){nav div a:not(:nth-child(3)):not(:nth-child(5)){display:none}}
-@media(max-width:400px){.v3 .pair .ph{width:146px;height:240px}.exs.two .fmt{grid-template-columns:140px 1fr}.exs.two .fmt img{width:140px;height:244px}.money>b{font-size:54px}}
-@media(min-width:1000px){
-section,section:not(.angle){padding-top:88px;padding-bottom:88px}
-h1{font-size:56px}h2,.v3 h2{font-size:40px}.rules h2{font-size:28px}
-.cover{display:block;min-height:600px;padding-top:80px!important}.cover h1,.cover .lead,.cover [data-hero]{max-width:560px}
-.covimg{position:absolute;width:420px;right:max(20px,calc((100vw - 1080px)/2));top:72px;margin:0}
-#earn{display:grid;grid-template-columns:1fr 1fr;gap:16px}#earn h2,#earn .facts{grid-column:1/-1}#earn .money,#earn .two2{margin-top:12px}#earn .two2 .card{display:flex;flex-direction:column;justify-content:center}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}.facts li{justify-content:flex-start;border-top:2px solid hsla(184,45%,10%,.14)}.facts li+li{border-top-color:hsla(184,45%,10%,.14)}
-.v3 .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.v3 .tool{grid-template-columns:1fr;gap:12px;padding:20px;align-content:start}
-.v3 .free{max-width:560px}
-.v3 .steps.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.v3 .steps.mini li+li{margin-top:0}
-.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.parts li{grid-template-columns:1fr;align-content:start;gap:10px;padding:22px 20px}
-#angle-1 .body{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center;padding-top:40px}
-#angle-1 .pair .ph,#script .pair .ph{width:210px;height:380px}#angle-1 .pair,#script .pair{margin:0}
-#angle-2 .ideas{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}#angle-2 .ideas li:nth-child(2){border-top:0}
-#angle-3 .ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}#angle-3 .ideas li+li{border-top:0}
-.ideas li{justify-content:flex-start;padding:28px 0}.ideas .q{font-size:24px}
-.exs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}.exs.two{grid-template-columns:1fr 1fr}
-.exs .fmt,#formats .fmt{grid-template-columns:150px 1fr;gap:20px}.exs .fmt img,#formats .fmt img{width:150px;height:260px}.exs.two .fmt{grid-template-columns:220px 1fr;gap:28px}.exs.two .fmt img{width:220px;height:380px}
-#script{display:grid;grid-template-columns:1fr auto;column-gap:64px}#script h2,#script .lead{grid-column:1}#script .script{grid-column:1}#script .pair{grid-column:2;grid-row:1/span 3;align-self:center}
-#formats>div{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.fmt+.fmt{margin-top:0}#formats .push{margin-top:28px}#formats h3{font-size:20px}
-.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rules .card{justify-content:flex-start;padding:26px 24px}
-.last .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:32px}.tl li,.tl li:not(:last-child){padding:56px 0 0}.tl li:not(:last-child):after{left:40px;right:-24px;top:14px;bottom:auto;width:auto;height:3px}
-.last .down .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.last .down .steps li+li{margin-top:0}
-}
-</style>
-</head>
-<body>
-<nav><a class="home" href="#top"><img src="assets/ub-logo-mark.png" alt="">ugcbreakouts.com</a><div><a href="#earn">Pay</a><a href="#film">What to film</a><a href="#angle-1">Angles</a><a href="#rules">Rules</a><a href="#start">Start</a></div></nav>
-<main>
-<section id="top" class="dark cover">
-  <div class="brand"><img src="assets/ub-logo-mark.png" alt=""><span>ugcbreakouts.com</span></div>
-  <h1 style="margin-top:32px">Make videos for creators like you. Get paid for it.</h1>
-  <p class="lead">Creator brief for our Trybe campaign</p>
-  <div data-hero style="margin-top:30px"></div>
-  <img class="covimg" src="assets/live-cover.png" alt="Lip oil search on ugcbreakouts.com">
-</section>
-
-<section id="earn" class="v3">
-  <h2>The job, and what you earn</h2>
-  <div class="money"><b>50%</b><p>of your referral's first paid month, up to $62 per customer</p></div>
-  <div class="two2"><div class="card"><b>$24.50</b><p>when they pay monthly for Creator ($49)</p></div><div class="card"><b>$62</b><p>when they pay monthly for Pro ($124)</p></div></div>
-  <ul class="facts">
-    <li><p class="label">Where it runs</p><p class="v">Meta and TikTok</p><p class="sub">Every video we approve goes into a paid ad test. We pay for all of the ad budget.</p></li>
-    <li><p class="label">What to send</p><p class="v" data-text="videos"></p><p class="sub">Vertical, 30 to 90 seconds, filmed on your phone</p></li>
-    <li><p class="label">What it's about</p><p class="v">Pick 1 of the 3 angles below</p><p class="sub">Each one has hooks, what to show and examples</p></li>
-    <li><p class="label">How to send it</p><p class="v">Upload in Trybe</p><p class="sub">You're paid monthly, through Trybe</p></li>
-  </ul>
-</section>
-
-<section id="about" class="v3">
-  <h2>What is ugcbreakouts.com?</h2>
-  <p class="big" style="margin-top:8px;font-size:20px">A toolbox for UGC creators.</p>
-  <p class="label" style="margin-top:18px">Who you're making it for</p>
-  <ul class="who"><li>New UGC creators</li><li>Working UGC creators</li><li>TikTok Shop affiliates</li></ul>
-  <p class="label" style="margin-top:20px">The tools</p>
-  <div class="tools"><div class="tool"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg></div><div><h3>Top Breakouts</h3><p>Videos that beat their creator's usual views</p></div></div><div class="tool"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></div><div><h3>Script Writer</h3><p>Scripts that sound like you</p></div></div><div class="tool"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9.5 12h6M9.5 16h6"/></svg></div><div><h3>Brief Buddy</h3><p>Turns a brand's brief into a script</p></div></div><div class="tool"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5M12 8v4l3 2"/></svg></div><div><h3>TikTok Profile Rewind</h3><p>Patterns in your best videos</p></div></div></div>
-  <p class="label" style="margin-top:20px">Free to start, no card</p>
-  <div class="free"><div><b>3</b><span>searches</span></div><div><b>3</b><span>analyses</span></div><div><b>3</b><span>scripts</span></div></div>
-  <p class="small" style="margin-top:12px">Not for them? <b>Money back</b> on their latest payment.</p>
-</section>
-
-<section id="film" class="v3">
-  <h2>What to film</h2>
-  <p class="big" style="margin-top:8px;font-size:20px">Hook + demo. One angle per video.</p>
-  <ul class="chips"><li>Vertical 9:16</li><li>30 to 90 seconds</li><li>Filmed on your phone</li></ul>
-  <p class="label" style="margin-top:20px">Shots to get</p>
-  <ol class="steps mini"><li>You, talking to camera</li><li>Your screen, recorded while you use the app</li><li>You at work: typing, filming or setting up</li></ol>
-  <p class="label" style="margin-top:22px">Your video in 4 parts</p>
-  <ol class="parts">
-    <li><p class="t">First 5 seconds</p><div><h3>Hook</h3><p>Say it to camera. Put the same words on screen.</p></div></li>
-    <li><p class="t">Next 5 seconds</p><div><h3>Problem</h3><p>What was hard for you before?</p></div></li>
-    <li><p class="t">The middle</p><div><h3>Demo</h3><p>Use a product you make videos for. Show the result, not just the home screen.</p></div></li>
-    <li><p class="t">Last 5 seconds</p><div><h3>Close</h3><p>"It's ugcbreakouts.com, and it's free to start."</p></div></li>
-  </ol>
-</section>
-
-<section id="angle-1" class="angle v3 ">
-  <div class="top"><p class="n">Angle 1</p><h2>Make more money</h2><p class="why">Film what already works, and show brands the proof.</p></div>
-  <div class="body ib"><ul class="ideas"><li><p class="label">Start from a proven breakout</p><p class="q">"Stop guessing what to film. Start from what already broke out."</p><p class="do"><b>Show:</b> search a product you make videos for, then point at a breakout's views and score.</p></li><li><p class="label">Pitch brands with proof</p><p class="q">"Want more brand deals? Show the brand what already works in their niche."</p><p class="do"><b>Show:</b> search the brand's niche, then show the breakout you'd pitch from.</p></li></ul><div class="pair"><figure><div class="ph "><img src="assets/live-results.png" alt=""></div><figcaption>Find what broke out</figcaption></figure><figure><div class="ph strip"><img src="assets/live-why.png" alt=""></div><figcaption>See why it worked</figcaption></figure></div></div>
-</section>
-
-<section id="examples-1" class="dark v3 examples">
-  <h2>Examples for angle 1</h2>
-  <p class="lead">Copy the format, not the words. Tap one to watch.</p>
-  <div class="exs two"><a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@beckett_cj/video/7718080686686473486"><img loading="lazy" src="assets/ex-beckett_cj.jpg" alt=""><div><h3>Start from a proven breakout</h3><p class="c">Says who it's for in the first line</p><span class="h">@beckett_cj</span></div></a><a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@kaylayaps_/video/7721558563201518878"><img loading="lazy" src="assets/ex-kaylayaps_.jpg" alt=""><div><h3>Pitch brands with proof</h3><p class="c">A quick list, one brand at a time</p><span class="h">@kaylayaps_</span></div></a></div>
-</section>
-
-<section id="angle-2" class="angle v3 a2">
-  <div class="top"><p class="n">Angle 2</p><h2>Save time</h2><p class="why">Less planning, more time to film.</p></div>
-  <div class="body ib"><ul class="ideas"><li><p class="label">Stop scrolling for hours</p><p class="q">"I used to scroll for hours for inspo. Now I search once."</p><p class="do"><b>Show:</b> one search, and what comes up.</p></li><li><p class="label">Get unstuck on your script</p><p class="q">"I stopped staring at a blank page before filming."</p><p class="do"><b>Show:</b> type in your product, then the script it writes.</p></li><li><p class="label">Read it off the teleprompter</p><p class="q">"My script and my teleprompter are in the same app now."</p><p class="do"><b>Show:</b> tap Practice full screen and read a line.</p></li><li><p class="label">Turn a brand brief into a script</p><p class="q">"Long brand briefs used to scare me. Now I paste them in."</p><p class="do"><b>Show:</b> paste a brief, then the must-says it finds. Blur the brand if it's a real one.</p></li></ul></div>
-</section>
-
-<section id="examples-2" class="dark v3 examples">
-  <h2>Examples for angle 2</h2>
-  <p class="lead">Copy the format, not the words. Tap one to watch.</p>
-  <div class="exs "><a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@statusphere/video/7721392993718029581"><img loading="lazy" src="assets/ex-statusphere.jpg" alt=""><div><h3>Stop scrolling for hours</h3><p class="c">Five ideas, one after the other</p><span class="h">@statusphere</span></div></a><a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@samdespo/video/7711838822690016533"><img loading="lazy" src="assets/ex-samdespo.jpg" alt=""><div><h3>Get unstuck on your script</h3><p class="c">Goes through the steps in order</p><span class="h">@samdespo</span></div></a><a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@heyjenmoon/video/7694731980029644045"><img loading="lazy" src="assets/ex-heyjenmoon.jpg" alt=""><div><h3>Turn a brand brief into a script</h3><p class="c">Walks through a made-up brief, part by part</p><span class="h">@heyjenmoon</span></div></a></div>
-</section>
-
-<section id="script" class="v3">
-  <h2>Sample script for angle 2</h2>
-  <p class="lead" style="margin-top:8px;font-size:16px">A starting point. Change it to what's true for you.</p>
-  <div class="script">
-    <div class="card"><p class="label">Hook</p><p>"I stopped staring at a blank page before filming."</p></div>
-    <div class="card"><p class="label">Problem</p><p>"I'd know the product, but not what to say first."</p></div>
-    <div class="card"><p class="label">Demo</p><p>"I type in my product, pick a length and a style, and it gives me the hook, what to say and what to film. Then I read it off the teleprompter."</p></div>
-    <div class="card"><p class="label">Close</p><p>"It's ugcbreakouts.com, and it's free to start."</p></div>
-  </div>
-  <div class="pair"><figure><div class="ph "><img src="assets/live-script.png" alt=""></div><figcaption>Script Writer</figcaption></figure><figure><div class="ph "><img src="assets/live-bb-check.png" alt=""></div><figcaption>Brief Buddy</figcaption></figure></div>
-</section>
-
-<section id="angle-3" class="angle v3 a3">
-  <div class="top"><p class="n">Angle 3</p><h2>Grow your following</h2><p class="why">Learn why videos work, then repeat it.</p></div>
-  <div class="body ib"><ul class="ideas"><li><p class="label">See why a breakout worked</p><p class="q">"Views tell you a video worked. This tells you why."</p><p class="do"><b>Show:</b> open a breakout's analysis and read out one reason it worked.</p></li><li><p class="label">Stop your videos from flopping</p><p class="q">"If your videos keep flopping, start from one that didn't."</p><p class="do"><b>Show:</b> pick a breakout, then tap Make a script with this.</p></li><li><p class="label">Find your own breakouts</p><p class="q">"Your next hit might already be on your page."</p><p class="do"><b>Show:</b> open TikTok Profile Rewind and the patterns in your best videos.</p></li></ul></div>
-</section>
-
-<section id="examples-3" class="dark v3 examples">
-  <h2>Examples for angle 3</h2>
-  <p class="lead">Copy the format, not the words. Tap one to watch.</p>
-  <div class="exs two"><a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@lifeofpayy/video/7721472037801168158"><img loading="lazy" src="assets/ex-lifeofpayy.jpg" alt=""><div><h3>See why a breakout worked</h3><p class="c">Plays a video and names why each line works</p><span class="h">@lifeofpayy</span></div></a><a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@viralityadam1/video/7719213820706639126"><img loading="lazy" src="assets/ex-viralityadam1.jpg" alt=""><div><h3>Find your own breakouts</h3><p class="c">Puts two videos side by side, then shows the fix in an app</p><span class="h">@viralityadam1</span></div></a></div>
-</section>
-
-<section id="formats" class="dark">
-  <h2>Three more formats</h2>
-  <p class="lead">These fit any angle. Keep yours under 90&nbsp;seconds. Tap one to watch.</p>
-  <div style="margin-top:24px">
-    <a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@nathantriskapro/video/7575279619985755406"><img loading="lazy" src="assets/ex-nathantriskapro.jpg" alt="" style="object-position:50% 25%"><div><h3>The app tour</h3><span class="h">@nathantriskapro</span></div></a>
-    <a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@ugc.madeline/video/7695576246998011149"><img loading="lazy" src="assets/ex-ugc.madeline.jpg" alt="" style="object-position:50% 8%"><div><h3>The held-back name</h3><span class="h">@ugc.madeline</span></div></a>
-    <a target="_blank" rel="noopener" class="fmt" href="https://www.tiktok.com/@aplussocials/video/7580820296052051231"><img loading="lazy" src="assets/ex-aplussocials.jpg" alt="" style="object-position:50% 70%"><div><h3>The list</h3><span class="h">@aplussocials</span></div></a>
-  </div>
-  <p class="small push">All three are TikTok videos about other apps.</p>
-</section>
-
-<section id="rules" class="v3"><div class="rules">
-  <div class="card"><h2 style="color:var(--teal7)">Do</h2><ul><li><span>Say <b>"ugcbreakouts.com"</b> out loud, in full</span></li><li><span>Show it on screen once</span></li><li><span>Say it's <b>free to start</b></span></li><li><span>Show the app <b>slow enough to read</b></span></li><li><span>Make the hook sound like you</span></li><li><span>Only say what's <b>true for you</b></span></li></ul></div>
-  <div class="card no"><h2 style="color:var(--red)">Don't</h2><ul><li><span><b>Promise earnings or results</b></span></li><li><span>Use a pitch-deck tone. Show it like you'd show a friend.</span></li><li><span>Use holiday props, dates or copyrighted music</span></li></ul><p style="margin-top:10px;font-size:16px">Posting it on your own account too? Add <b>#ad</b>.</p></div>
-  <div class="card no"><h2 style="color:var(--red)">Cut before you upload</h2><ul><li><span>Signing up and logging in</span></li><li><span>Loading screens</span></li><li><span>Big title text over your face</span></li><li><span>Long stretches with only the app on screen</span></li></ul></div>
-</div></section>
-
-<section id="start" class="dark v3 last">
-  <div class="up"><h2>What happens after you film</h2>
-  <ol class="tl">
-    <li data-n="1"><h3>Submit</h3><p>Upload in Trybe</p></li>
-    <li data-n="2"><h3>Revisions</h3><p>If it needs changes, you get notes within 24 hours</p></li>
-    <li data-n="3"><h3>Loaded as an ad</h3><p><span data-platforms></span>. We tell you when it's live.</p></li>
-    <li data-n="4"><h3>Budget goes to work</h3><p>The ad platform splits our budget</p></li>
-    <li data-n="5"><h3>Make another</h3><p>Try a new hook or angle</p></li>
-  </ol></div>
-  <div class="down"><h2>Start here. It's free.</h2><a class="golink" href="https://ugcbreakouts.com">ugcbreakouts.com</a>
-  <ol class="steps go"><li>Sign up, no card needed.</li><li>Run one of your own products through it.</li><li>Film your videos and upload them in Trybe.</li></ol>
-  <p style="margin-top:16px"><b>Questions?</b> Message us in Trybe chat.</p></div>
-</section>
-</main>
-<script>
-(()=>{const B=BRIEF,$=(s,f)=>document.querySelectorAll(s).forEach(f),c=PAY[B.pay];
-const tag=x=>`<span class="tag">TO CONFIRM: ${x}</span>`;
-$('[data-hero]',e=>e.innerHTML=c?`<div class="bignum">${c.big}</div><p class="big" style="margin-top:12px">${c.line}</p>`:`<p style="font-size:var(--xl);font-weight:800;line-height:1.15;color:var(--mint);margin-bottom:12px">What you earn</p>${tag('pay terms')}<p class="small" style="margin-top:12px">Three options on page 5.</p>`);
-$('[data-paypage]',e=>e.innerHTML=c?`<div class="bignum">${c.big}</div><p class="big" style="margin-top:12px">${c.line}</p><div class="pay">${c.cards.map(([a,b])=>`<div class="card"><b>${a}</b><p>${b}</p></div>`).join('')}</div>`:`${tag('pay terms')}<p style="margin-top:18px">One of these will go here:</p><ul class="opts" style="margin-top:14px">${OPTIONS.map(o=>`<li>${o}</li>`).join('')}</ul>`);
-$('[data-barpage]',e=>{if(!c||!c.bar)e.remove()});
-$('[data-bars]',e=>e.innerHTML=`<div><b style="color:var(--red)">${c.big}</b><i style="height:440px;background:var(--red)"></i><span>Our commission</span></div><div><b>24%</b><i style="height:${Math.round(440*24.16/c.bar)}px"></i><span>Average affiliate commission</span></div>`);
-$('[data-goal]',e=>e.innerHTML=c?c.goal:'Get paid for your videos. '+tag('pay terms'));
-$('[data-platforms]',e=>e.textContent=B.platforms.name);
-$('[data-text]',e=>e.textContent=B[e.dataset.text].text);
-$('[data-check]',e=>{const t=B[e.dataset.check].check;t?e.textContent='TO CONFIRM: '+t:e.remove()});
-const w=document.createTreeWalker(document.body,4);while(w.nextNode()){const n=w.currentNode;if(!/SCRIPT|STYLE/.test(n.parentElement.tagName))n.textContent=n.textContent.replace(/'/g,'\u2019').replace(/(^|[\s(])"/g,'$1\u201C').replace(/"/g,'\u201D')}
-})();
-</script>
-</body>
-</html>
+section{padding:120px 28px}.n{max-width:980px;margin:0 auto}h2{font-size:clamp(28px,3vw,40px)}.lead{margin-top:14px;color:var(--ink2);font-size:var(--l);line-height:1.4;max-width:32em}.sub{color:var(--ink2);margin-top:4px}
+.white{background:#fff}.dark{background:var(--teal9);color:#fff}.dark .lead,.dark .sub{color:var(--pale)}
+.hero{background:radial-gradient(90% 120% at 100% 0,hsl(182,64%,22%),var(--teal9) 45%,var(--deep));color:#fff;padding:26px 28px 0;overflow:hidden}
+.bar{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}.bar div{display:flex;gap:26px}.bar div a{text-decoration:none;font-weight:700;font-size:var(--s)}.bar div a:hover{color:var(--mint)}
+.hc{text-align:center;max-width:760px;margin:72px auto 0}.hc .kick{color:var(--pale);font-weight:700;margin-bottom:16px}.hero .lead{color:var(--pale);margin:20px auto 32px}.hero .lead b{color:var(--mint)}
+.fan{display:flex;justify-content:center;margin:64px auto -70px}.fan div{width:248px;flex:none;aspect-ratio:9/15;border-radius:28px;overflow:hidden;background:hsl(20,30%,95%);box-shadow:0 30px 60px -16px hsla(184,90%,3%,.7);animation:up .9s var(--ease) both}.fan video{width:100%;height:100%;object-fit:cover}.fan div:nth-child(1){transform:translate(var(--dx,26px),34px) rotate(-7deg)}.fan div:nth-child(2){z-index:2;animation-delay:.1s}.fan div:nth-child(3){transform:translate(calc(var(--dx,26px)*-1),34px) rotate(7deg);animation-delay:.2s}@keyframes up{from{opacity:0;transform:translateY(90px)}}
+.mint{background:var(--mint);padding-top:96px;padding-bottom:96px}.earn{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}.big{font-size:132px;line-height:.95;font-weight:800;letter-spacing:-.06em;margin-top:20px}.earn .lead{color:var(--ink);font-weight:700}.cards{display:grid;gap:14px}.cards div{background:#fff;border-radius:20px;padding:24px 28px}.cards b{display:block;font-size:44px;line-height:1.05;letter-spacing:-.04em}.cards p{color:var(--ink2)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}.facts .lab{color:var(--teal7)}.facts h3{margin:6px 0}.facts p:last-child{color:var(--ink2)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}.tools li{background:#fff;border-radius:20px;padding:26px 22px}.tools p{color:var(--ink2);margin-top:6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.chips li{background:#fff;border-radius:12px;padding:11px 16px;font-weight:800}.dark .chips li{background:hsla(176,60%,85%,.12)}.chips b{color:var(--red);font-size:var(--l);margin-right:4px}.meta .sub{margin-top:14px}.gap{margin-top:52px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:18px;counter-reset:s}.shots li{counter-increment:s;font-weight:700}.shots li:before{content:counter(s);display:block;color:var(--mint);font-weight:800;font-size:var(--l)}
+.tl{margin-top:18px}.tl>li{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:28px 0;border-top:2px solid hsla(176,60%,85%,.16)}.tl .lab{color:var(--pale);font-weight:600}.tl h3{color:var(--mint)}.tl .t{font-size:var(--l);line-height:1.45;font-weight:600}
+.tag{display:inline-block;background:var(--red);color:#fff;border-radius:10px;padding:6px 14px;margin-bottom:18px}
+.split{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center;margin-top:48px}.ideas{display:grid;gap:16px}.ideas.two{grid-template-columns:1fr 1fr;margin-top:48px}.ideas li{border-radius:20px;padding:28px 30px;background:#fff}.white .ideas li{background:var(--sand)}.ideas .lab{color:var(--teal7)}.q{font-size:22px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}.do{color:var(--ink2)}.do b{color:var(--ink)}
+figure{border-radius:26px;overflow:hidden;background:hsl(20,30%,95%);box-shadow:0 24px 50px -20px hsla(184,60%,12%,.35)}figure video{width:100%;aspect-ratio:9/15;object-fit:cover}figcaption{background:var(--teal9);color:#fff;font-weight:800;text-align:center;padding:14px}figure .crop{aspect-ratio:9/15;overflow:hidden}figure .crop{position:relative}figure .crop:after{content:"";position:absolute;left:0;right:0;top:9.5%;height:3.6%;background:hsl(34,29%,94%)}figure img{width:100%}
+.exh{margin-top:80px;font-size:24px}.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}.ex.duo{grid-template-columns:repeat(2,300px)}.ex a{text-decoration:none}.ex img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:24px;margin-bottom:18px;transition:transform .35s var(--ease)}.ex a:hover img{transform:translateY(-6px)}.ex p{color:var(--ink2);margin-top:4px}.ex span{display:inline-block;margin-top:6px;font-weight:800;color:var(--teal7);text-decoration:underline;text-underline-offset:4px}.dark .ex span{color:var(--mint)}
+.more{margin-top:32px;font-weight:700}.more a{color:var(--teal7);text-underline-offset:4px}
+.sample{display:grid;grid-template-columns:1fr 236px 236px;gap:28px;align-items:center;margin-top:32px}.sample .tl{margin:0 20px 0 0}.sample .tl>li{grid-template-columns:100px 1fr;gap:16px;padding:22px 0}.sample .tl .t{font-size:18px}.sample figcaption{background:hsl(182,55%,18%)}.sample figure{box-shadow:none}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rules div{background:var(--sand);border-radius:24px;padding:32px 28px}.rules h2{font-size:28px}.rules li{position:relative;padding-left:28px;margin-top:12px;font-weight:600}.rules li:before{content:"";position:absolute;left:2px;top:6px;width:14px;height:7px;border-left:3px solid var(--teal7);border-bottom:3px solid var(--teal7);transform:rotate(-45deg)}.rules .no li:before{border:0;left:0;top:4px;width:15px;height:15px;transform:none;color:var(--red);background:linear-gradient(45deg,transparent 41%,currentColor 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,currentColor 41% 59%,transparent 59%)}.rules .no h2{color:var(--red)}.rules .yes h2{color:var(--teal7)}.rules p{margin-top:18px}
+.how{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:48px}.how b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--teal1);color:var(--teal7);margin-bottom:18px}.how p{color:var(--ink2);margin-top:6px}
+.red{background:var(--red);color:#fff;text-align:center}.go{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0 40px;counter-reset:g}.go li{counter-increment:g;font-size:18px;font-weight:700}.go li:before{content:counter(g);display:block;font-size:28px;font-weight:800}.red .q2{margin-top:28px}
+@media(max-width:900px){section{padding:80px 22px}.hero{padding:20px 22px 0}.bar div a:nth-child(-n+2){display:none}.hc{margin-top:52px}.fan{margin:52px auto -40px;--dx:0px}.fan div{width:42vw;max-width:210px;border-radius:22px}.fan div:nth-child(1){margin-right:-24vw}.fan div:nth-child(3){margin-left:-24vw}
+.mint{padding-top:72px;padding-bottom:72px}.earn,.meta,.split,.ideas.two,.shots,.rules,.go{grid-template-columns:1fr}.earn{gap:32px}.meta{gap:36px}.big{font-size:104px}.cards{grid-template-columns:1fr 1fr}.cards div{padding:20px 18px}.cards b{font-size:34px}.facts,.tools{grid-template-columns:1fr 1fr;gap:28px 20px}.tools{gap:12px}.tools li{padding:20px 18px}.shots{gap:14px}.shots li{display:grid;grid-template-columns:32px 1fr}
+.tl>li,.sample .tl>li{grid-template-columns:1fr;gap:8px;padding:22px 0}.split{gap:32px;margin-top:36px}.split figure{width:min(260px,76%);margin:0 auto}.ideas li{padding:24px 22px}.exh{margin-top:60px}.ex,.ex.duo{grid-template-columns:1fr 1fr;gap:28px 14px}.ex img{border-radius:18px;margin-bottom:12px}.ex h3{font-size:18px}
+.sample{grid-template-columns:1fr 1fr;gap:14px}.sample .tl{grid-column:1/-1;margin:0 0 16px}.rules h2{font-size:26px}.how{grid-template-columns:1fr;gap:24px;margin-top:32px}.how li{display:grid;grid-template-columns:64px 1fr}.how b{grid-row:1/3;margin:0}.go{text-align:left;gap:16px}.go li{display:grid;grid-template-columns:36px 1fr;align-items:baseline}}
+@media(max-width:559px){.ex:not(.duo) a:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;grid-template-rows:auto auto auto 1fr}.ex:not(.duo) a:last-child img{grid-row:1/5;margin:0}.ex:not(.duo) a:last-child span{justify-self:start;align-self:start}}
+@media(min-width:560px) and (max-width:900px){.ex{grid-template-columns:repeat(3,1fr)}}
+.hero h1+.btn{margin-top:28px}
+@media(max-width:380px){.facts{grid-template-columns:1fr}}
+</style></head><body>
+<section class="hero" id="top"><div class="bar"><a class="brand" href="https://ugcbreakouts.com"><img src="assets/ub-logo-mark.png" alt="">ugcbreakouts.com</a><div><a href="#earn">Pay</a><a href="#film">What to film</a><a href="#angle-1">Angles</a><a href="#rules">Rules</a></div></div>
+<div class="hc"><p class="kick">Creator brief for our Trybe campaign</p><h1>Make videos for creators like you. Get paid for it.</h1><a class="btn" href="#angle-1">See the 3 angles</a></div><div class="fan"><div><video src="clips/a2.mp4" poster="clips/a2.jpg" muted loop playsinline preload="metadata" aria-label="App demo: Script Writer"></video></div><div><video src="clips/a1.mp4" poster="clips/a1.jpg" muted loop playsinline preload="metadata" aria-label="App demo: Top Breakouts"></video></div><div><video src="clips/a3.mp4" poster="clips/a3.jpg" muted loop playsinline preload="metadata" aria-label="App demo: Brief Buddy"></video></div></div></section>
+<section class="mint" id="earn"><div class="n earn"><div><h2>The job, and what you earn</h2><p class="big">50%</p><p class="lead">of your referral’s first paid month, up to $62 per customer</p></div><div class="cards"><div><b>$24.50</b><p>when they pay monthly for Creator ($49)</p></div><div><b>$62</b><p>when they pay monthly for Pro ($124)</p></div></div></div></section>
+<section class="white"><ul class="n facts"><li><p class="lab">Where it runs</p><h3>Meta and TikTok</h3><p>Every video we approve goes into a paid ad test. We pay for all of the ad budget.</p></li><li><p class="lab">What to send</p><h3>1 to 3 videos to start</h3><p>Vertical, 30 to 90 seconds, filmed on your phone</p></li><li><p class="lab">What it’s about</p><h3>Pick 1 of the 3 angles below</h3><p>Each one has hooks, what to show and examples</p></li><li><p class="lab">How to send it</p><h3>Upload in Trybe</h3><p>You’re paid monthly, through Trybe</p></li></ul></section>
+<section id="about"><div class="n"><h2>What is ugcbreakouts.com?</h2><p class="lead">A toolbox for UGC creators.</p><p class="lab gap">The tools</p><ul class="tools"><li><h3>Top Breakouts</h3><p>Videos breaking out right now</p></li><li><h3>Script Writer</h3><p>Scripts that sound like you</p></li><li><h3>Brief Buddy</h3><p>Turns a brand’s brief into a script</p></li><li><h3>TikTok Profile Rewind</h3><p>Your biggest breakouts vs your usual views</p></li></ul>
+<div class="meta"><div><p class="lab">Who you’re making it for</p><ul class="chips"><li>New UGC creators</li><li>Working UGC creators</li><li>TikTok Shop affiliates</li></ul></div><div><p class="lab">Free to start, no card</p><ul class="chips"><li><b>3</b> searches</li><li><b>3</b> analyses</li><li><b>3</b> scripts</li></ul><p class="sub">Not for them? <b>Money back</b> on their latest payment.</p></div></div></div></section>
+<section class="dark" id="film"><div class="n"><h2>What to film</h2><p class="lead">Hook + demo. One angle per video.</p><ul class="chips" style="margin-top:24px"><li>Vertical 9:16</li><li>30 to 90 seconds</li><li>Filmed on your phone</li></ul><p class="lab gap">Shots to get</p><ol class="shots"><li>You, talking to camera</li><li>Your screen, recorded while you use the app</li><li>You at work: typing, filming or setting up</li></ol><p class="lab gap">Your video in 4 parts</p><ol class="tl"><li><div><h3>Hook</h3><p class=lab>First 5 seconds</p></div><p class="t">Say it to camera. Put the same words on screen.</p></li><li><div><h3>Problem</h3><p class=lab>Next 5 seconds</p></div><p class="t">What was hard for you before?</p></li><li><div><h3>Demo</h3><p class=lab>The middle</p></div><p class="t">Use a product you make videos for. Show the result, not just the home screen.</p></li><li><div><h3>Close</h3><p class=lab>Last 5 seconds</p></div><p class="t">“It’s ugcbreakouts.com, and it’s free to start.”</p></li></ol></div></section>
+<section class="" id="angle-1"><div class="n"><p class="lab tag">Angle 1</p><h2>Make more money</h2><p class="lead">More and higher-paying brand deals, and more from Trybe and TikTok Shop.</p>
+<div class="split"><ul class="ideas "><li><p class="lab">Start from a proven breakout</p><p class="q">“Stop guessing what to film. Start from what already broke out.”</p><p class="do"><b>Show:</b> search a product you make videos for, then point at a breakout’s views and score.</p></li><li><p class="lab">Pitch brands with proof</p><p class="q">“Want more brand deals? Show the brand what already works in their niche.”</p><p class="do"><b>Show:</b> search the brand’s niche, then show the breakout you’d pitch from.</p></li></ul><figure><video src="clips/a1.mp4" poster="clips/a1.jpg" muted loop playsinline preload="metadata" aria-label="App demo: Top Breakouts"></video><figcaption>Find what broke out</figcaption></figure></div>
+<h3 class="exh">Examples for angle 1</h3><p class="sub">Copy the format, not the words. Tap one to watch.</p><div class="ex duo"><a href="https://www.tiktok.com/@beckett_cj/video/7718080686686473486"><img loading="lazy" src="assets/ex-beckett_cj.jpg" alt=""><h3>Start from a proven breakout</h3><p>Says who it’s for in the first line</p><span>@beckett_cj</span></a><a href="https://www.tiktok.com/@kaylayaps_/video/7721558563201518878"><img loading="lazy" src="assets/ex-kaylayaps_.jpg" alt=""><h3>Pitch brands with proof</h3><p>A quick list, one brand at a time</p><span>@kaylayaps_</span></a></div></div></section>
+<section class="white" id="angle-2"><div class="n"><p class="lab tag">Angle 2</p><h2>Save time</h2><p class="lead">More time and freedom, less strategizing.</p>
+<ul class="ideas two"><li><p class="lab">Stop scrolling for hours</p><p class="q">“I used to scroll for hours for inspo. Now I search once.”</p><p class="do"><b>Show:</b> one search, and what comes up.</p></li><li><p class="lab">Get unstuck on your script</p><p class="q">“I stopped staring at a blank page before filming.”</p><p class="do"><b>Show:</b> type in your product, then the script it writes.</p></li><li><p class="lab">Read it off the teleprompter</p><p class="q">“My script and my teleprompter are in the same app now.”</p><p class="do"><b>Show:</b> tap Practice full screen and read a line.</p></li><li><p class="lab">Turn a brand brief into a script</p><p class="q">“Long brand briefs used to scare me. Now I paste them in.”</p><p class="do"><b>Show:</b> paste a brief, then the must-says it finds. Blur the brand if it’s a real one.</p></li></ul>
+<h3 class="exh">Examples for angle 2</h3><p class="sub">Copy the format, not the words. Tap one to watch.</p><div class="ex "><a href="https://www.tiktok.com/@statusphere/video/7721392993718029581"><img loading="lazy" src="assets/ex-statusphere.jpg" alt=""><h3>Stop scrolling for hours</h3><p>Five ideas, one after the other</p><span>@statusphere</span></a><a href="https://www.tiktok.com/@samdespo/video/7711838822690016533"><img loading="lazy" src="assets/ex-samdespo.jpg" alt=""><h3>Get unstuck on your script</h3><p>Goes through the steps in order</p><span>@samdespo</span></a><a href="https://www.tiktok.com/@heyjenmoon/video/7694731980029644045"><img loading="lazy" src="assets/ex-heyjenmoon.jpg" alt=""><h3>Turn a brand brief into a script</h3><p>Walks through a made-up brief, part by part</p><span>@heyjenmoon</span></a></div></div></section>
+<section class="dark" id="script"><div class="n"><h2>Sample script for angle 2</h2><p class="lead">A starting point. Change it to what’s true for you.</p><div class="sample"><ol class="tl"><li><div><h3>Hook</h3></div><p class="t">“I stopped staring at a blank page before filming.”</p></li><li><div><h3>Problem</h3></div><p class="t">“I’d know the product, but not what to say first.”</p></li><li><div><h3>Demo</h3></div><p class="t">“I type in my product, pick a length and a style, and it gives me the hook, what to say and what to film. Then I read it off the teleprompter.”</p></li><li><div><h3>Close</h3></div><p class="t">“It’s ugcbreakouts.com, and it’s free to start.”</p></li></ol><figure><video src="clips/a2.mp4" poster="clips/a2.jpg" muted loop playsinline preload="metadata" aria-label="App demo: Script Writer"></video><figcaption>Script Writer</figcaption></figure><figure><video src="clips/a3.mp4" poster="clips/a3.jpg" muted loop playsinline preload="metadata" aria-label="App demo: Brief Buddy"></video><figcaption>Brief Buddy</figcaption></figure></div></div></section>
+<section class="" id="angle-3"><div class="n"><p class="lab tag">Angle 3</p><h2>Grow your following</h2><p class="lead">Learn why videos work, flop less often and repeat your own winners.</p>
+<div class="split"><ul class="ideas "><li><p class="lab">See why a breakout worked</p><p class="q">“Views tell you a video worked. This tells you why.”</p><p class="do"><b>Show:</b> open a breakout’s analysis and read out one reason it worked.</p></li><li><p class="lab">Stop your videos from flopping</p><p class="q">“If your videos keep flopping, start from one that didn’t.”</p><p class="do"><b>Show:</b> pick a breakout, then tap Make a script with this.</p></li><li><p class="lab">Find your own breakouts</p><p class="q">“Your next hit might already be on your page.”</p><p class="do"><b>Show:</b> open TikTok Profile Rewind and point at your biggest breakout.</p></li></ul><figure><div class="crop"><img src="assets/live-why.png" alt="Why it worked, on ugcbreakouts.com"></div><figcaption>See why it worked</figcaption></figure></div>
+<h3 class="exh">Examples for angle 3</h3><p class="sub">Copy the format, not the words. Tap one to watch.</p><div class="ex duo"><a href="https://www.tiktok.com/@lifeofpayy/video/7721472037801168158"><img loading="lazy" src="assets/ex-lifeofpayy.jpg" alt=""><h3>See why a breakout worked</h3><p>Plays a video and names why each line works</p><span>@lifeofpayy</span></a><a href="https://www.tiktok.com/@viralityadam1/video/7719213820706639126"><img loading="lazy" src="assets/ex-viralityadam1.jpg" alt=""><h3>Find your own breakouts</h3><p>Puts two videos side by side, then shows the fix in an app</p><span>@viralityadam1</span></a></div><p class="more">Stop your videos from flopping: <a href="https://www.tiktok.com/@viralityadam1/video/7719521333717273858">watch @viralityadam1</a></p></div></section>
+<section class="dark" id="formats"><div class="n"><h2>Three more formats</h2><p class="lead">These fit any angle. Keep yours under 90 seconds. Tap one to watch.</p><div class="ex"><a href="https://www.tiktok.com/@nathantriskapro/video/7575279619985755406"><img loading="lazy" src="assets/ex-nathantriskapro.jpg" alt=""><h3>The app tour</h3><span>@nathantriskapro</span></a><a href="https://www.tiktok.com/@ugc.madeline/video/7695576246998011149"><img loading="lazy" src="assets/ex-ugc.madeline.jpg" alt=""><h3>The held-back name</h3><span>@ugc.madeline</span></a><a href="https://www.tiktok.com/@aplussocials/video/7580820296052051231"><img loading="lazy" src="assets/ex-aplussocials.jpg" alt=""><h3>The list</h3><span>@aplussocials</span></a></div><p class="sub" style="margin-top:28px">All three are TikTok videos about other apps.</p></div></section>
+<section class="white" id="rules"><div class="n rules"><div class="yes"><h2>Do</h2><ul><li>Say <b>“ugcbreakouts.com”</b> out loud, in full</li><li>Show it on screen once</li><li>Say it’s <b>free to start</b></li><li>Show the app <b>slow enough to read</b></li><li>Make the hook sound like you</li><li>Only say what’s <b>true for you</b></li></ul></div><div class="no"><h2>Don’t</h2><ul><li><b>Promise earnings or results</b></li><li>Use a pitch-deck tone. Show it like you’d show a friend.</li><li>Use holiday props, dates or copyrighted music</li></ul><p>Posting it on your own account too? Add <b>#ad</b>.</p></div><div class="no"><h2>Cut before you upload</h2><ul><li>Signing up and logging in</li><li>Loading screens</li><li>Big title text over your face</li><li>Long stretches with only the app on screen</li></ul></div></div></section>
+<section id="after"><div class="n"><h2>What happens after you film</h2><ol class="how"><li><b>1</b><h3>Submit</h3><p>Upload in Trybe</p></li><li><b>2</b><h3>Revisions</h3><p>If it needs changes, you get notes within 24 hours</p></li><li><b>3</b><h3>Loaded as an ad</h3><p>Meta and TikTok. We tell you when it’s live.</p></li><li><b>4</b><h3>Budget goes to work</h3><p>The ad platform splits our budget</p></li><li><b>5</b><h3>Make another</h3><p>Try a new hook or angle</p></li></ol></div></section>
+<section class="red" id="start"><div class="n"><h2>Start here. It’s free.</h2><ol class="go"><li>Sign up, no card needed.</li><li>Run one of your own products through it.</li><li>Film your videos and upload them in Trybe.</li></ol><a class="btn w" href="https://ugcbreakouts.com">Go to ugcbreakouts.com</a><p class="q2"><b>Questions?</b> Message us in Trybe chat.</p></div></section>
+<script>const still=matchMedia('(prefers-reduced-motion:reduce)').matches,o=new IntersectionObserver(es=>es.forEach(e=>{if(still)return;e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.35});document.querySelectorAll('video').forEach(v=>{if(still)v.controls=true;o.observe(v)});document.querySelectorAll('a[href^="https"]').forEach(a=>{a.target='_blank';a.rel='noopener'})</script></body></html>
