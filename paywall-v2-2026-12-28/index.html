@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#171312">
+<link rel="icon" href="data:,">
+<title>UGC Breakouts paywall (interactive mock)</title>
+<meta name="claude:search" content="Interactive mock of the UGC Breakouts paywall. Tap around a small copy of the app as a free user and the paywall opens in each of the six places it can appear: search limit, analysis limit, script limit, more breakouts, Library and the Upgrade button. Shows the paywall on a phone or desktop screen with plans, a moving row of creator quotes and five questions. A clickable prototype for design review.">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;font-display:swap;src:url(assets/pjs-500.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(assets/pjs-600.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(assets/pjs-700.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(assets/pjs-800.woff2) format("woff2")}
+
+/* Tokens. Six type sizes: 13, 15, 17, 20, 32, 36. */
+:root{
+  --deep:#082E30;--deep-2:#0E4345;--deep-3:#1B5557;--on-deep:#F2F7F6;--on-deep-mid:#B5CCCA;
+  --paper:#F4F0EC;--card:#fff;--ink:#171312;--mid:#6B615C;--hair:#E4DCD5;--ctl:#8E827B;--pill:#EAE3DD;
+  --act:#D8304A;--act-d:#B9233B;--teal:#0B7B7F;--teal-s:#E1F2F3;--pink-s:#FDE6E8;
+  --stage:#DDD6D0;
+  --t1:13px;--t2:15px;--t3:17px;--t4:20px;--t5:32px;--t6:36px;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  /* sample pictures: one TikTok frame for the paywall, four for the grids */
+  --thumb:url(assets/thumb.jpg);--g1:url(assets/g1.jpg);--g2:url(assets/g2.jpg);--g3:url(assets/g3.jpg);--g4:url(assets/g4.jpg);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--stage);color:var(--ink);font:500 var(--t2)/1.45 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow:hidden}
+h1,h2,h3,p,ul,figure,blockquote,fieldset,table{margin:0;padding:0;border:0}
+ul{list-style:none}
+button,select{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* ---------- review shell: everything outside the screen is not part of the design ---------- */
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);height:100vh;height:100svh}
+.panel{display:flex;flex-direction:column;gap:22px;padding:28px 20px;overflow-y:auto}
+.panel h1{font-size:var(--t3);font-weight:800;letter-spacing:-.02em}
+.lab{font-size:var(--t1);font-weight:700;color:var(--mid);margin-bottom:8px}
+.places{display:grid;gap:2px}
+.place{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;text-align:left;font-weight:600;color:var(--mid);transition:background .15s,color .15s}
+.place b{font-weight:700;font-variant-numeric:tabular-nums;opacity:.6}
+.place:hover{background:rgba(23,19,18,.06);color:var(--ink)}
+.place[aria-pressed=true]{background:var(--ink);color:#fff}
+.hint{font-size:var(--t1);color:var(--mid);margin-top:10px;padding:0 12px;min-height:19px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(23,19,18,.07);border-radius:12px;padding:3px}
+.seg button{height:44px;border-radius:9px;font-weight:700;color:var(--mid);transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(74,48,32,.14)}
+.tog{height:44px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ctl);font-weight:700;white-space:nowrap;transition:background .15s}
+.tog:hover{background:rgba(23,19,18,.05)}
+.strip{display:none}
+.stage{position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden}
+.fit{width:calc(var(--w)*var(--s)*1px);height:calc(var(--h)*var(--s)*1px)}
+.device{width:calc(var(--w)*1px);height:calc(var(--h)*1px);transform:scale(var(--s));transform-origin:0 0;position:relative;overflow:hidden;background:var(--paper);container:screen/size;border-radius:44px;box-shadow:0 0 0 10px var(--ink),0 44px 80px -24px rgba(60,40,28,.5)}
+.shell[data-device=desktop] .device{border-radius:14px;box-shadow:0 0 0 1px rgba(23,19,18,.14),0 36px 70px -24px rgba(60,40,28,.42)}
+/* on a real phone the screen fills the window under a thin strip */
+.shell[data-mode=bare]{display:flex;flex-direction:column}
+.shell[data-mode=bare] .panel{display:none}
+.shell[data-mode=bare] .strip{display:flex;flex:none;align-items:center;gap:8px;height:48px;padding:0 6px 0 14px;background:var(--ink);color:#fff}
+.shell[data-mode=bare] .stage{flex:1;display:block}
+.shell[data-mode=bare] .device{border-radius:0;box-shadow:none}
+.strip select{flex:1;min-width:0;height:44px;font-weight:700;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 2px center/16px no-repeat;padding-right:24px}
+.strip select option{color:#171312}
+.strip button{flex:none;display:flex;align-items:center;height:44px}
+.strip button span{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.14);font-weight:700;font-size:var(--t1);white-space:nowrap}
+.strip :focus-visible{outline-color:#fff}
+
+/* ---------- the app behind the paywall ---------- */
+.logo{font-weight:800;font-size:var(--t3);letter-spacing:-.02em}
+.logo b{color:var(--act);font-weight:800}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper)}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 16px 0 20px}
+.up{height:44px;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;transition:transform .1s}
+.up:active,.btn:active{transform:translateY(1px)}
+.views{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:6px 16px 0}
+.view h1{font-size:var(--t5);line-height:1.1;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.view h2{font-size:var(--t4);letter-spacing:-.03em;font-weight:800;line-height:1.25}
+.cards{display:grid;gap:14px;margin-top:16px;padding-bottom:20px}
+.cardx{border-radius:20px;padding:18px}
+.pink{background:var(--pink-s)}.tealc{background:var(--teal-s)}
+.cardx p{color:var(--mid);margin-top:4px}
+.find{display:flex;align-items:center;justify-content:space-between;width:100%;height:52px;border-radius:14px;background:#fff;padding:0 14px 0 16px;color:var(--mid);margin-top:14px;text-align:left}
+.find svg{width:20px;height:20px;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:14px;background:var(--act);color:#fff;font-weight:700;margin-top:14px;white-space:nowrap;transition:background .15s,transform .1s}
+.btn:hover{background:var(--act-d)}
+.lnk{display:block;width:100%;text-align:center;font-weight:700;margin-top:4px;min-height:44px;color:var(--teal)}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:10px;background:var(--pill);font-size:var(--t1);font-weight:700;margin-top:12px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.v{position:relative;display:block;width:100%;text-align:left;border-radius:14px;overflow:hidden;background:#fff;transition:transform .15s var(--ease)}
+.v:active{transform:scale(.98)}
+.v .w{display:block;overflow:hidden}
+.v i{display:block;aspect-ratio:1/1;background:center 25%/cover}
+.v p{padding:8px 10px 10px;font-size:var(--t1);color:var(--mid);line-height:1.35}
+.v b{display:block;color:var(--ink);font-weight:700}
+.v.l i{filter:blur(6px);transform:scale(1.12)}
+.v.l svg{position:absolute;right:8px;top:8px;width:30px;height:30px;padding:7px;border-radius:50%;background:#fff}
+.stop{position:sticky;bottom:0;margin:0 -16px;padding:76px 16px 18px;background:linear-gradient(rgba(244,240,236,0),rgba(244,240,236,.55) 26px,rgba(244,240,236,.9) 48px,var(--paper) 68px);pointer-events:none}
+.stop>*{pointer-events:auto}
+.nav{flex:none;height:64px;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -1px 0 var(--hair)}
+.nav button{font-size:var(--t1);font-weight:600;color:var(--mid)}
+.nav button[aria-current=page]{color:var(--ink);font-weight:800}
+
+/* ---------- paywall: full screen on a phone ---------- */
+.scrim{display:none}
+.pw{position:absolute;inset:0;z-index:5;background:var(--paper);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column}
+.left,.right{display:contents}
+.hero{order:1;flex:none;background:var(--deep);color:var(--on-deep);padding:6px 20px 20px}
+.buy{order:2;flex:none;padding:16px 20px 2px}
+.rev{order:3;flex:none;padding:18px 0 0}
+.faq{order:4;flex:none;padding:22px 20px 24px}
+.foot{order:5;flex:none;position:sticky;bottom:0;z-index:6;margin-top:auto;background:#fff;padding:12px 20px 14px;box-shadow:0 -6px 24px rgba(74,48,32,.1);text-align:center}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.limit{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:8px;background:var(--deep-2);color:var(--on-deep-mid);font-size:var(--t1);font-weight:600;white-space:nowrap}
+.limit:empty{visibility:hidden}
+.x{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;color:var(--on-deep-mid);border-radius:12px;transition:color .15s}
+.x:hover{color:#fff}
+.x svg{width:22px;height:22px}
+.hero :focus-visible{outline-color:#fff}
+.pw h1{font-size:var(--t5);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin-top:8px;text-wrap:balance}
+.vid{display:grid;grid-template-columns:96px 1fr;gap:16px;margin-top:16px;background:var(--deep-2);border-radius:16px;padding:10px}
+.th{position:relative;aspect-ratio:3/4;border-radius:10px;background:var(--deep-3) center 30%/cover}
+.th span,.tri span{position:absolute;left:6px;bottom:6px;background:rgba(8,30,31,.82);color:#fff;border-radius:6px;padding:2px 7px;font-size:var(--t1);font-weight:700;white-space:nowrap}
+.tri em{font-style:normal}
+.rows{display:flex;flex-direction:column;justify-content:center;gap:10px;padding-right:6px;min-width:0}
+.lk{display:block;width:100%;text-align:left;min-height:48px}
+.lk b{display:flex;align-items:center;gap:6px;font-weight:700}
+.lk b svg{width:14px;height:14px;color:var(--on-deep-mid)}
+.lk i{display:block;height:8px;border-radius:4px;background:var(--deep-3);margin-top:8px;transition:background .15s}
+.lk i+i{width:62%;margin-top:6px}
+.lk:hover i{background:#28686A}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;background:var(--deep-2);border-radius:16px;padding:10px}
+.tri button{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--deep-3)}
+.tri i{position:absolute;inset:0;background:center 25%/cover}
+.tri .lkd i{filter:blur(7px);transform:scale(1.15)}
+.tri svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;color:#fff}
+.src{font-size:var(--t1);color:var(--on-deep-mid);margin-top:10px}
+
+.bill{display:grid;grid-template-columns:1fr 1fr;background:var(--pill);border-radius:14px;padding:4px}
+.bill label,.tier{cursor:pointer}
+.bill span{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:10px;font-weight:700;color:var(--mid);white-space:nowrap;transition:background .2s,color .2s}
+.bill em{font-style:normal;font-size:var(--t1);color:#08666A}
+.bill input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(74,48,32,.14)}
+.bill input:focus-visible+span,.tier:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.tier{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:10px;row-gap:2px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;margin-top:10px;box-shadow:inset 0 0 0 1px var(--hair);transition:box-shadow .2s}
+.tier:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink),0 8px 22px rgba(74,48,32,.1)}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ctl);transition:border .15s}
+input:checked~.dot{border:7px solid var(--ink)}
+.tn{display:flex;align-items:baseline;gap:8px;min-width:0}
+.tn b{font-size:var(--t4);letter-spacing:-.02em;font-weight:800}
+.pop{font-size:var(--t1);font-weight:700;color:var(--teal);white-space:nowrap}
+.pr{white-space:nowrap;color:var(--mid)}
+.pr s{margin-right:6px}
+.pr b{color:var(--ink);font-size:var(--t3);font-weight:800;font-variant-numeric:tabular-nums}
+.lim{grid-column:2/4;color:var(--mid)}
+.cmpb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:4px;font-weight:700;color:var(--mid);transition:color .15s}
+.cmpb:hover{color:var(--ink)}
+.cmpb svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.cmpb[aria-expanded=true] svg{transform:rotate(180deg)}
+.cmp{margin:0 0 10px;background:var(--card);border-radius:14px;padding:4px 16px 6px;box-shadow:inset 0 0 0 1px var(--hair)}
+.cmp table{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{padding:9px 0;text-align:left;font-weight:500;vertical-align:middle}
+.cmp thead th{font-size:var(--t1);color:var(--mid);font-weight:700}
+.cmp th:nth-child(n+2),.cmp td:nth-child(n+2){text-align:center;width:66px;font-weight:700;font-variant-numeric:tabular-nums}
+.cmp svg{width:16px;height:16px;color:var(--teal);stroke-width:2.6;display:inline-block}
+
+.rh{display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 20px}
+.rev h2,.faq h2{font-size:var(--t3);letter-spacing:-.02em;font-weight:800;line-height:1.3}
+.ctl{display:flex}
+.ctl button{width:44px;height:44px;display:grid;place-items:center;color:var(--mid);border-radius:10px}
+.ctl button:hover{color:var(--ink);background:var(--pill)}
+.ctl svg{width:18px;height:18px}
+.quotes{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 20px 14px;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.quotes::-webkit-scrollbar{display:none}
+.quotes.drag{cursor:grabbing;user-select:none}
+.quotes.snap{scroll-snap-type:x mandatory;scroll-padding-left:20px}
+.quotes.snap .q{scroll-snap-align:start}
+.q{flex:0 0 264px;background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 1px 2px rgba(74,48,32,.07),0 4px 12px rgba(74,48,32,.06)}
+.q blockquote{line-height:1.42}
+.q figcaption{font-size:var(--t1);color:var(--mid)}
+
+.faq details{border-bottom:1px solid var(--hair)}
+.faq details:last-child{border:0}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:18px;height:18px;color:var(--mid);transition:transform .2s var(--ease)}
+.faq details[open] summary svg{transform:rotate(180deg)}
+.faq details p{padding:0 28px 16px 0;color:var(--mid);max-width:34em;overflow-wrap:anywhere}
+
+.go{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:14px;background:var(--act);color:#fff;font-size:var(--t3);font-weight:700;white-space:nowrap;transition:background .15s,transform .1s}
+.go:hover{background:var(--act-d)}
+.go:active{transform:translateY(1px)}
+.fine{margin-top:8px;font-size:var(--t1);line-height:1.4;color:var(--mid);text-wrap:balance}
+.fine b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+
+.toast{position:absolute;left:50%;top:14px;z-index:9;translate:-50% 0;max-width:calc(100% - 32px);background:var(--ink);color:#fff;font-size:var(--t1);font-weight:600;padding:9px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(23,19,18,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+
+.shake{animation:nudge .5s var(--ease)}
+@keyframes nudge{30%{transform:translateY(-6px)}100%{transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .pw.in{animation:pwin .28s var(--ease) both}
+  .scrim.in{animation:fade .28s ease both}
+  .pw.out,.scrim.out{animation:fadeout .16s ease-in both}
+  .pw.in .rise{animation:rise .5s var(--ease) .06s both}
+  .pw.in .rise.d{animation-delay:.16s}
+  .toast{animation:rise .25s var(--ease) both}
+  .swap{animation:fade .2s ease both}
+  @keyframes pwin{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes fadeout{from{opacity:1}to{opacity:0}}
+  @keyframes rise{from{opacity:0;translate:0 8px}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ---------- desktop screen: 900px and up ---------- */
+@container screen (min-width:900px){
+  .top{height:68px;padding:0 40px}
+  .nav{position:absolute;left:50%;top:0;translate:-50% 0;height:68px;background:none;box-shadow:none;grid-template-columns:repeat(4,auto);column-gap:8px;z-index:1}
+  .nav button{padding:0 14px;font-size:var(--t2);border-radius:10px}
+  .view{padding:14px 40px 0}
+  .cards{grid-template-columns:repeat(2,minmax(0,420px));gap:20px}
+  .g{grid-template-columns:repeat(4,1fr);gap:20px}
+  .stop{margin:0 -40px;padding:90px 40px 28px}
+  .stop .btn{max-width:320px}
+  .scrim{display:block;position:absolute;inset:0;z-index:4;background:rgba(8,30,31,.62);width:100%}
+  .pw{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:980px;height:min(700px,calc(100cqh - 48px));border-radius:20px;display:grid;grid-template-columns:minmax(0,1fr) 440px;overflow:hidden;box-shadow:0 24px 70px rgba(4,24,25,.45)}
+  .left{display:block;overflow-y:auto;overflow-x:hidden;min-width:0;scrollbar-width:thin}
+  .right{display:flex;flex-direction:column;min-height:0;box-shadow:-1px 0 0 var(--hair)}
+  .hero{padding:24px 28px 24px}
+  .pw h1{font-size:var(--t6)}
+  .x{position:absolute;right:14px;top:12px;margin:0;color:var(--mid);z-index:2}
+  .x:hover{color:var(--ink)}
+  .x:focus-visible{outline-color:var(--teal)}
+  .bar{min-height:28px}
+  .vid{grid-template-columns:108px 1fr}
+  .buy{flex:1;overflow-y:auto;padding:60px 24px 12px}
+  .cmp th,.cmp td{padding:7px 0}
+  .foot{position:static;margin-top:0;padding:14px 24px 18px}
+  .rh{padding:0 16px 0 28px}
+  .quotes{padding:4px 28px 14px}
+  .faq{padding:18px 28px 26px}
+}
+/* short phone screens: Safari with its bars showing */
+@container screen (max-width:899.98px) and (max-height:700px){.th{aspect-ratio:1/1}.rows{gap:4px}}
+@container screen (max-width:350px){.pw h1,.view h1{font-size:28px}.bill em,.pop,.tri em{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+  <symbol id="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></symbol>
+  <symbol id="dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+  <symbol id="nx" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></symbol>
+  <symbol id="ps" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"></path></symbol>
+  <symbol id="pl" viewBox="0 0 24 24"><path d="M8 5.5l10 6.5-10 6.5z"></path></symbol>
+  <symbol id="xx" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+  <symbol id="sr" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></symbol>
+</svg>
+
+<div class="shell" id="shell" data-mode="framed" data-device="phone">
+
+  <!-- Review controls, wide screens -->
+  <aside class="panel" aria-label="Review controls">
+    <h1>Paywall mock</h1>
+    <div>
+      <p class="lab" id="lab-places">Where it opens</p>
+      <div class="places" id="places" role="group" aria-labelledby="lab-places">
+        <button class="place" data-place="search-limit" aria-pressed="true"><b>1</b>Search limit</button>
+        <button class="place" data-place="analysis-limit" aria-pressed="false"><b>2</b>Analysis limit</button>
+        <button class="place" data-place="script-limit" aria-pressed="false"><b>3</b>Script limit</button>
+        <button class="place" data-place="more-breakouts" aria-pressed="false"><b>4</b>More breakouts</button>
+        <button class="place" data-place="library-lock" aria-pressed="false"><b>5</b>Library</button>
+        <button class="place" data-place="plans-button" aria-pressed="false"><b>6</b>Upgrade button</button>
+      </div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+    </div>
+    <div>
+      <p class="lab" id="lab-screen">Screen</p>
+      <div class="seg" role="group" aria-labelledby="lab-screen">
+        <button data-device="phone" aria-pressed="true">Phone</button>
+        <button data-device="desktop" aria-pressed="false">Desktop</button>
+      </div>
+    </div>
+    <button class="tog" id="tog">Hide paywall</button>
+  </aside>
+
+  <!-- Review controls, phones -->
+  <div class="strip">
+    <select id="sel" aria-label="Where the paywall opens">
+      <option value="search-limit">1. Search limit</option>
+      <option value="analysis-limit">2. Analysis limit</option>
+      <option value="script-limit">3. Script limit</option>
+      <option value="more-breakouts">4. More breakouts</option>
+      <option value="library-lock">5. Library</option>
+      <option value="plans-button">6. Upgrade button</option>
+    </select>
+    <button id="tog2"><span>Show app</span></button>
+  </div>
+
+  <main class="stage" id="stage">
+    <div class="fit">
+      <div class="device" id="device">
+
+        <!-- The app, as a free user who has used every free search, analysis and script -->
+        <div class="app" id="app">
+          <header class="top">
+            <span class="logo">UGC <b>Breakouts</b></span>
+            <button class="up" data-open="upgrade">Upgrade</button>
+          </header>
+          <div class="views">
+            <section class="view" data-view="home" data-screen-label="Home">
+              <h1>What do you want to do?</h1>
+              <div class="cards">
+                <div class="cardx pink">
+                  <h2>Breakout Finder</h2>
+                  <p>See what’s breaking out now</p>
+                  <button class="find" data-open="searches"><span>Product or #hashtag</span><svg aria-hidden="true"><use href="#sr"></use></svg></button>
+                </div>
+                <div class="cardx tealc">
+                  <h2>You’ve used your 3 free scripts</h2>
+                  <button class="btn" data-open="scripts">Get more scripts</button>
+                  <button class="lnk" data-toast="Mock: opens the 3 scripts">Open my 3 scripts</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="view" data-view="breakouts" data-screen-label="Breakouts" hidden>
+              <h1>Breakouts</h1>
+              <span class="chip">Lip oil</span>
+              <div class="g">
+                <button class="v" data-open="analyses"><span class="w"><i style="background-image:var(--g1)"></i></span><p><b>196K views</b>1.2K followers</p></button>
+                <button class="v" data-open="analyses"><span class="w"><i style="background-image:var(--g2)"></i></span><p><b>825K views</b>6.7K followers</p></button>
+                <button class="v" data-open="analyses"><span class="w"><i style="background-image:var(--g3)"></i></span><p><b>4.5M views</b>4.4K followers</p></button>
+                <button class="v" data-open="analyses"><span class="w"><i style="background-image:var(--g4)"></i></span><p><b>103K views</b>1.1K followers</p></button>
+                <button class="v l" data-open="breakouts"><span class="w"><i style="background-image:var(--g2)"></i></span><svg aria-hidden="true"><use href="#lk"></use></svg><p><b>825K views</b>6.7K followers<span class="sr">, locked</span></p></button>
+                <button class="v l" data-open="breakouts"><span class="w"><i style="background-image:var(--g1)"></i></span><svg aria-hidden="true"><use href="#lk"></use></svg><p><b>196K views</b>1.2K followers<span class="sr">, locked</span></p></button>
+              </div>
+              <div class="stop">
+                <h2>There’s more lip oil below</h2>
+                <button class="btn" data-open="breakouts">Unlock all breakouts</button>
+              </div>
+            </section>
+
+            <section class="view" data-view="library" data-screen-label="Library" hidden>
+              <h1>Lip oil</h1>
+              <span class="chip">Your search</span>
+              <div class="g">
+                <button class="v" data-open="analyses"><span class="w"><i style="background-image:var(--g3)"></i></span><p><b>4.5M views</b>4.4K followers</p></button>
+                <button class="v" data-open="analyses"><span class="w"><i style="background-image:var(--g1)"></i></span><p><b>196K views</b>1.2K followers</p></button>
+                <button class="v l" data-open="library"><span class="w"><i style="background-image:var(--g4)"></i></span><svg aria-hidden="true"><use href="#lk"></use></svg><p><b>103K views</b>1.1K followers<span class="sr">, locked</span></p></button>
+                <button class="v l" data-open="library"><span class="w"><i style="background-image:var(--g2)"></i></span><svg aria-hidden="true"><use href="#lk"></use></svg><p><b>825K views</b>6.7K followers<span class="sr">, locked</span></p></button>
+                <button class="v l" data-open="library"><span class="w"><i style="background-image:var(--g1)"></i></span><svg aria-hidden="true"><use href="#lk"></use></svg><p><b>196K views</b>1.2K followers<span class="sr">, locked</span></p></button>
+                <button class="v l" data-open="library"><span class="w"><i style="background-image:var(--g3)"></i></span><svg aria-hidden="true"><use href="#lk"></use></svg><p><b>4.5M views</b>4.4K followers<span class="sr">, locked</span></p></button>
+              </div>
+              <div class="stop">
+                <h2>Open the rest of this search</h2>
+                <button class="btn" data-open="library">Open all results</button>
+              </div>
+            </section>
+          </div>
+          <nav class="nav" aria-label="App">
+            <button data-nav="home" aria-current="page">Home</button>
+            <button data-nav="breakouts">Breakouts</button>
+            <button data-open="scripts">Script</button>
+            <button data-nav="library">Library</button>
+          </nav>
+        </div>
+
+        <button class="scrim" id="scrim" aria-label="Close" tabindex="-1" hidden></button>
+
+        <!-- The paywall. One layout, six versions: the pill, headline and picture change (see VIEWS below). -->
+        <div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="hd" data-screen-label="Paywall" hidden>
+          <div class="left">
+            <section class="hero">
+              <div class="bar">
+                <p class="limit" id="limit"></p>
+                <button class="x" id="later" aria-label="Not now"><svg aria-hidden="true"><use href="#xx"></use></svg></button>
+              </div>
+              <h1 id="hd" class="rise"></h1>
+              <div class="vid rise d" id="vid">
+                <div class="th" role="img" aria-label="TikTok by @anniyaaan holding a lip oil" style="background-image:var(--thumb)"><span>654K views</span></div>
+                <ul class="rows">
+                  <li><button class="lk" data-plans><b><span id="row1">Why it worked</span><svg aria-hidden="true"><use href="#lk"></use></svg></b><i></i><i></i><span class="sr">Locked. See plans.</span></button></li>
+                  <li><button class="lk" data-plans><b><span id="row2">Your script</span><svg aria-hidden="true"><use href="#lk"></use></svg></b><i></i><i></i><span class="sr">Locked. See plans.</span></button></li>
+                </ul>
+              </div>
+              <div class="tri rise d" id="tri" hidden>
+                <button data-plans><i style="background-image:var(--g1)"></i><span>196K<em> views</em></span></button>
+                <button class="lkd" data-plans><i style="background-image:var(--g2)"></i><svg aria-hidden="true"><use href="#lk"></use></svg><span>825K<em> views</em></span><b class="sr">Locked. See plans.</b></button>
+                <button class="lkd" data-plans><i style="background-image:var(--g3)"></i><svg aria-hidden="true"><use href="#lk"></use></svg><span>4.5M<em> views</em></span><b class="sr">Locked. See plans.</b></button>
+              </div>
+              <p class="src" id="src"></p>
+            </section>
+
+            <section class="rev" aria-labelledby="rvh">
+              <div class="rh">
+                <h2 id="rvh">Creators say</h2>
+                <div class="ctl">
+                  <button id="pause" aria-label="Pause quotes"><svg aria-hidden="true"><use href="#ps"></use></svg></button>
+                  <button id="next" aria-label="Next quote"><svg aria-hidden="true"><use href="#nx"></use></svg></button>
+                </div>
+              </div>
+              <!-- Real replies to our emails, word for word. Each is one unbroken piece of the reply; "…" marks where it was cut. -->
+              <div class="quotes" id="quotes" tabindex="0" role="group" aria-label="Creator quotes, scroll sideways">
+                <figure class="q"><blockquote>“I was especially impressed by the script writer.”</blockquote><figcaption>UGC creator</figcaption></figure>
+                <figure class="q"><blockquote>“Honestly this site is a life saver!!”</blockquote><figcaption>UGC creator, 10.2K followers</figcaption></figure>
+                <figure class="q"><blockquote>“I especially love the feature that explains why a certain video worked.”</blockquote><figcaption>UGC creator, lifestyle and beauty</figcaption></figure>
+                <figure class="q"><blockquote>“It feels better than a regular search directly on TikTok…”</blockquote><figcaption>UGC creator, 5.3K followers</figcaption></figure>
+                <figure class="q"><blockquote>“I love that it provides a script…”</blockquote><figcaption>UGC creator, 6.1K followers</figcaption></figure>
+                <figure class="q"><blockquote>“…I love the added context to tell creators WHY a particular video is performing.”</blockquote><figcaption>UGC creator</figcaption></figure>
+              </div>
+            </section>
+
+            <section class="faq" aria-labelledby="fqh">
+              <h2 id="fqh">Questions</h2>
+              <details name="faq"><summary>Can I get a refund?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>Yes. Email dev@igniteamz.com for a full refund of your latest payment. No questions asked.</p></details>
+              <details name="faq"><summary>Why not ChatGPT?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>UGCB uses your profile, video data, breakouts and briefs. You don’t start from scratch.</p></details>
+              <details name="faq"><summary>Will it work in my niche?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>Try your niche first. Some will have fewer results.</p></details>
+              <details name="faq"><summary>What is the Breakout Score?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>A score from 0 to 100. It shows how much a video beat the average of what that account usually gets.</p></details>
+              <details name="faq"><summary>What do you see from my TikTok?<svg aria-hidden="true"><use href="#dn"></use></svg></summary><p>Only what’s public: your display name, profile picture, follower count, and your videos’ views, likes, comments and shares. We don’t ask for access to your account.</p></details>
+            </section>
+          </div>
+
+          <div class="right">
+            <section class="buy" id="buy" aria-labelledby="plh">
+              <h2 id="plh" class="sr">Pick your plan</h2>
+              <fieldset class="bill"><legend class="sr">Billing</legend>
+                <label><input class="sr" type="radio" name="bill" value="year" checked><span>Yearly <em>save 20%</em></span></label>
+                <label><input class="sr" type="radio" name="bill" value="month"><span>Monthly</span></label>
+              </fieldset>
+              <fieldset id="tiers"><legend class="sr">Plan</legend>
+                <label class="tier"><input class="sr" type="radio" name="plan" value="pro" checked><span class="dot"></span><span class="tn"><b>Pro</b><span class="pop">Most popular</span></span><span class="pr" id="pr-pro"></span><span class="lim">300 searches, 250 scripts a month</span></label>
+                <label class="tier"><input class="sr" type="radio" name="plan" value="creator"><span class="dot"></span><span class="tn"><b>Creator</b></span><span class="pr" id="pr-creator"></span><span class="lim">100 searches, 50 scripts a month</span></label>
+              </fieldset>
+              <button class="cmpb" id="cmpb" aria-expanded="false" aria-controls="cmp">Compare plans<svg aria-hidden="true"><use href="#dn"></use></svg></button>
+              <div class="cmp" id="cmp" hidden>
+                <table>
+                  <thead><tr><th scope="col"><span class="sr">What you get</span></th><th scope="col">Creator</th><th scope="col">Pro</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Searches a month</th><td>100</td><td>300</td></tr>
+                    <tr><th scope="row">Scripts a month</th><td>50</td><td>250</td></tr>
+                    <tr><th scope="row">Every breakout open to analyze</th><td><svg role="img" aria-label="Yes"><use href="#ck"></use></svg></td><td><svg role="img" aria-label="Yes"><use href="#ck"></use></svg></td></tr>
+                    <tr><th scope="row">Top Breakouts across every topic</th><td><svg role="img" aria-label="Yes"><use href="#ck"></use></svg></td><td><svg role="img" aria-label="Yes"><use href="#ck"></use></svg></td></tr>
+                    <tr><th scope="row">Your Library</th><td><svg role="img" aria-label="Yes"><use href="#ck"></use></svg></td><td><svg role="img" aria-label="Yes"><use href="#ck"></use></svg></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <div class="foot" id="foot">
+              <button class="go" id="go">Continue with Pro</button>
+              <p class="fine" id="fine" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" hidden></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ---------- data ---------- */
+/* Plans: same keys, prices and checkout slugs as the live app's `plans` prop. */
+const PLANS=[
+  {key:"pro",name:"Pro",monthly:124,yearly:1188,slugs:{month:"pro-v2",year:"pro-v2-annual"}},
+  {key:"creator",name:"Creator",monthly:49,yearly:468,slugs:{month:"creator",year:"creator-annual"}}
+];
+/* One version per place the paywall opens. {term} = what she last searched or picked.
+   limit = the pill, h1 = the headline, rows = the two locked rows beside the video, tri = three videos instead of one. */
+const TERM="lip oil";
+const VIEWS={
+  searches:{limit:"3 of 3 free searches used",h1:"3.4K followers, 654K&nbsp;views. See&nbsp;why it worked.",rows:["Why it worked","Your script"]},
+  analyses:{limit:"3 of 3 free analyses used",h1:"What made this one hit&nbsp;654K&nbsp;views?",rows:["Why it worked","What to film"]},
+  scripts:{limit:"3 of 3 free scripts used",h1:"Your "+TERM+" script is&nbsp;next.",rows:["What to say","Shot checklist"]},
+  breakouts:{limit:"Free breakouts end here",h1:"See every "+TERM+" breakout.",tri:1},
+  library:{limit:"Your saved search",h1:"Open all your "+TERM+" results.",tri:1},
+  upgrade:{limit:"",h1:"Know what to film before you hit&nbsp;record.",rows:["Why it worked","Your script"]}
+};
+/* Review controls: where each version opens in the app. */
+const PLACES=[
+  {id:"search-limit",view:"home",reason:"searches",hint:"Opens on the 4th search."},
+  {id:"analysis-limit",view:"breakouts",reason:"analyses",hint:"Opens on the 4th video analysis."},
+  {id:"script-limit",view:"home",reason:"scripts",hint:"Opens from Get more scripts."},
+  {id:"more-breakouts",view:"breakouts",reason:"breakouts",hint:"Opens after the free breakouts."},
+  {id:"library-lock",view:"library",reason:"library",hint:"Opens on a locked saved video."},
+  {id:"plans-button",view:"home",reason:"upgrade",hint:"Opens from Upgrade."}
+];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const all=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>"$"+n.toLocaleString("en-US");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const shell=$("shell"),stage=$("stage"),device=$("device"),app=$("app"),pw=$("pw"),scrim=$("scrim");
+const st={place:"search-limit",device:"phone",open:false,plan:"pro",bill:"year",scale:1};
+
+/* ---------- the paywall ---------- */
+function setReason(reason){
+  const V=VIEWS[reason]||VIEWS.searches;
+  $("limit").textContent=V.limit;
+  $("hd").innerHTML=V.h1;
+  $("vid").hidden=!!V.tri;$("tri").hidden=!V.tri;
+  if(V.rows){$("row1").textContent=V.rows[0];$("row2").textContent=V.rows[1];}
+  $("src").textContent=V.tri?"Videos from TikTok. Not affiliated with us.":"@anniyaaan on TikTok. Not affiliated with us.";
+}
+function draw(){
+  const y=st.bill==="year";
+  PLANS.forEach(p=>{
+    const el=$("pr-"+p.key);
+    el.innerHTML=(y?`<s><span class="sr">Was </span>${money(p.monthly)}</s>`:"")+`<b>${money(y?p.yearly/12:p.monthly)}</b>/mo`;
+    el.classList.remove("swap");void el.offsetWidth;el.classList.add("swap");
+  });
+  const p=PLANS.find(p=>p.key===st.plan);
+  $("go").textContent=`Continue with ${p.name}`;
+  $("fine").innerHTML=`<b>${y?money(p.yearly)+" billed yearly":money(p.monthly)+" billed monthly"}.</b> Full refund if it’s not for you.`;
+}
+pw.addEventListener("change",e=>{if(e.target.name in st){st[e.target.name]=e.target.value;draw();}});
+
+/* checkout: the live app goes to /checkout?plan=slug */
+$("go").onclick=()=>toast("Mock: opens checkout, "+PLANS.find(p=>p.key===st.plan).slugs[st.bill]);
+
+/* locked rows and videos lead to the plans */
+all("[data-plans]",pw).forEach(b=>b.onclick=()=>{
+  const buy=$("buy");
+  if(getComputedStyle(scrim).display==="none")pw.scrollTo({top:buy.offsetTop-12,behavior:reduce.matches?"auto":"smooth"});
+  buy.classList.remove("shake");void buy.offsetWidth;buy.classList.add("shake");
+  pw.querySelector("input[name=plan]:checked").focus({preventScroll:true});
+});
+
+/* compare plans */
+$("cmpb").onclick=()=>{
+  const on=$("cmp").hidden;$("cmp").hidden=!on;$("cmpb").setAttribute("aria-expanded",on);
+  if(!on)return;
+  const wide=getComputedStyle(scrim).display!=="none",box=wide?$("buy"):pw;
+  const edge=wide?box.getBoundingClientRect().bottom:$("foot").getBoundingClientRect().top;
+  const over=($("cmp").getBoundingClientRect().bottom-edge)/st.scale+12;
+  if(over>0)box.scrollTo({top:box.scrollTop+over,behavior:reduce.matches?"auto":"smooth"});
+};
+
+/* quotes: drift slowly, swipe, drag, pause, next */
+const rail=$("quotes"),originals=[...rail.children],N=originals.length;
+const SPEED=24;            /* px per second */
+let off=false,hover=false,touch=false,focus=false,holdUntil=0,pos=0,last=0;
+function fill(){
+  all("[data-copy]",rail).forEach(n=>n.remove());
+  if(!reduce.matches)originals.forEach(n=>{const c=n.cloneNode(true);c.dataset.copy="";c.setAttribute("aria-hidden","true");rail.appendChild(c);});
+  rail.classList.toggle("snap",reduce.matches);
+  $("pause").hidden=reduce.matches;pos=rail.scrollLeft=0;
+}
+const loopW=()=>rail.children[N]?rail.children[N].offsetLeft-rail.children[0].offsetLeft:0;
+const hold=ms=>{holdUntil=Math.max(holdUntil,performance.now()+ms);};
+function tick(now){
+  const dt=Math.min(now-last,60);last=now;
+  if(st.open&&!reduce.matches&&!off&&!hover&&!touch&&!focus&&now>holdUntil){
+    if(Math.abs(rail.scrollLeft-pos)>2)pos=rail.scrollLeft;   /* pick up from where the user left it */
+    pos+=SPEED*dt/1000;
+    const w=loopW();if(w&&pos>=w)pos-=w;
+    rail.scrollLeft=pos;
+  }
+  requestAnimationFrame(tick);
+}
+fill();reduce.addEventListener("change",fill);requestAnimationFrame(tick);
+rail.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true;});
+rail.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hover=false;});
+rail.addEventListener("touchstart",()=>touch=true,{passive:true});
+["touchend","touchcancel"].forEach(t=>rail.addEventListener(t,()=>{touch=false;hold(3000);},{passive:true}));
+rail.addEventListener("wheel",()=>hold(3000),{passive:true});
+rail.addEventListener("focus",()=>{focus=rail.matches(":focus-visible");});
+rail.addEventListener("blur",()=>focus=false);
+rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1);}if(e.key==="ArrowLeft"){e.preventDefault();step(-1);}});
+let sx=null,sl=0;
+rail.addEventListener("mousedown",e=>{sx=e.clientX;sl=rail.scrollLeft;rail.classList.add("drag");e.preventDefault();});
+addEventListener("mousemove",e=>{if(sx!==null)rail.scrollLeft=sl-(e.clientX-sx)/st.scale;});
+addEventListener("mouseup",()=>{if(sx!==null){sx=null;rail.classList.remove("drag");hold(1500);}});
+function step(dir){
+  const s=rail.children[1].offsetLeft-rail.children[0].offsetLeft,w=loopW();
+  if(w&&rail.scrollLeft>=w)rail.scrollLeft-=w;
+  if(w&&dir<0&&rail.scrollLeft<s)rail.scrollLeft+=w;
+  let to=(Math.round(rail.scrollLeft/s)+dir)*s;
+  if(!w){const max=rail.scrollWidth-rail.clientWidth;if(dir>0&&rail.scrollLeft>=max-4)to=0;if(to<0)to=max;}
+  rail.scrollTo({left:to,behavior:reduce.matches?"auto":"smooth"});hold(4000);
+}
+$("next").onclick=()=>step(1);
+$("pause").onclick=()=>{off=!off;$("pause").setAttribute("aria-label",off?"Play quotes":"Pause quotes");$("pause").querySelector("use").setAttribute("href",off?"#pl":"#ps");};
+
+/* open and close */
+let closing;
+function show(on,quiet){
+  clearTimeout(closing);
+  st.open=on;
+  if(on){
+    pw.hidden=scrim.hidden=false;
+    pw.classList.remove("out","in");scrim.classList.remove("out","in");void pw.offsetWidth;
+    pw.classList.add("in");scrim.classList.add("in");
+    pw.scrollTop=0;all(".left,.buy",pw).forEach(n=>n.scrollTop=0);
+    $("cmp").hidden=true;$("cmpb").setAttribute("aria-expanded","false");all("details[open]",pw).forEach(d=>d.open=false);
+    app.inert=true;
+    if(!quiet)$("later").focus({preventScroll:true});
+  }else{
+    app.inert=false;
+    const done=()=>{pw.hidden=scrim.hidden=true;pw.classList.remove("out","in");scrim.classList.remove("out","in");};
+    if(reduce.matches||pw.hidden)done();
+    else{pw.classList.remove("in");scrim.classList.remove("in");pw.classList.add("out");scrim.classList.add("out");closing=setTimeout(done,160);}
+  }
+  $("tog").textContent=on?"Hide paywall":"Show paywall";
+  $("tog2").firstElementChild.textContent=on?"Show app":"Show paywall";
+}
+$("later").onclick=scrim.onclick=()=>show(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open)show(false);});
+
+/* ---------- the app ---------- */
+function setView(v){
+  all(".view",app).forEach(n=>{n.hidden=n.dataset.view!==v;if(!n.hidden)n.scrollTop=0;});
+  all("[data-nav]",app).forEach(b=>{if(b.dataset.nav===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.nav)setView(b.dataset.nav);
+  if(b.dataset.toast)toast(b.dataset.toast);
+  if(b.dataset.open)setPlace(PLACES.find(p=>p.reason===b.dataset.open).id,{keepView:true});
+});
+
+/* ---------- review controls ---------- */
+function setPlace(id,o={}){
+  const p=PLACES.find(p=>p.id===id)||PLACES[0];
+  st.place=p.id;
+  all(".place").forEach(b=>b.setAttribute("aria-pressed",b.dataset.place===p.id));
+  $("sel").value=p.id;$("hint").textContent=p.hint;
+  if(!o.keepView)setView(p.view);
+  setReason(p.reason);
+  show(true,o.quiet);
+  store.set("pw-place",p.id);
+  if(!o.noHash&&location.hash.slice(1)!==p.id){try{history.replaceState(null,"","#"+p.id)}catch(e){location.hash=p.id}}
+}
+$("places").addEventListener("click",e=>{const b=e.target.closest(".place");if(b)setPlace(b.dataset.place);});
+$("sel").onchange=e=>setPlace(e.target.value);
+$("tog").onclick=$("tog2").onclick=()=>show(!st.open);
+all(".seg button").forEach(b=>b.onclick=()=>{st.device=b.dataset.device;store.set("pw-device",st.device);layout();});
+addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(PLACES.some(p=>p.id===id)&&id!==st.place)setPlace(id,{noHash:true});});
+
+/* fit the screen to the window */
+function layout(){
+  const bare=innerWidth<760;
+  shell.dataset.mode=bare?"bare":"framed";
+  shell.dataset.device=bare?"phone":st.device;
+  all(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.device===st.device));
+  let w,h,s=1;
+  if(bare){w=stage.clientWidth;h=stage.clientHeight;}
+  else if(st.device==="desktop"){w=1280;h=800;s=Math.min(1,(stage.clientWidth-56)/w,(stage.clientHeight-56)/h);}
+  else{w=390;h=844;s=Math.min(1,(stage.clientWidth-56)/w,(stage.clientHeight-64)/h);}
+  st.scale=s;
+  stage.style.setProperty("--w",w);stage.style.setProperty("--h",h);stage.style.setProperty("--s",s);
+}
+addEventListener("resize",layout);
+
+/* toast */
+let toastT;
+function toast(msg){const t=$("toast");t.hidden=true;void t.offsetWidth;t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400);}
+
+/* ---------- start ---------- */
+const legacy={searches:"search-limit",analyses:"analysis-limit",scripts:"script-limit",breakouts:"more-breakouts",library:"library-lock",upgrade:"plans-button"};
+const q=new URLSearchParams(location.search);
+if(q.get("screen")==="desktop"||q.get("screen")==="phone")st.device=q.get("screen");
+else if(store.get("pw-device")==="desktop")st.device="desktop";
+const first=[location.hash.slice(1),legacy[q.get("reason")],store.get("pw-place")].find(id=>PLACES.some(p=>p.id===id))||"search-limit";
+layout();draw();
+setPlace(first,{quiet:true,noHash:!location.hash});
+</script>
+</body>
+</html>
